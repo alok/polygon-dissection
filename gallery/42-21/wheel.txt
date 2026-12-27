@@ -1,0 +1,66 @@
+A regular 42-gon in 3, 7 and 21 congruent pieces
+
+All nine pictures use the same 210 unit rhombi. Compare the coloured
+outlines in wheel.png with the individual pieces in one.png.
+
+Read each row from right to left. Join consecutive groups of three
+of the 21 pieces to obtain seven. Starting again from the 21 pieces,
+join consecutive groups of seven to obtain three. Each copy is a
+rotation of the entire highlighted piece about the centre.
+
+    pieces    rhombi per piece    corners    inward corners
+       3              70             34             9
+       7              30             26             9
+      21              10             22             9
+
+The construction
+
+Put z = exp(2 pi i/21). Write S(i,l) for the sum of l consecutive
+powers of z starting with z^i. In particular S(i,0) = 0. In layer l,
+from 1 to 10, rhombus i has the following vertices in order.
+
+    S(i+1,l-1), S(i,l), S(i,l+1), S(i+1,l)
+
+Indices i are taken modulo 21. Begin with one rhombus at the centre.
+Each time you move out one layer, choose whether to keep i or decrease
+it by one. Use the same choices for the other twenty starting positions.
+The strings record these choices from the centre outwards.
+
+    top          000000000
+    middle       000111000
+    bottom       010101010
+
+Verification
+
+Run python3 check_wheel.py in this directory. In wheel.json a vector c
+is the sum of c[j] z^j, with indices starting at zero. Each group lists
+indices into the rhombi array. Each turn is a power of z. The checker
+uses integer arithmetic modulo the 42nd cyclotomic polynomial. It checks
+the rotations, unit edges, turns, grouping, connectivity through shared
+sides and cancellation of the directed boundaries. Every rhombus has
+positive orientation. The winding number of the outer polygon counts
+one covering off the edges. Taking closures includes all the edges.
+
+Credits
+
+The drawings and coordinates were generated for this project with
+Codex. They illustrate ways to regroup an established rhombic rosette.
+No external drawing is included and no priority claim is made.
+
+For the underlying geometry see Alan H. Schoen, Rules for the
+construction of symmetrical rhombic rosettes, Section 1.
+https://www.schoengeometry.com/b-fintil-media/7-16rosettes.pdf
+https://schoengeometry.com/b-fintil.html
+
+Related examples of grouping chains of rhombi by Fedor Kuyanov
+in the decagon and dodecagon motivated the exploration.
+https://www.facebook.com/photo/?fbid=122205450074597369&set=pcb.122205450134597369
+https://www.facebook.com/photo/?fbid=122205450062597369&set=pcb.122205450134597369
+
+For strips and projections see Libra (yingqi-z20).
+https://github.com/yingqi-z20/congruent-polygon-dissections/blob/6268c958b1847d7534e9d963d622cc59166c8469/hexagon/strips.zh.md
+
+For rotational symmetry of tilings by three congruent topological
+disks see Basit and Lángi, Theorem 1.
+https://arxiv.org/abs/2109.14264
+
