@@ -20,6 +20,8 @@
 
 下文先给出奇数边情形的直接几何构造, 再给出偶数边情形的两块构造, 并在末尾附上精确坐标与符号验证程序. 这里不涉及最小分支数的讨论.
 
+另见 Fedor Kuyanov 的[正五边形十五等分](https://www.facebook.com/photo/?fbid=122205450044597369&set=pcb.122205450134597369)和[正九边形二十七等分](https://www.facebook.com/photo/?fbid=122205450038597369&set=pcb.122205450134597369), 以及 [4454aa 的偶数边三格构造](https://github.com/4454aa/even-sided-regular-polygons-in-eight/blob/58164fb0e1e9445e7ec496ec8349800b1ea84c4a/proof/sector3.md). 下文偶数边的构造沿用 4454aa 分三组旋转的办法, 把平移距离从外接半径的 $1/9$ 改为 $1/3$. [其他出处](../gallery/SOURCES.md).
+
 ## 奇数 $n \geqslant 5$ 的几何构造
 
 ### 1. 同心正 $2n$ 边形剖分

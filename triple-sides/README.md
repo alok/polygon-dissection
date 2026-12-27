@@ -20,6 +20,8 @@
 
 We first present the direct geometric construction for odd $n \geqslant 5$, then the two-piece construction for even $n \geqslant 4$, and conclude with exact coordinates and a symbolic verification script. No claim is made that these component counts are minimal.
 
+For other solutions, see Fedor Kuyanov’s [connected pentagon in fifteen parts](https://www.facebook.com/photo/?fbid=122205450044597369&set=pcb.122205450134597369), his [nonagon in twenty-seven parts](https://www.facebook.com/photo/?fbid=122205450038597369&set=pcb.122205450134597369) and [4454aa’s three-cell construction for even $n$](https://github.com/4454aa/even-sided-regular-polygons-in-eight/blob/58164fb0e1e9445e7ec496ec8349800b1ea84c4a/proof/sector3.md). The even case below adapts 4454aa’s grouping into three sets of rotations, increasing the translation distance from one ninth to one third of the circumradius. [Further sources](../gallery/SOURCES.md).
+
 ## Odd $n \geqslant 5$: Direct Geometric Construction
 
 ### 1. Concentric Regular $2n$-Gon Decomposition
