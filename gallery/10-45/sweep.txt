@@ -1,0 +1,26 @@
+A regular 10-gon tiled by 45 congruent equilateral 6-gons
+
+The outer side has length 3. Start at the origin and take unit steps
+at the angles 2 pi/5, 4 pi/5 in increasing order.
+Sweep the chain one unit to the right. Both sides rise strictly, so the
+tile is simple. Each copy has one connected interior and 6 corners.
+The three successive rings contain 5, 15 and 25 copies.
+
+For any odd m >= 3, use unit steps at 2 pi/m, 4 pi/m and so on up to
+(m-1) pi/m, then sweep one unit to the right. For integer t >= 1 put r = exp(pi i/m), v = 1/(1-r), w = v-1.
+For ring d = 0, 1, ..., t-1, use the following images of the entire tile.
+For 0 <= j < 2m and integer a, take
+    r^j (dw + a + z)          for even j and 0 <= a <= d
+    r^j (dw + a + v + conj(z)) for odd j and 0 <= a < d.
+The outer vertices are t r^j v and the number of copies is m t^2.
+In the drawing m = 5 and t = 3. There are 30 direct and 15 reflected copies.
+The coordinates in sweep.json can be checked with gallery/check.py.
+
+This project drew the figures from the listed motions. The pattern extends
+the swept chains used in this project to successive rings. Related work
+includes the hexagonal rings of Matthias Weber, Games, Graphs, and Groups,
+Proposition 2.2.10 and Figure 2.26, and the rhombic rosettes of Alan H. Schoen,
+Rules for the construction of symmetrical rhombic rosettes.
+https://scholarworks.iu.edu/iuswrrest/api/core/bitstreams/90973f1a-e66f-4a94-9b1a-02bf140c13fc/content#page=65
+https://www.schoengeometry.com/b-fintil-media/7-16rosettes.pdf
+No external illustration is reproduced. No priority claim is made.
