@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1800 1800" width="1800" height="1800">
+<title>正 9 边形的 45 份全等分割</title>
+<desc>同色为一整份. 由 Fedor Kuyanov 的两张奇数边形原图推导.</desc>
+<defs><path id="one" d="M0.0000000,-850.0000000 -218.5477873,-770.4551107 -334.8346360,-569.0403804 -334.8346360,-280.9596196 -294.4486373,-510.0000000 -109.2738936,-730.6826660 109.2738936,-810.2275553Z"/></defs>
+<rect width="1800" height="1800" fill="#fffdf8"/>
+<style>.all:has(g:hover) g:not(:hover){opacity:.17}</style>
+<g transform="translate(900 900)">
+<g class="all" stroke="#829496" stroke-width="2.7" stroke-linejoin="round">
+<g stroke="#602b24" id="piece-1" fill="#b83726" transform="translate(0.00000000 -0.00000000) rotate(0.00000000000) scale(1 1)"><title>第 1 份</title><use xlink:href="#one"/></g>
+<g id="piece-2" fill="#d0dad9" transform="translate(327.82168094 -730.68266599) rotate(40.00000000000) scale(1 -1)"><title>第 2 份</title><use xlink:href="#one"/></g>
+<g id="piece-3" fill="#e5e7e1" transform="translate(109.27389365 39.77244467) rotate(0.00000000000) scale(1 1)"><title>第 3 份</title><use xlink:href="#one"/></g>
+<g id="piece-4" fill="#d0dad9" transform="translate(437.09557459 -690.91022132) rotate(40.00000000000) scale(1 -1)"><title>第 4 份</title><use xlink:href="#one"/></g>
+<g id="piece-5" fill="#e5e7e1" transform="translate(218.54778729 79.54488934) rotate(0.00000000000) scale(1 1)"><title>第 5 份</title><use xlink:href="#one"/></g>
+<g id="piece-6" fill="#d0dad9" transform="translate(0.00000000 -0.00000000) rotate(40.00000000000) scale(1 1)"><title>第 6 份</title><use xlink:href="#one"/></g>
+<g id="piece-7" fill="#e5e7e1" transform="translate(720.79974133 -349.01568127) rotate(80.00000000000) scale(1 -1)"><title>第 7 份</title><use xlink:href="#one"/></g>
+<g id="piece-8" fill="#d0dad9" transform="translate(58.14342437 100.70736513) rotate(40.00000000000) scale(1 1)"><title>第 8 份</title><use xlink:href="#one"/></g>
+<g id="piece-9" fill="#e5e7e1" transform="translate(778.94316570 -248.30831614) rotate(80.00000000000) scale(1 -1)"><title>第 9 份</title><use xlink:href="#one"/></g>
+<g id="piece-10" fill="#d0dad9" transform="translate(116.28684873 201.41473025) rotate(40.00000000000) scale(1 1)"><title>第 10 份</title><use xlink:href="#one"/></g>
+<g id="piece-11" fill="#e5e7e1" transform="translate(0.00000000 -0.00000000) rotate(80.00000000000) scale(1 1)"><title>第 11 份</title><use xlink:href="#one"/></g>
+<g id="piece-12" fill="#d0dad9" transform="translate(776.50759195 195.95961959) rotate(120.00000000000) scale(1 -1)"><title>第 12 份</title><use xlink:href="#one"/></g>
+<g id="piece-13" fill="#e5e7e1" transform="translate(-20.19299937 114.52019020) rotate(80.00000000000) scale(1 1)"><title>第 13 份</title><use xlink:href="#one"/></g>
+<g id="piece-14" fill="#d0dad9" transform="translate(756.31459259 310.47980980) rotate(120.00000000000) scale(1 -1)"><title>第 14 份</title><use xlink:href="#one"/></g>
+<g id="piece-15" fill="#e5e7e1" transform="translate(-40.38599874 229.04038041) rotate(80.00000000000) scale(1 1)"><title>第 15 份</title><use xlink:href="#one"/></g>
+<g id="piece-16" fill="#d0dad9" transform="translate(0.00000000 -0.00000000) rotate(120.00000000000) scale(1 1)"><title>第 16 份</title><use xlink:href="#one"/></g>
+<g id="piece-17" fill="#e5e7e1" transform="translate(468.87891038 649.24323660) rotate(160.00000000000) scale(1 -1)"><title>第 17 份</title><use xlink:href="#one"/></g>
+<g id="piece-18" fill="#d0dad9" transform="translate(-89.08089428 74.74774553) rotate(120.00000000000) scale(1 1)"><title>第 18 份</title><use xlink:href="#one"/></g>
+<g id="piece-19" fill="#e5e7e1" transform="translate(379.79801610 723.99098213) rotate(160.00000000000) scale(1 -1)"><title>第 19 份</title><use xlink:href="#one"/></g>
+<g id="piece-20" fill="#d0dad9" transform="translate(-178.16178856 149.49549107) rotate(120.00000000000) scale(1 1)"><title>第 20 份</title><use xlink:href="#one"/></g>
+<g id="piece-21" fill="#e5e7e1" transform="translate(0.00000000 -0.00000000) rotate(160.00000000000) scale(1 1)"><title>第 21 份</title><use xlink:href="#one"/></g>
+<g id="piece-22" fill="#d0dad9" transform="translate(-58.14342437 798.73872767) rotate(200.00000000000) scale(1 -1)"><title>第 22 份</title><use xlink:href="#one"/></g>
+<g id="piece-23" fill="#e5e7e1" transform="translate(-116.28684873 0.00000000) rotate(160.00000000000) scale(1 1)"><title>第 23 份</title><use xlink:href="#one"/></g>
+<g id="piece-24" fill="#d0dad9" transform="translate(-174.43027310 798.73872767) rotate(200.00000000000) scale(1 -1)"><title>第 24 份</title><use xlink:href="#one"/></g>
+<g id="piece-25" fill="#e5e7e1" transform="translate(-232.57369746 0.00000000) rotate(160.00000000000) scale(1 1)"><title>第 25 份</title><use xlink:href="#one"/></g>
+<g id="piece-26" fill="#d0dad9" transform="translate(0.00000000 -0.00000000) rotate(200.00000000000) scale(1 1)"><title>第 26 份</title><use xlink:href="#one"/></g>
+<g id="piece-27" fill="#e5e7e1" transform="translate(-557.95980466 574.49549107) rotate(240.00000000000) scale(1 -1)"><title>第 27 份</title><use xlink:href="#one"/></g>
+<g id="piece-28" fill="#d0dad9" transform="translate(-89.08089428 -74.74774553) rotate(200.00000000000) scale(1 1)"><title>第 28 份</title><use xlink:href="#one"/></g>
+<g id="piece-29" fill="#e5e7e1" transform="translate(-647.04069894 499.74774553) rotate(240.00000000000) scale(1 -1)"><title>第 29 份</title><use xlink:href="#one"/></g>
+<g id="piece-30" fill="#d0dad9" transform="translate(-178.16178856 -149.49549107) rotate(200.00000000000) scale(1 1)"><title>第 30 份</title><use xlink:href="#one"/></g>
+<g id="piece-31" fill="#e5e7e1" transform="translate(0.00000000 -0.00000000) rotate(240.00000000000) scale(1 1)"><title>第 31 份</title><use xlink:href="#one"/></g>
+<g id="piece-32" fill="#d0dad9" transform="translate(-796.70059132 81.43942939) rotate(280.00000000000) scale(1 -1)"><title>第 32 份</title><use xlink:href="#one"/></g>
+<g id="piece-33" fill="#e5e7e1" transform="translate(-20.19299937 -114.52019020) rotate(240.00000000000) scale(1 1)"><title>第 33 份</title><use xlink:href="#one"/></g>
+<g id="piece-34" fill="#d0dad9" transform="translate(-816.89359069 -33.08076081) rotate(280.00000000000) scale(1 -1)"><title>第 34 份</title><use xlink:href="#one"/></g>
+<g id="piece-35" fill="#e5e7e1" transform="translate(-40.38599874 -229.04038041) rotate(240.00000000000) scale(1 1)"><title>第 35 份</title><use xlink:href="#one"/></g>
+<g id="piece-36" fill="#d0dad9" transform="translate(0.00000000 -0.00000000) rotate(280.00000000000) scale(1 1)"><title>第 36 份</title><use xlink:href="#one"/></g>
+<g id="piece-37" fill="#e5e7e1" transform="translate(-662.65631696 -449.72304640) rotate(320.00000000000) scale(1 -1)"><title>第 37 份</title><use xlink:href="#one"/></g>
+<g id="piece-38" fill="#d0dad9" transform="translate(58.14342437 -100.70736513) rotate(280.00000000000) scale(1 1)"><title>第 38 份</title><use xlink:href="#one"/></g>
+<g id="piece-39" fill="#e5e7e1" transform="translate(-604.51289260 -550.43041152) rotate(320.00000000000) scale(1 -1)"><title>第 39 份</title><use xlink:href="#one"/></g>
+<g id="piece-40" fill="#d0dad9" transform="translate(116.28684873 -201.41473025) rotate(280.00000000000) scale(1 1)"><title>第 40 份</title><use xlink:href="#one"/></g>
+<g id="piece-41" fill="#e5e7e1" transform="translate(0.00000000 -0.00000000) rotate(320.00000000000) scale(1 1)"><title>第 41 份</title><use xlink:href="#one"/></g>
+<g id="piece-42" fill="#d0dad9" transform="translate(-218.54778729 -770.45511066) rotate(360.00000000000) scale(1 -1)"><title>第 42 份</title><use xlink:href="#one"/></g>
+<g id="piece-43" fill="#e5e7e1" transform="translate(109.27389365 -39.77244467) rotate(320.00000000000) scale(1 1)"><title>第 43 份</title><use xlink:href="#one"/></g>
+<g id="piece-44" fill="#d0dad9" transform="translate(-109.27389365 -810.22755533) rotate(360.00000000000) scale(1 -1)"><title>第 44 份</title><use xlink:href="#one"/></g>
+<g id="piece-45" fill="#e5e7e1" transform="translate(218.54778729 -79.54488934) rotate(320.00000000000) scale(1 1)"><title>第 45 份</title><use xlink:href="#one"/></g>
+</g>
+<path d="M0.0000000,-850.0000000 546.3694682,-651.1377767 837.0865901,-147.6009510 736.1215932,425.0000000 290.7171218,798.7387277 -290.7171218,798.7387277 -736.1215932,425.0000000 -837.0865901,-147.6009510 -546.3694682,-651.1377767Z" fill="none" stroke="#829496" stroke-width="3.8" stroke-linejoin="round" pointer-events="none"/>
+</g></svg>

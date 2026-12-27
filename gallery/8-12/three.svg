@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 960" width="960" height="960">
+<title>Regular 8-gon, 12 congruent parts. Cross-sector construction, radius 3, 3 components per piece.</title>
+<rect width="960" height="960" fill="#fcfbf6"/>
+<path d="M923.00000 480.00000 L793.24830 166.75170 L480.00000 37.00000 L166.75170 166.75170 L37.00000 480.00000 L166.75170 793.24830 L480.00000 923.00000 L793.24830 793.24830Z" fill="#fcfbf6"/>
+<path d="M480.00000 480.00000 L584.41610 584.41610 L627.66667 480.00000Z" fill="#1a706a" stroke="#1c3543" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M627.66667 480.00000 L670.91723 375.58390 L584.41610 375.58390Z" fill="#1a706a" stroke="#1c3543" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M37.00000 480.00000 L166.75170 793.24830 L271.16780 688.83220 L227.91723 584.41610 L141.41610 584.41610 L184.66667 480.00000Z" fill="#1a706a" stroke="#1c3543" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M480.00000 480.00000 L627.66667 480.00000 L584.41610 375.58390Z" fill="#3d437a" stroke="#1c3543" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M584.41610 375.58390 L541.16554 271.16780 L480.00000 332.33333Z" fill="#3d437a" stroke="#1c3543" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M166.75170 793.24830 L480.00000 923.00000 L480.00000 775.33333 L375.58390 732.08277 L314.41836 793.24830 L271.16780 688.83220Z" fill="#3d437a" stroke="#1c3543" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M480.00000 480.00000 L584.41610 375.58390 L480.00000 332.33333Z" fill="#e3b543" stroke="#1c3543" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M480.00000 332.33333 L375.58390 289.08277 L375.58390 375.58390Z" fill="#e3b543" stroke="#1c3543" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M480.00000 923.00000 L793.24830 793.24830 L688.83220 688.83220 L584.41610 732.08277 L584.41610 818.58390 L480.00000 775.33333Z" fill="#e3b543" stroke="#1c3543" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M480.00000 480.00000 L480.00000 332.33333 L375.58390 375.58390Z" fill="#315678" stroke="#1c3543" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M375.58390 375.58390 L271.16780 418.83446 L332.33333 480.00000Z" fill="#315678" stroke="#1c3543" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M793.24830 793.24830 L923.00000 480.00000 L775.33333 480.00000 L732.08277 584.41610 L793.24830 645.58164 L688.83220 688.83220Z" fill="#315678" stroke="#1c3543" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M480.00000 480.00000 L375.58390 375.58390 L332.33333 480.00000Z" fill="#f4b364" stroke="#1c3543" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M332.33333 480.00000 L289.08277 584.41610 L375.58390 584.41610Z" fill="#f4b364" stroke="#1c3543" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M923.00000 480.00000 L793.24830 166.75170 L688.83220 271.16780 L732.08277 375.58390 L818.58390 375.58390 L775.33333 480.00000Z" fill="#f4b364" stroke="#1c3543" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M480.00000 480.00000 L332.33333 480.00000 L375.58390 584.41610Z" fill="#6bb7a4" stroke="#1c3543" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M375.58390 584.41610 L418.83446 688.83220 L480.00000 627.66667Z" fill="#6bb7a4" stroke="#1c3543" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M793.24830 166.75170 L480.00000 37.00000 L480.00000 184.66667 L584.41610 227.91723 L645.58164 166.75170 L688.83220 271.16780Z" fill="#6bb7a4" stroke="#1c3543" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M480.00000 480.00000 L375.58390 584.41610 L480.00000 627.66667Z" fill="#b94e54" stroke="#1c3543" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M480.00000 627.66667 L584.41610 670.91723 L584.41610 584.41610Z" fill="#b94e54" stroke="#1c3543" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M480.00000 37.00000 L166.75170 166.75170 L271.16780 271.16780 L375.58390 227.91723 L375.58390 141.41610 L480.00000 184.66667Z" fill="#b94e54" stroke="#1c3543" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M480.00000 480.00000 L480.00000 627.66667 L584.41610 584.41610Z" fill="#f5d898" stroke="#1c3543" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M584.41610 584.41610 L688.83220 541.16554 L627.66667 480.00000Z" fill="#f5d898" stroke="#1c3543" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M166.75170 166.75170 L37.00000 480.00000 L184.66667 480.00000 L227.91723 375.58390 L166.75170 314.41836 L271.16780 271.16780Z" fill="#f5d898" stroke="#1c3543" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M627.66667 480.00000 L732.08277 584.41610 L775.33333 480.00000Z" fill="#7395bb" stroke="#1c3543" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M775.33333 480.00000 L818.58390 375.58390 L732.08277 375.58390Z" fill="#7395bb" stroke="#1c3543" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M184.66667 480.00000 L314.41836 793.24830 L418.83446 688.83220 L375.58390 584.41610 L289.08277 584.41610 L332.33333 480.00000Z" fill="#7395bb" stroke="#1c3543" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M480.00000 332.33333 L584.41610 227.91723 L480.00000 184.66667Z" fill="#cc722e" stroke="#1c3543" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M480.00000 184.66667 L375.58390 141.41610 L375.58390 227.91723Z" fill="#cc722e" stroke="#1c3543" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M480.00000 775.33333 L793.24830 645.58164 L688.83220 541.16554 L584.41610 584.41610 L584.41610 670.91723 L480.00000 627.66667Z" fill="#cc722e" stroke="#1c3543" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M332.33333 480.00000 L227.91723 375.58390 L184.66667 480.00000Z" fill="#aeccce" stroke="#1c3543" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M184.66667 480.00000 L141.41610 584.41610 L227.91723 584.41610Z" fill="#aeccce" stroke="#1c3543" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M775.33333 480.00000 L645.58164 166.75170 L541.16554 271.16780 L584.41610 375.58390 L670.91723 375.58390 L627.66667 480.00000Z" fill="#aeccce" stroke="#1c3543" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M480.00000 627.66667 L375.58390 732.08277 L480.00000 775.33333Z" fill="#e7826a" stroke="#1c3543" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M480.00000 775.33333 L584.41610 818.58390 L584.41610 732.08277Z" fill="#e7826a" stroke="#1c3543" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M480.00000 184.66667 L166.75170 314.41836 L271.16780 418.83446 L375.58390 375.58390 L375.58390 289.08277 L480.00000 332.33333Z" fill="#e7826a" stroke="#1c3543" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M923.00000 480.00000 L793.24830 166.75170 L480.00000 37.00000 L166.75170 166.75170 L37.00000 480.00000 L166.75170 793.24830 L480.00000 923.00000 L793.24830 793.24830Z" stroke="#172f3b" stroke-width="2.5" fill="none"/>
+</svg>

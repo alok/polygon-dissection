@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-848 -848 1696 1696" width="1696" height="1696">
+<title>正八边形分成 40 个全等的简单多边形</title>
+<rect x="-848" y="-848" width="1696" height="1696" fill="#fffdf8"/>
+<defs><path id="tile" d="M64.000000000,-0.000000000 290.274169980,-226.274169980 290.274169980,-546.274169980 64.000000000,-772.548339959 0.000000000,-772.548339959 226.274169980,-546.274169980 226.274169980,-226.274169980 0.000000000,-0.000000000Z"/></defs>
+<g stroke="#25354d" stroke-linejoin="round" stroke-width="1.7">
+<use xlink:href="#tile" id="p1" fill="#e75527" transform="translate(0.000000000 -0.000000000) rotate(0) scale(1 1)"/>
+<use xlink:href="#tile" id="p2" fill="#fcfaf4" transform="translate(64.000000000 -0.000000000) rotate(0) scale(1 1)"/>
+<use xlink:href="#tile" id="p3" fill="#e8ebea" transform="translate(128.000000000 -0.000000000) rotate(0) scale(1 1)"/>
+<use xlink:href="#tile" id="p4" fill="#d4dfe3" transform="translate(192.000000000 -0.000000000) rotate(0) scale(1 1)"/>
+<use xlink:href="#tile" id="p5" fill="#fcfaf4" transform="translate(256.000000000 -0.000000000) rotate(0) scale(1 1)"/>
+<use xlink:href="#tile" id="p6" fill="#fcfaf4" transform="translate(0.000000000 -0.000000000) rotate(-45) scale(1 1)"/>
+<use xlink:href="#tile" id="p7" fill="#e8ebea" transform="translate(45.254833996 -45.254833996) rotate(-45) scale(1 1)"/>
+<use xlink:href="#tile" id="p8" fill="#d4dfe3" transform="translate(90.509667992 -90.509667992) rotate(-45) scale(1 1)"/>
+<use xlink:href="#tile" id="p9" fill="#fcfaf4" transform="translate(135.764501988 -135.764501988) rotate(-45) scale(1 1)"/>
+<use xlink:href="#tile" id="p10" fill="#e8ebea" transform="translate(181.019335984 -181.019335984) rotate(-45) scale(1 1)"/>
+<use xlink:href="#tile" id="p11" fill="#e8ebea" transform="translate(0.000000000 -0.000000000) rotate(-90) scale(1 1)"/>
+<use xlink:href="#tile" id="p12" fill="#d4dfe3" transform="translate(0.000000000 -64.000000000) rotate(-90) scale(1 1)"/>
+<use xlink:href="#tile" id="p13" fill="#fcfaf4" transform="translate(0.000000000 -128.000000000) rotate(-90) scale(1 1)"/>
+<use xlink:href="#tile" id="p14" fill="#e8ebea" transform="translate(0.000000000 -192.000000000) rotate(-90) scale(1 1)"/>
+<use xlink:href="#tile" id="p15" fill="#d4dfe3" transform="translate(0.000000000 -256.000000000) rotate(-90) scale(1 1)"/>
+<use xlink:href="#tile" id="p16" fill="#d4dfe3" transform="translate(0.000000000 -0.000000000) rotate(-135) scale(1 1)"/>
+<use xlink:href="#tile" id="p17" fill="#fcfaf4" transform="translate(-45.254833996 -45.254833996) rotate(-135) scale(1 1)"/>
+<use xlink:href="#tile" id="p18" fill="#e8ebea" transform="translate(-90.509667992 -90.509667992) rotate(-135) scale(1 1)"/>
+<use xlink:href="#tile" id="p19" fill="#d4dfe3" transform="translate(-135.764501988 -135.764501988) rotate(-135) scale(1 1)"/>
+<use xlink:href="#tile" id="p20" fill="#fcfaf4" transform="translate(-181.019335984 -181.019335984) rotate(-135) scale(1 1)"/>
+<use xlink:href="#tile" id="p21" fill="#fcfaf4" transform="translate(0.000000000 -0.000000000) rotate(-180) scale(1 1)"/>
+<use xlink:href="#tile" id="p22" fill="#e8ebea" transform="translate(-64.000000000 -0.000000000) rotate(-180) scale(1 1)"/>
+<use xlink:href="#tile" id="p23" fill="#d4dfe3" transform="translate(-128.000000000 -0.000000000) rotate(-180) scale(1 1)"/>
+<use xlink:href="#tile" id="p24" fill="#fcfaf4" transform="translate(-192.000000000 -0.000000000) rotate(-180) scale(1 1)"/>
+<use xlink:href="#tile" id="p25" fill="#e8ebea" transform="translate(-256.000000000 -0.000000000) rotate(-180) scale(1 1)"/>
+<use xlink:href="#tile" id="p26" fill="#e8ebea" transform="translate(0.000000000 -0.000000000) rotate(-225) scale(1 1)"/>
+<use xlink:href="#tile" id="p27" fill="#d4dfe3" transform="translate(-45.254833996 45.254833996) rotate(-225) scale(1 1)"/>
+<use xlink:href="#tile" id="p28" fill="#fcfaf4" transform="translate(-90.509667992 90.509667992) rotate(-225) scale(1 1)"/>
+<use xlink:href="#tile" id="p29" fill="#e8ebea" transform="translate(-135.764501988 135.764501988) rotate(-225) scale(1 1)"/>
+<use xlink:href="#tile" id="p30" fill="#d4dfe3" transform="translate(-181.019335984 181.019335984) rotate(-225) scale(1 1)"/>
+<use xlink:href="#tile" id="p31" fill="#d4dfe3" transform="translate(0.000000000 -0.000000000) rotate(-270) scale(1 1)"/>
+<use xlink:href="#tile" id="p32" fill="#fcfaf4" transform="translate(-0.000000000 64.000000000) rotate(-270) scale(1 1)"/>
+<use xlink:href="#tile" id="p33" fill="#e8ebea" transform="translate(-0.000000000 128.000000000) rotate(-270) scale(1 1)"/>
+<use xlink:href="#tile" id="p34" fill="#d4dfe3" transform="translate(-0.000000000 192.000000000) rotate(-270) scale(1 1)"/>
+<use xlink:href="#tile" id="p35" fill="#fcfaf4" transform="translate(-0.000000000 256.000000000) rotate(-270) scale(1 1)"/>
+<use xlink:href="#tile" id="p36" fill="#fcfaf4" transform="translate(0.000000000 -0.000000000) rotate(-315) scale(1 1)"/>
+<use xlink:href="#tile" id="p37" fill="#e8ebea" transform="translate(45.254833996 45.254833996) rotate(-315) scale(1 1)"/>
+<use xlink:href="#tile" id="p38" fill="#d4dfe3" transform="translate(90.509667992 90.509667992) rotate(-315) scale(1 1)"/>
+<use xlink:href="#tile" id="p39" fill="#fcfaf4" transform="translate(135.764501988 135.764501988) rotate(-315) scale(1 1)"/>
+<use xlink:href="#tile" id="p40" fill="#e8ebea" transform="translate(181.019335984 181.019335984) rotate(-315) scale(1 1)"/>
+</g>
+<path d="M320.000000000,-772.548339959 -320.000000000,-772.548339959 -772.548339959,-320.000000000 -772.548339959,320.000000000 -320.000000000,772.548339959 320.000000000,772.548339959 772.548339959,320.000000000 772.548339959,-320.000000000Z" fill="none" stroke="#23304a" stroke-width="4"/>
+</svg>

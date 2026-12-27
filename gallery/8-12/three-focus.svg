@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 960" width="960" height="960">
+<title>Regular 8-gon, 12 congruent parts. Cross-sector construction, radius 3, 3 components per piece.</title>
+<rect width="960" height="960" fill="#fcfbf6"/>
+<path d="M923.00000 480.00000 L793.24830 166.75170 L480.00000 37.00000 L166.75170 166.75170 L37.00000 480.00000 L166.75170 793.24830 L480.00000 923.00000 L793.24830 793.24830Z" fill="#fcfbf6"/>
+<path d="M480.00000 480.00000 L584.41610 584.41610 L627.66667 480.00000Z" fill="#007b76" stroke="#1c3543" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M627.66667 480.00000 L670.91723 375.58390 L584.41610 375.58390Z" fill="#007b76" stroke="#1c3543" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M37.00000 480.00000 L166.75170 793.24830 L271.16780 688.83220 L227.91723 584.41610 L141.41610 584.41610 L184.66667 480.00000Z" fill="#007b76" stroke="#1c3543" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M923.00000 480.00000 L793.24830 166.75170 L480.00000 37.00000 L166.75170 166.75170 L37.00000 480.00000 L166.75170 793.24830 L480.00000 923.00000 L793.24830 793.24830Z" stroke="#172f3b" stroke-width="2.5" fill="none"/>
+</svg>
