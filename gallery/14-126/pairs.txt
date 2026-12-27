@@ -1,0 +1,37 @@
+Two ways to pair the same 126 tiles of a regular 14-gon
+
+The white seams split 63 equilateral 8-gons into 126 congruent
+equilateral 7-gons. Compare pairs and shift. The small tiles stay
+fixed. The dark outlines show which neighbours have been paired.
+The detail view highlights a single pair.
+
+Let m = 7, r = exp(pi i/m) and v = 1/(1-r). From the origin draw
+two chains of unit steps. Take r, r^3, ..., r^(m-2) on one chain and
+r^2, r^4, ..., r^(m-1) on the other. Join the two tips by a horizontal
+unit edge to complete the small tile Q.
+
+Let G(z) = conj(z) + v - 1. For each s = 0, 1, 2, list the tiles
+    r^j (s v + G^i(Q))
+in order of increasing j from 0 to 2m-1 and, for each j, increasing i
+from 0 to 2s. This list is cyclic within each ring. In pairs, match each
+even index to its predecessor, starting at index 0. In shift, use the odd
+indices instead. Either choice works independently in each ring.
+
+The outer side has length 3. The exact coordinates can be checked with
+gallery/check.py. The file tiles.json uses the mirror symmetry of Q to
+express all its placements by rotations and translations. The files
+pairs.json and shift.json describe the larger pieces.
+
+The glide reflection was adapted from Fedor Kuyanov's pentagon and
+nonagon examples. This project used it for an even number of sides
+and drew both pairings from the coordinates. No external illustration
+is reproduced. No priority claim is made.
+https://www.facebook.com/61567921075211/posts/something-truly-wonderful-happened-this-christmas-eve-some-new-geometric-constru/122205450134597369/
+https://www.facebook.com/photo/?fbid=122205450044597369&set=pcb.122205450134597369
+https://www.facebook.com/photo/?fbid=122205450038597369&set=pcb.122205450134597369
+
+For related rings and rosettes see Matthias Weber, Games, Graphs, and
+Groups, Proposition 2.2.10 and Figure 2.26, and Alan H. Schoen, Rules
+for the construction of symmetrical rhombic rosettes.
+https://scholarworks.iu.edu/iuswrrest/api/core/bitstreams/90973f1a-e66f-4a94-9b1a-02bf140c13fc/content#page=65
+https://www.schoengeometry.com/b-fintil-media/7-16rosettes.pdf

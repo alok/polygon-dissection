@@ -1,0 +1,32 @@
+Eight ways to group the same sixty rhombi in a regular dodecagon
+
+Each picture contains twelve rotations of one equilateral dodecagon.
+Below it, the five unit rhombi of one piece are shown separately in colour.
+The pictures, in reading order, correspond to the following coordinate files.
+
+    RRRR   RRRL   RRLL   RRLR
+    RLLL   RLLR   RLRR   RLRL
+
+Write e_j = exp(pi i j/6). Start at (i,j) = (0,1). Take the rhombus
+with sides e_i and e_j based at the sum of e_h for i < h < j.
+At each R increase j by one, and at each L decrease i by one.
+Add the resulting rhombus after each step. Rotating this chain in
+increments of 30 degrees gives the whole pattern. A reflection interchanges
+the two choices, so it suffices to start with R.
+
+The JSON files give the exact boundary of each prototype and all its
+motions in the format of gallery/check.py. The SVG and PNG are drawings
+made for this project. Only regroupings of this fixed rhombic rosette
+are considered here.
+
+For background on the rhombic tiling, see Alan H. Schoen, Compound
+rosettes (B1), and Rules for the construction of symmetrical rhombic
+rosettes. Schoen credits Beatrice Wild for the pattern he learned in 1936.
+https://schoengeometry.com/b-fintil.html
+https://www.schoengeometry.com/b-fintil-media/7-16rosettes.pdf
+
+Related examples using chains of rhombi include Fedor Kuyanov's decagon
+and dodecagon dissections. The choices of chains shown here were drawn
+from the rule above. No external illustration is reproduced.
+https://www.facebook.com/photo/?fbid=122205450074597369&set=pcb.122205450134597369
+https://www.facebook.com/photo/?fbid=122205450062597369&set=pcb.122205450134597369
