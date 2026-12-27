@@ -1,0 +1,44 @@
+Three ways to cut a regular 56-gon into 7 congruent pieces
+
+The 378 unit rhombi stay in place. Follow the dark outline of the
+orange piece in each picture. Each of its 6 companions is obtained by
+a rotation through a multiple of 360/7 degrees around the centre.
+The white lines show the 54 rhombi within one piece.
+See one.png to compare the outlines on their own.
+
+Each piece is a simple equilateral polygon. The counts refer to one
+piece. The path below each picture is read from the orange dot.
+
+    example    corners     inward corners  path
+    left       32          11              RRRRRRRRRRR
+    middle     80          35              URDRUURDDRUUURDDDRUUURDDDRUURDDRURD
+    right      104         47              UUURDDDRUUURDDDRUUURDDDRUUURDDDRUUURDDDRUUURDDD
+
+Here n = 56, k = 7, q = 4, m = 12. Put r = exp(2 pi i/n) and
+s = r^(2q). In decreasing order, list the integers j in [0,n/2)
+for which floor(j/q) is odd. Let A(i) be the sum of the first i
+vectors r^j, starting with A(0) = 0.
+
+At the centre, take a step to A(1). Follow the indicated path from
+(1,0) to (m,0), replacing each grid point (i,j) by A(i) + s A(j).
+The letters U, R, D, L mean up, right, down and left. This gives
+one cut from the centre to a vertex. Rotate this whole cut by the
+powers of s and follow the original outline between consecutive tips.
+
+The coordinates in paths.json are exact. A list c represents
+sum c[i] r^i, starting at i = 0. Run python3 check_paths.py here.
+It verifies the cuts and the rotations by integer arithmetic modulo
+the cyclotomic polynomial of r. Each rhombus has positive orientation.
+In the sum of their boundaries the interior edges cancel in reverse
+pairs, leaving the regular polygon once. Thus the winding number
+counts one covering away from the edges. Closing the rhombi covers
+the edges as well. The checker also verifies the grouping into pieces.
+
+Construction and drawings generated for this project with Codex.
+The examples illustrate choices of shape for an existing divisibility
+case. No priority claim is made. For the adjacent exchanges that fill
+the region beside the grid with rhombi see Serge Elnitsky, Rhombic
+Tilings of Polygons and Classes of Reduced Words in Coxeter Groups,
+Section 2, https://elnitsky.com/tilings.pdf#page=7
+Related work on strips and projection by Libra (yingqi-z20) is at
+https://github.com/yingqi-z20/congruent-polygon-dissections/blob/6268c958b1847d7534e9d963d622cc59166c8469/hexagon/strips.zh.md
