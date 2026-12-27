@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="3840" height="4700" viewBox="0 0 3840 4700" text-anchor="middle" font-family="Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,sans-serif">
 <title>正多边形的全等分割 · 边数与份数均至 30</title>
-<desc>横轴 k 为份数, 纵轴 n 为边数. n 为 1 和 2 时约定打绿勾, 不计入统计. 其余 840 格有常规构造或直接细分 225 格, 非平凡构造 65 格, 不可分 17 格, 本表未定 533 格.</desc>
+<desc>横轴 k 为份数, 纵轴 n 为边数. n 为 1 和 2 时约定打绿勾, 不计入统计. 其余 840 格有常规构造或直接细分 225 格, 非平凡构造 67 格, 不可分 17 格, 本表未定 531 格.</desc>
 <defs>
 <g id="yes"><rect x="-59" y="-59" width="118" height="118" rx="20" fill="#d2e9e5"/><path d="M-28 0l20 20 36-40" stroke="#137269" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
 <g id="special"><rect x="-57" y="-57" width="114" height="114" rx="18" fill="#ffbd41" stroke="#d68106" stroke-width="4"/><path d="M-28 0l20 20 36-40" stroke="#162f44" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
@@ -854,7 +854,7 @@
 <g><title>n = 10, k = 11 · 本表未定</title><use xlink:href="#unknown" data-n="10" data-k="11" x="1440" y="2180" transform="translate(1440 2180) scale(0.63) translate(-1440 -2180)"/></g>
 <g><title>n = 10, k = 12 · 非平凡构造</title><use xlink:href="#special" data-n="10" data-k="12" x="1560" y="2180" transform="translate(1560 2180) scale(0.67) translate(-1560 -2180)"/></g>
 <g><title>n = 10, k = 13 · 本表未定</title><use xlink:href="#unknown" data-n="10" data-k="13" x="1680" y="2180" transform="translate(1680 2180) scale(0.63) translate(-1680 -2180)"/></g>
-<g><title>n = 10, k = 14 · 本表未定</title><use xlink:href="#unknown" data-n="10" data-k="14" x="1800" y="2180" transform="translate(1800 2180) scale(0.63) translate(-1800 -2180)"/></g>
+<g><title>n = 10, k = 14 · 非平凡构造 · Libra (yingqi-z20) 2026</title><desc>https://github.com/yingqi-z20/congruent-polygon-dissections/tree/6268c958b1847d7534e9d963d622cc59166c8469/concrete/10-14</desc><use xlink:href="#special" data-n="10" data-k="14" x="1800" y="2180" transform="translate(1800 2180) scale(0.67) translate(-1800 -2180)"/></g>
 <g><title>n = 10, k = 15 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="10" data-k="15" x="1920" y="2180" transform="translate(1920 2180) scale(0.67) translate(-1920 -2180)"/></g>
 <g><title>n = 10, k = 16 · 本表未定</title><use xlink:href="#unknown" data-n="10" data-k="16" x="2040" y="2180" transform="translate(2040 2180) scale(0.63) translate(-2040 -2180)"/></g>
 <g><title>n = 10, k = 17 · 本表未定</title><use xlink:href="#unknown" data-n="10" data-k="17" x="2160" y="2180" transform="translate(2160 2180) scale(0.63) translate(-2160 -2180)"/></g>
@@ -914,7 +914,7 @@
 <g><title>n = 12, k = 11 · 本表未定</title><use xlink:href="#unknown" data-n="12" data-k="11" x="1440" y="2420" transform="translate(1440 2420) scale(0.63) translate(-1440 -2420)"/></g>
 <g><title>n = 12, k = 12 · 常规构造或直接细分</title><use xlink:href="#yes" data-n="12" data-k="12" x="1560" y="2420" transform="translate(1560 2420) scale(0.67) translate(-1560 -2420)"/></g>
 <g><title>n = 12, k = 13 · 本表未定</title><use xlink:href="#unknown" data-n="12" data-k="13" x="1680" y="2420" transform="translate(1680 2420) scale(0.63) translate(-1680 -2420)"/></g>
-<g><title>n = 12, k = 14 · 本表未定</title><use xlink:href="#unknown" data-n="12" data-k="14" x="1800" y="2420" transform="translate(1800 2420) scale(0.63) translate(-1800 -2420)"/></g>
+<g><title>n = 12, k = 14 · 非平凡构造 · Libra (yingqi-z20) 2026</title><desc>https://github.com/yingqi-z20/congruent-polygon-dissections/tree/6268c958b1847d7534e9d963d622cc59166c8469/concrete/12-14</desc><use xlink:href="#special" data-n="12" data-k="14" x="1800" y="2420" transform="translate(1800 2420) scale(0.67) translate(-1800 -2420)"/></g>
 <g><title>n = 12, k = 15 · 非平凡构造</title><use xlink:href="#special" data-n="12" data-k="15" x="1920" y="2420" transform="translate(1920 2420) scale(0.67) translate(-1920 -2420)"/></g>
 <g><title>n = 12, k = 16 · 非平凡构造</title><use xlink:href="#special" data-n="12" data-k="16" x="2040" y="2420" transform="translate(2040 2420) scale(0.67) translate(-2040 -2420)"/></g>
 <g><title>n = 12, k = 17 · 本表未定</title><use xlink:href="#unknown" data-n="12" data-k="17" x="2160" y="2420" transform="translate(2160 2420) scale(0.63) translate(-2160 -2420)"/></g>
