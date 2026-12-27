@@ -21,6 +21,10 @@ A pair $(n,k)$ means a regular $n$-gon divided into $k$ congruent parts. The sou
 - **(8,40), (8,80).** These use an even-sided adaptation of Kuyanov’s strip construction. A symmetry of the strip allows translations. Cutting each strip in half gives the second drawing.
 - **(6,10).** Kuyanov gave the even-part strip construction in [*Kvantik*, May 2025, pp. 8–9, figure 5](https://kvantik.com/issue/pdf/2025-05.pdf#page=11). The two drawings here vary the strip boundaries, one with two equal bands and one with central symmetry. Credit for the underlying method goes to Kuyanov.
 
+## Alternating strips
+
+**(10,25), (10,60).** These project drawings extend the idea of unequal arms in a hexagonal ring to four alternating steps in a decagon. See [Matthias Weber, *Games, Graphs, and Groups*, Proposition 2.2.10 and Figure 2.26](https://scholarworks.iu.edu/iuswrrest/api/core/bitstreams/90973f1a-e66f-4a94-9b1a-02bf140c13fc/content#page=65) for the hexagonal construction and [Alan H. Schoen](https://www.schoengeometry.com/b-fintil-media/7-16rosettes.pdf) for the rhombic rosettes. The precise steps are given for [25 parts](10-25/alternating.txt) and [60 parts](10-60/alternating.txt).
+
 ## Analysis and 4454aa
 
 For a regular $2b$-gon divided into $3b$ parts, see [**Analysis** on Chaoli, post 9](https://chaoli.club/index.php/12478/0#p104923) for odd $b$, and [**4454aa** (爱吃鱼的小猪), post 8](https://chaoli.club/index.php/12478/0#p104922) for even $b$. The even-polygon result above also covers these counts.
@@ -39,7 +43,7 @@ For a regular $2b$-gon divided into $3b$ parts, see [**Analysis** on Chaoli, pos
 | Inlay | Underlying construction |
 |---|---|
 | (8,24) | [4454aa’s $3n$ family](https://github.com/4454aa/even-sided-regular-polygons-in-eight/blob/58164fb0e1e9445e7ec496ec8349800b1ea84c4a/proof/sector3.md), in the two-component form of [Triple sides](../triple-sides/README.md). |
-| (10,15) | A symmetric quadrilateral and hexagon obtained by pairing the two reflected halves of the $3n$ construction based on [4454aa’s placements](#analysis-and-4454aa). The separate triangle-and-hexagon picture above is credited to Analysis. |
+| (10,15) | [Libra (yingqi-z20) gives this same symmetric quadrilateral and hexagon](https://github.com/yingqi-z20/congruent-polygon-dissections/blob/6268c958b1847d7534e9d963d622cc59166c8469/even6/sector/oddhalf.md) before the inlay. Libra credits [the project’s $3n$ construction](../triple-sides/README.md), based on 4454aa’s placements, and combines two mirror images of its tile. The separate triangle-and-hexagon picture above is credited to Analysis. |
 | (12,18) | The three-component adaptation of [4454aa’s method](#analysis-and-4454aa). |
 | (12,20), (18,30), (24,40) | The seven-component pattern above. |
 
