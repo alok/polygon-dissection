@@ -1,0 +1,21 @@
+Regular nonagon in 27 congruent equilateral heptagons
+
+The construction builds on Fedor Kuyanov's connected nonagon dissection.
+Original drawing by Fedor Kuyanov
+https://www.facebook.com/photo/?fbid=122205450038597369&set=pcb.122205450134597369
+See also the account of his family in post 2 on Chaoli
+https://chaoli.club/index.php/12478/0#p104840
+
+The equilateral version, coordinates and drawings here are from Qian Tang's project.
+The drawings were generated from the coordinates. No source image was copied.
+The piece count and connectedness are already covered by Kuyanov's family.
+
+Start with a unit horizontal segment, move it one unit at -40 degrees
+and then one unit at -80 degrees. Keep the two swept rhombi and attach
+a unit equilateral triangle below the last segment. Erase the two joins.
+The dashed lines in the highlighted tile show the joins.
+
+Write r = exp(2 pi i / 9), v = 3 / (1 - r), G(z) = 1 + conjugate(z - v).
+Start the segment at v - 1 and end it at v. For t = 1, use the images
+z -> r^k (j v + G^i(z)) with j = 0,...,t-1, k = 0,...,8, i = 0,...,6j+2.
+The outer side has length 3. See rhombi.json and ../../check.py.
