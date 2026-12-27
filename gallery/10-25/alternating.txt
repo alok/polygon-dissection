@@ -1,0 +1,14 @@
+Walk at 36, 72, 108 and 144 degrees with lengths 3, 2, 3, 2.
+Sweep the chain one unit to the right to obtain one part.
+The decagon has side length 5. Ten copies preserve orientation and fifteen reverse it.
+
+Decagon dissection by alternating strips. Coordinates and drawings by this project.
+The drawings are generated from the listed isometries. Each part is a single simple polygon.
+
+Related constructions
+Matthias Weber, Games, Graphs, and Groups, Proposition 2.2.10 and Figure 2.26 (hexagonal annuli).
+https://scholarworks.iu.edu/iuswrrest/api/core/bitstreams/90973f1a-e66f-4a94-9b1a-02bf140c13fc/content#page=65
+Alan H. Schoen, Rules for the construction of symmetrical rhombic rosettes.
+https://www.schoengeometry.com/b-fintil-media/7-16rosettes.pdf
+
+The files contain no reproduced illustrations. No priority or optimality claim.
