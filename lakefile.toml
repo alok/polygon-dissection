@@ -22,3 +22,8 @@ name = "RegThree"
 [[lean_lib]]
 name = "Palomar"
 globs = ["Palomar.**"]
+
+[[lean_lib]]
+name = "RegularDissection"
+globs = ["RegularDissection.**"]
+allowNonModules = true

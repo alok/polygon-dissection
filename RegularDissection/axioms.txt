@@ -1,0 +1,43 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+lean -DwarningAsError=true Review27Audit.lean
+RegularDissection.divides_four_sides : RegularDissection.DividesFourSides
+'RegularDissection.divides_four_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+RegularDissection.sides_divide_twice : RegularDissection.SidesDivideTwice
+'RegularDissection.sides_divide_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+RegularDissection.six_ten (t : ℕ) (ht : 0 < t) : RegularDissection.CanDissect (6 * t) (10 * t)
+'RegularDissection.six_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+RegularDissection.six_sixteen (t : ℕ) (ht : 0 < t) : RegularDissection.CanDissect (6 * t) (16 * t)
+'RegularDissection.six_sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+RegularDissection.square_all {k : ℕ} (hk : 0 < k) : RegularDissection.CanDissect 4 k
+'RegularDissection.square_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+RegularDissection.hex_square_factor {p k : ℕ} (hk : 0 < k) (hp : 2 ≤ p) (hd : p ^ 2 ∣ k) :
+  RegularDissection.CanDissect 6 k
+'RegularDissection.hex_square_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+RegularDissection.hex_known {k : ℕ} (hk : 2 ≤ k) (h : 2 ∣ k ∨ 3 ∣ k ∨ k = 5 ∨ k = 7 ∨ ∃ p, 2 ≤ p ∧ p ^ 2 ∣ k) :
+  RegularDissection.CanDissect 6 k
+'RegularDissection.hex_known' depends on axioms: [propext, Classical.choice, Quot.sound]
+RegularPolygon.CanDivide.similarity {T : Set OddFour.Plane} {m : ℕ} (d : CanDivide T m) (r : ℝ) (hr : 0 < r)
+  (g : OddFour.Plane ≃ᵢ OddFour.Plane) : CanDivide ((fun x => g (r • x)) '' T) m
+'RegularPolygon.CanDivide.similarity' depends on axioms: [propext, Classical.choice, Quot.sound]
+RegularPolygon.canDivide_iff_canDissect (n k : ℕ) : CanDivide (polygon n) k ↔ RegularDissection.CanDissect n k
+'RegularPolygon.canDivide_iff_canDissect' depends on axioms: [propext, Classical.choice, Quot.sound]
+RegularPolygon.divides_four_sides {n k : ℕ} (hn : 3 ≤ n) (hk : 2 ≤ k) (h : k ∣ 4 * n) : CanDivide (polygon n) k
+'RegularPolygon.divides_four_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+RegularPolygon.sides_divide_twice {n k : ℕ} (hn : 3 ≤ n) (hk : 2 ≤ k) (h : n ∣ 2 * k) : CanDivide (polygon n) k
+'RegularPolygon.sides_divide_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+RegularPolygon.six_ten (t : ℕ) (ht : 0 < t) : CanDivide (polygon (6 * t)) (10 * t)
+'RegularPolygon.six_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+RegularPolygon.six_sixteen (t : ℕ) (ht : 0 < t) : CanDivide (polygon (6 * t)) (16 * t)
+'RegularPolygon.six_sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+RegularPolygon.square_all {k : ℕ} (hk : 0 < k) : CanDivide (polygon 4) k
+'RegularPolygon.square_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+RegularPolygon.hex_known {k : ℕ} (hk : 2 ≤ k) (h : 2 ∣ k ∨ 3 ∣ k ∨ k = 5 ∨ k = 7 ∨ ∃ p, 2 ≤ p ∧ p ^ 2 ∣ k) :
+  CanDivide (polygon 6) k
+'RegularPolygon.hex_known' depends on axioms: [propext, Classical.choice, Quot.sound]
+RegularPolygon.thirds_to_three {n k : ℕ} (hn : 3 ≤ n) (hk : 2 ≤ k) (hd : n ∣ 3 * k) (hu : k ≤ 3 * n)
+  (h7 : 3 * k ≠ 7 * n) (he : 3 * k = 5 * n ∨ 3 * k = 8 * n → Even n) : CanDivide (polygon n) k
+'RegularPolygon.thirds_to_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+RegularPolygon.sixths_of_eight {n k : ℕ} (hn : 3 ≤ n) (he : Even n) (hk : 2 ≤ k) (hd : n ∣ 6 * k) (hu : k ∣ 8 * n) :
+  CanDivide (polygon n) k
+'RegularPolygon.sixths_of_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+verified 17 axiom reports
