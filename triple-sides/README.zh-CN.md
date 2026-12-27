@@ -2,11 +2,11 @@
 
 # 正 $n$ 边形的 $3n$ 等分
 
-[English](README.md) · [正五边形全图](../pentagon-15/pentagon-15.svg) · [正五边形单份图](../pentagon-15/pentagon-15-focus.svg) · [正十边形全图](decagon-30.svg) · [正十边形单份图](decagon-30-focus.svg) · [符号验证程序](verify.py)
+[English](README.md) · [正五边形全图](../pentagon-15/pentagon-15.png) · [正五边形单份图](../pentagon-15/pentagon-15-focus.png) · [正十边形全图](decagon-30.png) · [正十边形单份图](decagon-30-focus.png) · [符号验证程序](verify.py)
 
 <p>
-  <a href="../pentagon-15/pentagon-15.svg"><img src="../pentagon-15/pentagon-15.svg" width="400" alt="正五边形的十五等分彩色全图."></a>
-  <a href="../pentagon-15/pentagon-15-focus.svg"><img src="../pentagon-15/pentagon-15-focus.svg" width="400" alt="正五边形十五等分的单份突出显示图, 每份由四个两两不交的简单闭多边形组成."></a>
+  <a href="../pentagon-15/pentagon-15.png"><img src="../pentagon-15/pentagon-15.png" width="400" alt="正五边形的十五等分彩色全图."></a>
+  <a href="../pentagon-15/pentagon-15-focus.png"><img src="../pentagon-15/pentagon-15-focus.png" width="400" alt="正五边形十五等分的单份突出显示图, 每份由四个两两不交的简单闭多边形组成."></a>
   <br>
   <sub>正五边形的十五等分及其单份示意</sub>
 </p>
@@ -33,7 +33,7 @@
 ### 2. 三层划分与平移配对
 
 <p align="center">
-  <img src="odd-slide.zh-CN.svg" width="840" alt="将等腰三角形与等腰梯形的腰三等分后, 中层两块分别沿两条腰平移一步盖住宽端与窄端各自的一半.">
+  <img src="odd-slide.zh-CN.png" width="840" alt="将等腰三角形与等腰梯形的腰三等分后, 中层两块分别沿两条腰平移一步盖住宽端与窄端各自的一半.">
 </p>
 
 对上述每一个等腰三角形或等腰梯形, 用平行于底边的两条直线将其两条腰三等分为长度为 $1$ 的三段, 得到窄端, 中层与宽端三层, 再沿对称轴将宽端与窄端各平分为两半. 任选一侧将宽端的这一半沿该侧腰向内平移 $1$ 个单位, 同时将窄端的另一半沿对侧腰向外平移 $1$ 个单位, 两者恰好无重叠地拼满整个中层.
@@ -49,7 +49,7 @@ $$
 ### 3. 半径奇偶性与四块拼合
 
 <p align="center">
-  <a href="../pentagon-15/pentagon-15.svg"><img src="odd-pentagon.zh-CN.svg" width="880" alt="正五边形十五等分的几何构造步骤: 同心正十边形剖分, 汇集箭头同向的八小块合成四块, 以及平移再轴反射得到三组旋转代表."></a>
+  <a href="odd-pentagon.zh-CN.png"><img src="odd-pentagon.zh-CN.png" width="880" alt="正五边形十五等分的几何构造步骤: 同心正十边形剖分, 汇集箭头同向的八小块合成四块, 以及平移再轴反射得到三组旋转代表."></a>
 </p>
 
 将正 $2n$ 边形的 $2n$ 条单位半径依次记为 $u_0, u_1, \dots, u_{2n-1}$. 在上述全部 $4n$ 个区域中, 每个区域的两条腰均平行于一偶一奇两条半径: 内部三角形的腰为相邻半径 $u_k$ 与 $u_{k+1}$, 外侧三角形的腰平行于 $-u_{2j}$ 与 $-u_{2j-1}$, 外侧梯形的腰平行于 $u_{2j-1}$ 与 $u_{2j+2}$.
@@ -69,7 +69,7 @@ $$
 ## 偶数 $n \geqslant 4$ 的两块构造
 
 <p align="center">
-  <a href="decagon-30.svg"><img src="even-decagon.zh-CN.svg" width="880" alt="正十边形的三十等分全图, 单个原型以及三批像覆盖内外层与中层的示意图."></a>
+  <a href="even-decagon.zh-CN.png"><img src="even-decagon.zh-CN.png" width="880" alt="正十边形的三十等分全图, 单个原型以及三批像覆盖内外层与中层的示意图."></a>
 </p>
 
 将平面等同于 $\mathbb{C}$, 取 $r := \mathrm{e}^{2\pi\mathrm{i}/n}$ 与 $M := (1 + r)/2$. 考虑顶点为 $3r^j$ 的正 $n$ 边形 $P_n$, 其中 $0 \leqslant j < n$. 记直角三角形 $T := \mathrm{conv}(0, 1, \bar M)$ 与直角梯形 $Q := \mathrm{conv}(2, 3, 3M, 2M)$, 并令原型

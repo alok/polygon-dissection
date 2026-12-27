@@ -2,11 +2,11 @@
 
 # Dividing a Regular $n$-Gon into $3n$ Congruent Parts
 
-[中文](README.zh-CN.md) · [Pentagon in 15 parts](../pentagon-15/pentagon-15.svg) · [Pentagon single part](../pentagon-15/pentagon-15-focus.svg) · [Decagon in 30 parts](decagon-30.svg) · [Decagon single part](decagon-30-focus.svg) · [Symbolic verifier](verify.py)
+[中文](README.zh-CN.md) · [Pentagon in 15 parts](../pentagon-15/pentagon-15.png) · [Pentagon single part](../pentagon-15/pentagon-15-focus.png) · [Decagon in 30 parts](decagon-30.png) · [Decagon single part](decagon-30-focus.png) · [Symbolic verifier](verify.py)
 
 <p>
-  <a href="../pentagon-15/pentagon-15.svg"><img src="../pentagon-15/pentagon-15.svg" width="400" alt="Regular pentagon dissected into fifteen congruent parts."></a>
-  <a href="../pentagon-15/pentagon-15-focus.svg"><img src="../pentagon-15/pentagon-15-focus.svg" width="400" alt="Regular pentagon in fifteen congruent parts with one part highlighted."></a>
+  <a href="../pentagon-15/pentagon-15.png"><img src="../pentagon-15/pentagon-15.png" width="400" alt="Regular pentagon dissected into fifteen congruent parts."></a>
+  <a href="../pentagon-15/pentagon-15-focus.png"><img src="../pentagon-15/pentagon-15-focus.png" width="400" alt="Regular pentagon in fifteen congruent parts with one part highlighted."></a>
   <br>
   <sub>A regular pentagon in fifteen congruent parts, with one part highlighted</sub>
 </p>
@@ -33,7 +33,7 @@ Connecting $O$ to every vertex of the regular $2n$-gon partitions $P_n$ into $4n
 ### 2. Leg Trisection and Sliding
 
 <p align="center">
-  <img src="odd-slide.en.svg" width="840" alt="Trisecting the legs of an isosceles triangle and an isosceles trapezoid to match opposite ends.">
+  <img src="odd-slide.en.png" width="840" alt="Trisecting the legs of an isosceles triangle and an isosceles trapezoid to match opposite ends.">
 </p>
 
 In each isosceles triangle or isosceles trapezoid, trisect both legs into three segments of length $1$ by lines parallel to the bases, forming a narrow end, a middle layer, and a wide end. Bisect both ends along the region's symmetry axis. Translating one half of the wide end inward by $1$ along its adjacent leg and translating the opposite half of the narrow end outward by $1$ along the other leg partitions the middle layer without overlap.
@@ -49,7 +49,7 @@ shows that both pieces meet along the same straight segment parallel to the midl
 ### 3. Radius Parity and Merging into Four Polygons
 
 <p align="center">
-  <a href="../pentagon-15/pentagon-15.svg"><img src="odd-pentagon.en.svg" width="880" alt="Geometric construction of the fifteen-part regular pentagon in three steps."></a>
+  <a href="odd-pentagon.en.png"><img src="odd-pentagon.en.png" width="880" alt="Geometric construction of the fifteen-part regular pentagon in three steps."></a>
 </p>
 
 Number the $2n$ unit radii of the regular $2n$-gon consecutively as $u_0, u_1, \dots, u_{2n-1}$. In every one of the $4n$ regions, the two legs are parallel to one even-indexed radius and one odd-indexed radius: consecutive radii $u_k$ and $u_{k+1}$ for each inner triangle, opposite radii $-u_{2j}$ and $-u_{2j-1}$ for each outer triangle, and $u_{2j-1}$ and $u_{2j+2}$ for each outer trapezoid.
@@ -69,7 +69,7 @@ These four shared seams are strictly separated and have non-collinear adjacent b
 ## Even $n \geqslant 4$: Two Convex Pieces
 
 <p align="center">
-  <a href="decagon-30.svg"><img src="even-decagon.en.svg" width="880" alt="Regular decagon in thirty congruent parts with prototype P and its three orbits."></a>
+  <a href="even-decagon.en.png"><img src="even-decagon.en.png" width="880" alt="Regular decagon in thirty congruent parts with prototype P and its three orbits."></a>
 </p>
 
 Identify the plane with $\mathbb{C}$, and define $r := \mathrm{e}^{2\pi\mathrm{i}/n}$ together with $M := (1 + r)/2$. Take the regular $n$-gon $P_n$ with vertices $3r^j$ for $0 \leqslant j < n$. Define the right triangle $T := \mathrm{conv}(0, 1, \bar M)$, the right trapezoid $Q := \mathrm{conv}(2, 3, 3M, 2M)$, and the prototype

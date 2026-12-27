@@ -4,4 +4,4 @@
 
 The drawing here uses a different [three-layer construction](../triple-sides/README.md). Each of its fifteen parts has four interior components and 21 corners. For drawings derived from Kuyanov’s tile, see the [gallery](../gallery/SOURCES.md#fedor-kuyanov).
 
-[Dissection](pentagon-15.svg) · [One part](pentagon-15-focus.svg) · [Coordinates](cells.json) · [Checker](certificate.py) · [Sources](../gallery/SOURCES.md)
+[Dissection](pentagon-15.png) · [One part](pentagon-15-focus.png) · [Coordinates](cells.json) · [Checker](certificate.py) · [Sources](../gallery/SOURCES.md)
