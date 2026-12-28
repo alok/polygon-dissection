@@ -1,0 +1,648 @@
+# 奇数边正多边形偶数份全等分割中同取向相对旋转角的有理秩上界
+
+本文是一份 AI 撰写的完整数学证明稿, 全定理尚未完成 Lean 形式化.
+
+## 1. 定理陈述与基本约定
+
+设平面上的实心闭多边形是指一个非空有界开多边形区域的闭包. 设原型 $P$ 是平面上有限个实心闭多边形之并, 允许 $P$ 不连通或带有孔洞. 设 $T$ 是平面上的闭正 $n$ 边形. 若给定一列平面等距变换 $g_1, \ldots, g_k$, 允许其中包含整体反射, 使得每一份 $g_i P$ ($1 \leqslant i \leqslant k$) 都是 $P$ 的单次平面等距像, 且满足
+
+$$
+T = \bigcup_{i=1}^k g_i P, \qquad \operatorname{int}(g_i P) \cap \operatorname{int}(g_j P) = \varnothing \quad (1 \leqslant i \neq j \leqslant k),
+$$
+
+则称 $g_1, \ldots, g_k$ 给出正 $n$ 边形 $T$ 的一个 $k$ 份全等分割.
+
+对任意两个下标 $i, j \in \{1, \ldots, k\}$, 若 $g_i$ 与 $g_j$ 同为保向等距或同为反向等距, 则称第 $i$ 份与第 $j$ 份同取向. 此时相对变换 $g_j g_i^{-1}$ 是保向平面等距, 其线性部分为平面旋转. 将所有同取向两份之间的相对旋转角在实数加法群模去有理倍整圈 $2\pi\mathbb{Q}$ 的商群 $\mathbb{R} / 2\pi\mathbb{Q}$ 中生成的子群记作角度差群. 由于分割份数 $k$ 有限且 $\mathbb{R} / 2\pi\mathbb{Q}$ 无挠, 该子群是有限秩自由交换群, 将它的秩记为 $d$, 称为该列分割运动中同取向相对旋转角的有理秩. 等价地, $d$ 是从所有同取向两份之间的相对旋转角中最多能选出的角度个数, 使得它们的任意非零整数线性组合均不为整圈的有理数倍.
+
+**主定理.** 设 $n$ 为奇数且 $n \geqslant 5$, $k$ 为偶数且 $k \geqslant 6$. 对闭正 $n$ 边形 $T$ 的任意一列 $k$ 份全等分割运动 $g_1, \ldots, g_k$, 同取向两份之间的相对旋转角合起来模掉有理倍整圈后的有理秩 $d$ 必满足
+
+$$
+d \leqslant \frac{k}{2} - 2.
+$$
+
+特别地, 当 $n = 5$ 且 $k = 6$ 时必有 $d \leqslant 1$, 即正五边形任意六份全等分割中所有同取向两份之间的相对旋转角均为同一个角的整数倍加上有理倍整圈, 该公共生成角可取为上述有限生成无挠角度差群生成元的代表角. 若该六份分割中还存在一对运动实际相差正五边形的一个外框反射, 则取其中一份作原型并对各反向运动在左侧复合该外框反射后, 读出的全部旋转角也都化为同一个角的整数倍加上有理倍整圈. 上述不等式只给出任意全等分割运动必须满足的必要条件, 并不排除 $d \leqslant 1$ 或角度群有限的摆法, 因而不否定正五边形六份全等分割的存在性.
+
+全文证明分为四个阶段. 第 2 节证明对任意 $n \geqslant 5$ 与任意 $k \geqslant 2$, 任何 $k$ 份全等分割中必有一对给定运动实际相差外框 $T$ 的一个非恒等对称. 第 3 节在自由交换群的群环上建立边界外法向奇次幂方程与有向面积方程, 并证明整系数自相关差的系数整除引理. 第 4 节先导出一般上界 $d \leqslant k/2 - 1$, 再利用整除引理, 单位圆值字符与第 2 节的外框对称配对定理, 证明奇数 $n \geqslant 5$ 且偶数 $k \geqslant 6$ 时若达到 $d = k/2 - 1$, 则运动序列必定由一对实际相差外框反射的图形与 $d$ 对不预设共心的半转对组成. 第 5 节至第 7 节通过单条外边的两种坐标一次矩, 全方向加权面积一次矩以及一元结式消元, 将 $d \geqslant 2$ 时的这种等号构型彻底排除, 从而确立 $d \leqslant k/2 - 2$.
+
+## 2. 任意份数全等分割中的外框对称配对定理
+
+本节先对任意边数 $n \geqslant 5$ 与任意份数 $k \geqslant 2$ 证明一个不预设任何旋转或反射结构的几何配对定理.
+
+**定理 1.** 设 $T$ 为闭正 $n$ 边形, $n \geqslant 5$, $P$ 为有限个实心闭多边形之并. 若 $k \geqslant 2$ 个平面等距变换 $g_1, \ldots, g_k$ 给出 $T$ 的一个 $k$ 份全等分割, 则必存在两个不同下标 $i \neq j$ 使得 $g_j g_i^{-1} T = T$. 这里只要求外框对称 $g_j g_i^{-1}$ 将第 $i$ 份映为第 $j$ 份, 不要求它保持整套分割不变.
+
+**证明.** 通过相似缩放不妨取正 $n$ 边形 $T$ 的边长为 $1$. 对每个 $i \in \{1, \ldots, k\}$, 令 $T_i = g_i^{-1} T$, 则每个 $T_i$ 都是边长为 $1$ 的闭正 $n$ 边形. 因为 $\operatorname{int}(P) \neq \varnothing$ 且当 $i \neq j$ 时 $\operatorname{int}(g_i P) \cap \operatorname{int}(g_j P) = \varnothing$, 故 $g_1, \ldots, g_k$ 两两不同. 反设 $T_1, \ldots, T_k$ 两两不同, 即对一切 $i \neq j$ 都有 $g_j g_i^{-1} T \neq T$.
+
+记原型 $P$ 的凸包为 $K = \operatorname{conv} P$. 因为 $P$ 是有限个闭多边形之并, $K$ 是有非空内部的紧凸多边形, 且 $K$ 的每个顶点都是 $P$ 的极点, 因而属于紧集 $P$. 对每个 $i \in \{1, \ldots, k\}$, 由 $g_i P \subseteq T$ 及 $T$ 的凸性知 $g_i K \subseteq T$, 经 $g_i^{-1}$ 拉回即得 $K \subseteq T_i$.
+
+### 2.1 凸包顶点与外框顶点的一一对应
+
+考察外框 $T$ 的每一个顶点及从该顶点出发的两条外框边. 任取 $T$ 的一个顶点 $V$ 与从 $V$ 出发的一条外框边 $E$. 对每个下标 $i$, 集合 $g_i P$ 是有限个闭多边形之并, 它与线段 $E$ 的交集是有限条闭线段与有限个孤立点的并. 这 $k$ 个交集的并集覆盖整条边 $E$, 故必存在某个下标 $i \in \{1, \ldots, k\}$ 及正数 $\delta > 0$, 使得从顶点 $V$ 沿边 $E$ 出发长度为 $\delta$ 的非退化闭线段完全包含在 $g_i P$ 内. 对 $T$ 的 $n$ 个顶点及每个顶点的两个外边方向各选定这样的一份, 共做 $2n$ 次选取.
+
+对上述任一次选取, 设所选小线段从外框顶点 $V$ 沿边 $E$ 出发并包含在 $g_i P$ 内. 经 $g_i^{-1}$ 拉回后, 点 $v_i = g_i^{-1}(V)$ 是正 $n$ 边形 $T_i$ 的一个顶点, 拉回的小线段从 $v_i$ 出发躺在 $T_i$ 的一条边上, 且包含在 $P \subseteq K$ 内. 特别地, $v_i \in K$. 由于 $K \subseteq T_i$, 正 $n$ 边形 $T_i$ 在顶点 $v_i$ 处的两条边都支撑凸多边形 $K$, 故 $K$ 包含在 $T_i$ 于 $v_i$ 处张角为 $\pi - 2\pi/n$ 的角域内. 这表明 $v_i$ 必是凸多边形 $K$ 的一个顶点, $K$ 在 $v_i$ 处的内角不超过 $\pi - 2\pi/n$, 即外角至少为 $2\pi/n$, 且拉回的这段小线段从凸包顶点 $v_i$ 沿 $K$ 的一条边出发. 将该凸包顶点及这条边的出发射线方向合起来作为一个标记.
+
+这 $2n$ 个标记两两不能重复. 事实上, 在原型所在平面上, 给定凸包的一个顶点, 从该顶点出发的一条凸包边射线以及 $K$ 所在的内侧半平面, 由 $K \subseteq T_i$ 且该射线与 $T_i$ 的一条边射线重合, $T_i$ 与 $K$ 位于该边射线的同一侧, 即可唯一确定边长为 $1$ 的正 $n$ 边形 $T_i$. 由反设 $T_1, \ldots, T_k$ 两两不同, $T_i$ 唯一确定下标 $i$, 再经等距变换 $g_i$ 便唯一确定原先的外框顶点 $V$ 与外框边 $E$. 因此 $2n$ 次选取给出 $2n$ 个互不相同的标记.
+
+在凸多边形 $K$ 上, 每个顶点只有两条出发边射线, 至多承载 $2$ 个标记, 故至少有 $n$ 个凸包顶点被标记. 另一方面, 每个被标记的凸包顶点处外角至少为 $2\pi/n$, 而凸多边形全部顶点的外角之和等于 $2\pi$, 故被标记的凸包顶点数至多为 $n$. 于是 $K$ 恰好是一个等角凸 $n$ 边形, 每个顶点的外角恰为 $2\pi/n$, 内角恰为 $\pi - 2\pi/n$, 且 $K$ 的每个顶点的两个出发方向都作为标记出现.
+
+现在任取 $K$ 的一个顶点 $w$. 它的两条边射线都带有标记, 设其中一条边射线来自某个 $T_i$ 的顶点 $v_i = w$ 与一条边. 因为 $K \subseteq T_i$ 且 $K$ 在 $w$ 处的内角与 $T_i$ 在 $w$ 处的内角同为 $\pi - 2\pi/n$, $K$ 在 $w$ 处的另一条边射线必然与 $T_i$ 在 $w$ 处的另一条边射线重合. 由标记唯一确定正 $n$ 边形与下标, 知顶点 $w$ 的两个标记来自同一个 $T_i$ 和同一个下标 $i$, 对应同一个外框顶点 $g_i(w)$. 这就建立了凸包 $K$ 的 $n$ 个顶点与外框 $T$ 的 $n$ 个顶点之间的一一对应.
+
+进一步, 假设某一份 $g_j P$ 碰到了某个外框顶点 $V$. 则 $g_j^{-1}(V) \in P \subseteq K \subseteq T_j$ 是 $T_j$ 的一个顶点, $T_j$ 在该点处的两条边支撑 $K$, 使 $K$ 在该点处具有至少为 $2\pi/n$ 的外角. 但 $K$ 仅有上述 $n$ 个外角为 $2\pi/n$ 的顶点, 故 $g_j^{-1}(V)$ 必是 $K$ 的一个顶点 $w$, 且 $K$ 在 $w$ 处的两条边射线与 $T_j$ 在 $w$ 处的两条边射线重合. 由标记对正 $n$ 边形的唯一确定性及反设, 必有 $T_j = T_i$ 从而 $j = i$, 其中 $i$ 就是 $V$ 先前对应的那个唯一份的下标. 这说明外框 $T$ 的每个顶点 $V$ 只属于唯一的一份 $g_i P$, 其余所有紧集 $g_j P$ ($j \neq i$) 均不含 $V$, 因而与 $V$ 有严格正的距离. 于是 $T$ 在顶点 $V$ 的充分小邻域内完全由这一份 $g_i P$ 覆盖. 经 $g_i^{-1}$ 拉回便知, 原型 $P$ 在凸包 $K$ 的每一个顶点附近都填满整个凸包角.
+
+### 2.2 有向凸包边附近的平行截线与最小截距跳跃
+
+考察凸包 $K$ 的全部 $n$ 条边, 将每条边的两个有向走向都计入, 共得 $2n$ 条有向凸包边. 每条有向凸包边在其起点与出发方向作为标记所确定的那一次摆放 $g_i$ 下, 起点与外框某顶点重合, 正向与外框某条有向边的正向一致, 且由 $g_i K \subseteq T$ 知整条边落在长度为 $1$ 的外框边上. 因此 $K$ 的每条边长 $\ell$ 均满足 $\ell \leqslant 1$. 并且 $K$ 至少有一条边的长度严格满足 $\ell < 1$. 否则 $K$ 的 $n$ 条边长全为 $1$ 且每个内角均为 $\pi - 2\pi/n$, 从而 $K$ 与边长为 $1$ 的正 $n$ 边形 $T$ 全等, 结合 $K \subseteq T_i$ 及两者面积相等推出 $T_1 = \cdots = T_k = K$, 与 $k \geqslant 2$ 且 $T_i$ 两两不同矛盾.
+
+对 $K$ 的任一条长度为 $\ell$ 的有向凸包边 $e$, 在平面上建立与该有向边相配的局部正交坐标, 以 $e$ 的起点为横坐标原点 $x = 0$, 沿 $e$ 的正向为横坐标正向, 向 $K$ 所在的内侧半平面作垂直平移距离 $u > 0$ 得到平行截线 $L_u$, 保持横坐标原点的正交投影不变. 记常数
+
+$$
+c = \cot\frac{2\pi}{n}.
+$$
+
+因为 $n \geqslant 5$, 有 $0 < 2\pi/n \leqslant 2\pi/5 < \pi/2$, 故 $c > 0$. 由于 $K$ 在有向边 $e$ 两端顶点处的内角均为钝角 $\pi - 2\pi/n$, 相邻两条凸包边向外倾斜且与边 $e$ 延长线的夹角均为 $2\pi/n$. 因此对一切充分小的 $u > 0$, 凸包 $K$ 在截线 $L_u$ 上截出的闭区间恰为
+
+$$
+[-c u,\ \ell + c u].
+$$
+
+在截线 $L_u$ 上考察原型 $P$ 的示性函数. 因为 $P$ 是有限个实心闭多边形之并, 存在正数 $u_0 > 0$, 使得对一切 $0 < u < u_0$, 截线 $L_u$ 避开组成 $P$ 的各多边形的所有顶点以及所有平行于 $e$ 的多边形边, 且各多边形非平行边界边与 $L_u$ 的交点横坐标均为 $u$ 的仿射函数, 不同仿射函数在区间 $(0, u_0)$ 上互不相交. 将重合的边界交点轨迹合并后, 若某条仿射轨迹 $x = b + s_0 u$ 在一切 $0 < u < u_0$ 上都满足其左右两侧充分小邻域内一边全属于 $P$ 而另一边全不属于 $P$, 则称该轨迹为 $P$ 在有向边 $e$ 截线上的一个跳跃.
+
+由于 $P \subseteq K$ 且 $P$ 在 $K$ 的每个顶点附近填满整个凸包角, 在截线段右端 $x = \ell + c u$ 的左侧充分小邻域内点必属于 $P$, 右侧点在 $K$ 外部因而不属于 $P$. 故右端 $x = \ell + c u$ 一定是斜率为 $+c$ 且截距为 $\ell$ 的一个跳跃. 对有向边 $e$ 上任意一个斜率为 $+c$ 的跳跃 $x = b + c u$, 对一切 $0 < u < u_0$ 该跳跃点均位于紧集 $P \subseteq K$ 中. 令 $u \to 0^+$, 极限点落在边 $e$ 所在直线与紧凸集 $K$ 的交集上, 即落在闭线段 $[0, \ell]$ 内, 故截距必满足 $0 \leqslant b \leqslant \ell$.
+
+现在遍历 $K$ 的全部 $2n$ 条有向边及其所有斜率为 $+c$ 的跳跃, 取其中最小的截距 $b$. 因为至少有一条有向边的长度 $\ell < 1$, 而该有向边的右端跳跃斜率为 $+c$ 且截距为 $\ell < 1$, 故所取全局最小截距满足 $0 \leqslant b < 1$.
+
+### 2.3 最小截距跳跃在拼接中无法抵消
+
+取达到上述最小截距 $b$ 的那条有向凸包边 $e^*$, 设它作为标记对应的那一次摆放为 $g_{i_0}$, 将 $e^*$ 的起点与正向对齐到外框 $T$ 的某条有向外框边 $E^*$ 的起点与正向上. 无论 $g_{i_0}$ 保向或反向, $g_{i_0}$ 都将 $e^*$ 的起点映为 $E^*$ 的起点, 将 $e^*$ 的正向映为 $E^*$ 的正向, 并由 $g_{i_0} K \subseteq T$ 将 $K$ 的内侧半平面映为 $T$ 的内侧半平面. 因此在有向外框边 $E^*$ 按同样规则建立的局部正交坐标 $(x, u)$ 下, 集合 $g_{i_0} P$ 在外框平行截线 $L_u$ 上具有完全相同的跳跃轨迹 $x = b + c u$. 因为 $0 \leqslant b < 1$ 且 $c > 0$, 对一切 $u > 0$ 都有
+
+$$
+-c u < 0 \leqslant b + c u < 1 + c u,
+$$
+
+故跳跃位置 $b + c u$ 严格位于外框 $T$ 在截线 $L_u$ 上所截开区间 $(-c u, 1 + c u)$ 的内部.
+
+进一步统一缩小正数上界 $u_1 > 0$, 使得对一切 $0 < u < u_1$, 外框截线 $L_u$ 满足以下三条性质. 第一, $L_u$ 避开全部 $k$ 份 $g_1 P, \ldots, g_k P$ 中各组成多边形的所有顶点以及所有平行于 $E^*$ 的多边形边. 第二, 各份 $g_j P$ 在 $L_u$ 上的所有跳跃仿射轨迹只要不恒等就在 $(0, u_1)$ 上互不相交. 第三, 凡是凸包 $g_j K$ 与闭边 $E^*$ 不相交的份, 因紧集 $g_j K$ 与紧集 $E^*$ 距离严格为正, 均与截线 $L_u$ 不相交.
+
+对任意 $0 < u < u_1$, 在开区间 $(-c u, 1 + c u)$ 上去掉全部 $g_j P$ 边界与 $L_u$ 的有限个交点后, 由于 $T = \bigcup_{j=1}^k g_j P$ 且各份内部两两不交, 其余每一点均属于唯一某一份 $g_j P$ 的内部, 因而各份示性函数之和 $\sum_{j=1}^k \mathbf{1}_{g_j P}$ 在 $(-c u, 1 + c u)$ 上除有限个分界点外恒等于 $1$. 既然第 $i_0$ 份 $g_{i_0} P$ 的示性函数沿轨迹 $x = b + c u$ 发生跳跃, 而不同仿射轨迹在 $(0, u_1)$ 上互不相交, 就必存在某个下标 $j \neq i_0$, 使得第 $j$ 份 $g_j P$ 也沿同一条仿射轨迹 $x = b + c u$ 发生跳跃, 即同样具有斜率 $+c$ 与截距 $b$.
+
+特别地, 紧凸集 $g_j K$ 必与外框边 $E^*$ 相交. 由于 $g_j K \subseteq T$, 凸多边形 $g_j K$ 与外框边 $E^*$ 的交集只有以下两种可能.
+
+**第一种可能.** 凸包 $g_j K$ 以它的一条边接触外框边 $E^*$. 在 $g_j K$ 的这条接触边上取与有向外框边 $E^*$ 正向一致的有向走向, 经 $g_j^{-1}$ 拉回原型凸包 $K$, 就得到 $K$ 的某条有向凸包边 $e'$, 且 $g_j$ 将 $e'$ 的正向映为 $E^*$ 的正向, 将 $K$ 的内侧映为 $T$ 的内侧. 设 $g_j(e')$ 的起点在 $E^*$ 上的横坐标为 $a$. 因为 $g_j(e') \subseteq g_j K \subseteq T$, 而 $T$ 与 $E^*$ 所在直线的交集恰为闭区间 $[0, 1]$, 故 $a \geqslant 0$. 若 $a = 0$, 则 $g_j(e')$ 的起点就是 $E^*$ 的起点, 即外框 $T$ 的该顶点. 由于凸包 $g_j K$ 的每个顶点都属于 $g_j P$, 这意味着 $g_j P$ 与 $g_{i_0} P$ 同时含有 $E^*$ 的起点这一外框顶点, 与第 2.1 节已证的每个外框顶点只属于唯一一份且 $j \neq i_0$ 矛盾. 因此必有 $a > 0$. 换到有向边 $e'$ 自身的局部坐标 $x' = x - a$ 后, 无论 $g_j$ 是否包含翻面, 因正向和内侧均已对齐, $g_j P$ 在 $x = b + c u$ 处的跳跃拉回原型 $P$ 后给出有向凸包边 $e'$ 上斜率为 $+c$ 且截距为 $b - a < b$ 的跳跃, 与 $b$ 的最小性矛盾.
+
+**第二种可能.** 凸包 $g_j K$ 只以单个顶点 $V'$ 接触外框边 $E^*$. 若 $V'$ 是 $E^*$ 的端点, 同样由 $V' \in g_j P$ 及外框顶点只属于唯一一份知 $g_j K$ 在该角处的两条边必与外框两条边重合, 不可能只以单点接触 $E^*$. 故 $V'$ 位于 $E^*$ 的开线段内部, 设其横坐标为 $a \in (0, 1)$. 由第 2.1 节, $g_j P$ 在凸包 $g_j K$ 的顶点 $V'$ 附近填满整个凸包角, 故再将 $u > 0$ 取充分小后, $g_j P$ 在截线 $L_u$ 上位于 $V'$ 附近的部分就等于该凸包角在 $L_u$ 上截出的闭区间. 从有向外框边 $E^*$ 的正方向绕点 $V'$ 向 $T$ 的内侧半平面量角, 设 $g_j K$ 从 $V'$ 出发的两条边射线的角度分别为 $\alpha$ 与 $\alpha + \pi - 2\pi/n$. 因为 $g_j K$ 只以单点 $V'$ 接触 $E^*$ 且包含在 $T$ 的内侧半平面内, 这两条射线都严格指向开半平面内部, 故 $\alpha > 0$ 且 $\alpha + \pi - 2\pi/n < \pi$, 即
+
+$$
+0 < \alpha < \frac{2\pi}{n}.
+$$
+
+于是在充分小的 $u > 0$ 处, $g_j P$ 在 $L_u$ 上截出的单个闭区间两端轨迹分别为 $x = a + u \cot(\alpha + \pi - 2\pi/n)$ 与 $x = a + u \cot \alpha$. 由 $0 < \alpha < 2\pi/n < \pi/2$ 知右端斜率满足
+
+$$
+\cot \alpha > \cot\frac{2\pi}{n} = c.
+$$
+
+由 $0 < 2\pi/n - \alpha < 2\pi/n < \pi/2$ 知左端斜率满足
+
+$$
+\cot\Bigl(\alpha + \pi - \frac{2\pi}{n}\Bigr) = -\cot\Bigl(\frac{2\pi}{n} - \alpha\Bigr) < -c < c.
+$$
+
+两端斜率均不等于 $+c$, 不能抵消 $g_{i_0} P$ 在 $x = b + c u$ 处的跳跃.
+
+两种可能均导出矛盾, 故反设不成立, 必存在 $i \neq j$ 使得 $T_i = T_j$, 即 $g_j g_i^{-1} T = T$. 定理 1 证毕.
+
+## 3. 群环上的奇次边法向方程与有向面积整除引理
+
+自本节起将平面等同于复平面 $\mathbb{C}$, 将正 $n$ 边形 $T$ ($n \geqslant 5$) 的中心置于原点 $0$, 并旋转坐标轴使 $T$ 的一条边的向外单位法向为复数 $1$.
+
+设 $g_1, \ldots, g_k$ 给出 $T$ 的一个 $k$ 份全等分割. 若将第一份 $g_1 P$ 取作新的参考原型, 并用 $g_i g_1^{-1}$ 替代原来的 $g_i$ ($1 \leqslant i \leqslant k$), 则各份图形 $g_1 P, \ldots, g_k P$ 本身保持不变, 任意两份之间的取向异同及相对运动 $(g_j g_1^{-1})(g_i g_1^{-1})^{-1} = g_j g_i^{-1}$ 也完全不变. 因此不妨直接假定 $g_1$ 为恒等变换, 并将每个运动写为 $g_i(z) = U_i(z) + t_i$, 其中 $U_i \in \mathrm{O}(2)$, $t_i \in \mathbb{C}$, 且 $U_1 = \operatorname{id}$, $t_1 = 0$.
+
+将下标集 $\{1, \ldots, k\}$ 按取向分为保向集与反向集, 分别记作 $+$ 与 $-$. 当 $i \in +$ 时, $U_i(z) = u_i z$, 其中 $|u_i| = 1$, 特别有 $1 \in +$ 且 $u_1 = 1$. 当 $i \in -$ 时, $U_i(z) = u_i \bar{z}$, 其中 $|u_i| = 1$.
+
+记单位圆周为 $S^1 = \{v \in \mathbb{C} \mid |v| = 1\}$, 记全体复单位根组成的乘法子群为 $\mu_\infty \subset S^1$. 对任意 $v \in S^1$, 记 $[v]$ 为 $v$ 在商群 $S^1 / \mu_\infty$ 中的像, 并将商群 $S^1 / \mu_\infty$ 的群运算改写为加法, 于是 $[1] = 0$, $[-1] = 0$, $[v w] = [v] + [w]$, $[\bar{v}] = [v^{-1}] = -[v]$. 由于 $S^1 / \mu_\infty$ 同构于 $\mathbb{R} / \mathbb{Q}$, 它是无挠交换群. 令 $\Gamma \subset S^1 / \mu_\infty$ 为由全体乘子像 $[u_i]$ ($1 \leqslant i \leqslant k$) 以及原型 $P$ 与外框 $T$ 所有边界边的向外单位法向像共同生成的子群. 因为 $P$ 与 $T$ 均只有有限条边界边, $\Gamma$ 是有限生成无挠交换群, 即有限秩自由交换群.
+
+考察同取向两份 $i, j$ 之间的相对变换 $g_j g_i^{-1}$, 其线性部分为 $U_j U_i^{-1} \in \mathrm{SO}(2)$. 若 $i, j \in +$, 则 $U_j U_i^{-1}(z) = u_j u_i^{-1} z$, 旋转乘子在 $S^1 / \mu_\infty$ 中的像为 $[u_j] - [u_i]$. 若 $i, j \in -$, 由 $|u_i| = 1$ 知 $U_i^{-1}(z) = u_i \bar{z}$, 故
+
+$$
+U_j U_i^{-1}(z) = u_j \overline{u_i \bar{z}} = u_j u_i^{-1} z,
+$$
+
+其旋转乘子在 $S^1 / \mu_\infty$ 中的像同样为 $[u_j] - [u_i]$. 因此, 第 1 节定义的同取向相对旋转角模去有理倍整圈后生成的子群, 在同构 $S^1 / \mu_\infty \cong \mathbb{R} / 2\pi\mathbb{Q}$ 下恰为由保向类内部全部次数差 $[u_j] - [u_i]$ ($i, j \in +$) 与反向类内部全部次数差 $[u_j] - [u_i]$ ($i, j \in -$) 在 $\Gamma$ 中生成的子群, 记该子群为 $J \subseteq \Gamma$. 于是有 $\operatorname{rank} J = d$. 若再记 $G = \langle U_1, \ldots, U_k \rangle \subset \mathrm{O}(2)$ 及 $L = G \cap \mathrm{SO}(2)$, 因 $u_1 = 1 \in +$ 使全部保向次数 $[u_i]$ 已属于 $J$, 任意两个反射 $U_i, U_j$ ($i, j \in -$) 的乘积给出次数差 $[u_i] - [u_j] \in J$, 而含偶数个反射的任意乘积中夹在成对反射之间的保向旋转仅将次数变号, 故 $L$ 模去有限阶旋转子群后的像也恰好等于 $J$.
+
+在自由交换群 $\Gamma$ 的复群环 $\mathbb{C}[\Gamma]$ 中, 将群元 $\gamma \in \Gamma$ 对应的基元写作形式单项式 $X^\gamma$, 满足 $X^{\gamma_1} X^{\gamma_2} = X^{\gamma_1 + \gamma_2}$ 及 $X^0 = 1$. 因为 $\Gamma \cong \mathbb{Z}^r$ (其中 $r = \operatorname{rank} \Gamma$), $\mathbb{C}[\Gamma]$ 同构于 $r$ 元复系数 Laurent 多项式环, 是整环. 对任一元素 $H = \sum_{\gamma \in \Gamma} c_\gamma X^\gamma \in \mathbb{C}[\Gamma]$, 定义共轭反转对合
+
+$$
+H^* = \sum_{\gamma \in \Gamma} \overline{c_\gamma} X^{-\gamma}.
+$$
+
+该映射满足 $(H_1 H_2)^* = H_1^* H_2^*$ 与 $(H^*)^* = H$. 当 $H$ 的系数全为实数时, $H^*$ 仅将各单项式的指数取负.
+
+### 3.1 边界外法向的奇次幂方程
+
+对任意有限个实心闭多边形之并 $Q$, 其拓扑边界 $\partial Q$ 可细分为有限条互不重叠的直线段, 每条边界边 $e \subset \partial Q$ 具有长度 $|e| > 0$ 与指向 $Q$ 外部的单位法向复数 $\nu_e \in S^1$. 对任意正奇数 $l$, 定义 $\mathbb{C}[\Gamma]$ 中的多项式
+
+$$
+A_l = \sum_{i \in +} u_i^l X^{[u_i]}, \qquad B_l = \sum_{i \in -} u_i^l X^{[u_i]}, \qquad W_l(Q) = \sum_{e \subset \partial Q} |e| \nu_e^l X^{[\nu_e]}.
+$$
+
+当若干个有限闭多边形并集内部两两不交地拼合时, 公共内边两侧的向外单位法向互为相反数 $\nu_e$ 与 $-\nu_e$. 因为 $-1 \in \mu_\infty$, 有 $[-\nu_e] = [\nu_e]$, 单项式 $X^{[-\nu_e]} = X^{[\nu_e]}$ 不变, 而 $l$ 为奇数使 $(-\nu_e)^l = -\nu_e^l$ 恰好变号, 故所有公共内边在求和中逐段精确抵消. 同时平移不改变边长与外法向. 对单份运动 $g_i P = U_i(P) + t_i$, 若 $i \in +$, 每条边 $e \subset \partial P$ 的像边外法向为 $u_i \nu_e$, 次数变为 $[u_i] + [\nu_e]$, 系数乘 $u_i^l$, 故 $W_l(g_i P) = u_i^l X^{[u_i]} W_l(P)$. 若 $i \in -$, 反射加旋转 $z \mapsto u_i \bar{z} + t_i$ 将外法向 $\nu_e$ 映为 $u_i \overline{\nu_e}$, 次数变为 $[u_i] - [\nu_e]$, 系数变为 $|e| u_i^l \overline{\nu_e^l}$, 故 $W_l(g_i P) = u_i^l X^{[u_i]} W_l(P)^*$. 对分割 $T = \bigcup_{i=1}^k g_i P$ 求和即得
+
+$$
+A_l W_l(P) + B_l W_l(P)^* = W_l(T).
+$$
+
+在所取坐标系下, 正 $n$ 边形 $T$ 的一条边外法向为 $1$, 其余各边外法向依次为 $\zeta^m$ ($0 \leqslant m \leqslant n - 1$), 其中 $\zeta = \mathrm{e}^{2\pi\mathrm{i}/n}$ 为本原 $n$ 次单位根. 因 $[\zeta^m] = 0$, 设 $T$ 的边长为 $\ell_T > 0$, 则有
+
+$$
+W_l(T) = \ell_T \sum_{m=0}^{n-1} \zeta^{m l}.
+$$
+
+取 $l = 1$, 因 $n \geqslant 5$, 有 $\sum_{m=0}^{n-1} \zeta^m = 0$, 故 $W_1(T) = 0$, 得 $A_1 W_1(P) + B_1 W_1(P)^* = 0$. 对此式作用对合 $*$ 又得 $A_1^* W_1(P)^* + B_1^* W_1(P) = 0$. 第一式乘 $A_1^*$ 减去第二式乘 $B_1$, 消去 $W_1(P)^*$ 得 $(A_1 A_1^* - B_1 B_1^*) W_1(P) = 0$. 因为 $\mathbb{C}[\Gamma]$ 是整环, 只要 $W_1(P) \neq 0$, 就必有
+
+$$
+A_1 A_1^* = B_1 B_1^*.
+$$
+
+另一方面, 当 $n$ 本身为奇数时, 可取奇数 $l = n$. 此时对一切 $m$ 有 $\zeta^{m n} = 1$, 故 $W_n(T) = n \ell_T > 0$ 为外框周长. 令 $F_n = W_n(P) / (n \ell_T) \in \mathbb{C}[\Gamma]$, 则有 $A_n F_n + B_n F_n^* = 1$. 对此式取 $*$ 得 $A_n^* F_n^* + B_n^* F_n = 1$, 同样消去 $F_n^*$ 即得恒等式
+
+$$
+A_n F_n + B_n F_n^* = 1, \qquad (A_n A_n^* - B_n B_n^*) F_n = A_n^* - B_n.
+$$
+
+### 3.2 有向面积方程与 Laurent 多项式整除引理
+
+现在考察 $W_1(P) = 0$ 的情形. 对任意两个复数 $w_1, w_2 \in \mathbb{C}$, 记它们的实欧氏内积为 $\langle w_1, w_2 \rangle = \operatorname{Re}(\overline{w_1} w_2)$. 对任意有限个实心闭多边形之并 $Q$, 定义实系数 Laurent 多项式
+
+$$
+M_Q = \sum_{e \subset \partial Q} |e| \langle \nu_e, x_e \rangle X^{[\nu_e]} \in \mathbb{R}[\Gamma],
+$$
+
+其中 $x_e \in e$ 是边界边 $e$ 上任取的一点. 因为边 $e$ 与法向 $\nu_e$ 垂直, $\langle \nu_e, x_e \rangle$ 与点 $x_e$ 在边 $e$ 上的选取无关. 在内部不交的拼合中, 公共内边两侧法向相反 $\pm \nu_e$ 而次数 $[\pm \nu_e] = [\nu_e]$ 相同, 内积 $\langle \pm \nu_e, x_e \rangle$ 变号, 故内边同样逐段抵消, $M_Q$ 对内部不交的拼合可加.
+
+对正 $n$ 边形 $T$, 因每条边 $[\nu_e] = 0$, 由平面散度定理 (或以中心 $0$ 为顶点将 $T$ 剖分为 $n$ 个三角形求和) 知 $M_T = 2|T| > 0$, 其中 $|T|$ 表示 $T$ 的面积.
+
+当 $W_1(P) = 0$ 时, 在每一个次数 $\gamma \in \Gamma$ 上, 原型边界中满足 $[\nu_e] = \gamma$ 的各边加权法向之和 $\sum_{[\nu_e] = \gamma} |e| \nu_e$ 均为零. 对任意第 $i$ 份 $g_i P = U_i(P) + t_i$, 先看正交变换 $U_i(P)$. 正交变换保持边长与实内积 $\langle U_i(\nu_e), U_i(x_e) \rangle = \langle \nu_e, x_e \rangle$. 若 $i \in +$, 外法向变为 $u_i \nu_e$, 次数平移 $+[u_i]$, 故 $M_{U_i(P)} = X^{[u_i]} M_P$, 且 $W_1(U_i(P)) = u_i X^{[u_i]} W_1(P) = 0$. 若 $i \in -$, 外法向变为 $u_i \overline{\nu_e}$, 次数变为 $[u_i] - [\nu_e]$, 因 $M_P$ 系数全为实数, 故 $M_{U_i(P)} = X^{[u_i]} M_P^*$, 且 $W_1(U_i(P)) = u_i X^{[u_i]} W_1(P)^* = 0$. 再加上平移 $t_i$, 在每个次数 $\gamma$ 上的位移改变量恰为该次数上外法向加权和与 $t_i$ 的实内积, 因 $W_1(U_i(P)) = 0$, 该改变量在每个次数上皆为零, 即 $M_{U_i(P) + t_i} = M_{U_i(P)}$. 于是定义非负整系数 Laurent 多项式
+
+$$
+A = \sum_{i \in +} X^{[u_i]} \in \mathbb{Z}[\Gamma], \qquad B = \sum_{i \in -} X^{[u_i]} \in \mathbb{Z}[\Gamma],
+$$
+
+并令 $F = M_P / (2|T|) \in \mathbb{R}[\Gamma]$, 对分割 $T = \bigcup_{i=1}^k g_i P$ 求和便得到
+
+$$
+A F + B F^* = 1.
+$$
+
+**引理 1.** 设 $\Gamma$ 为有限秩自由交换群, $A, B \in \mathbb{Z}[\Gamma]$ 为系数非负的整系数 Laurent 多项式, 各项系数总和为 $A(1) + B(1) = k \geqslant 1$. 若存在实系数有限支集 Laurent 多项式 $F \in \mathbb{R}[\Gamma]$ 满足 $A F + B F^* = 1$, 则整数 $k$ 整除整系数 Laurent 多项式
+
+$$
+D = A A^* - B B^* \in \mathbb{Z}[\Gamma]
+$$
+
+的每一个系数.
+
+**证明.** 若 $D = 0$, 结论平凡成立. 下设 $D \neq 0$. 首先将恒等式 $A F + B F^* = 1$ 中的所有单项式 $X^\gamma$ 置为 $1$. 因为 $F$ 系数为实数, 有 $F^*(1) = F(1)$, 代入得 $(A(1) + B(1)) F(1) = 1$, 即 $k F(1) = 1$, 故 $F(1) = 1/k$.
+
+其次对 $A F + B F^* = 1$ 作用对合 $*$ 得 $A^* F^* + B^* F = 1$, 消去 $F^*$ 得
+
+$$
+D F = A^* - B.
+$$
+
+记 $F$ 的有限支集为 $S_F \subset \Gamma$. 因为 $\mathbb{R}[\Gamma]$ 是整环且 $D \neq 0$, 映射 $H \mapsto D H$ 是从以 $\{X^\gamma \mid \gamma \in S_F\}$ 为基的有限维实向量空间到以 $\{X^\gamma \mid \gamma \in \operatorname{supp}(D) + S_F\}$ 为基的有限维实向量空间的单射线性映射, 且它在上述单项式基下的矩阵元全为整数. 由于右端 $A^* - B$ 的系数全为整数, 该有理矩阵线性方程组的唯一实数解必为有理数解, 即 $F \in \mathbb{Q}[\Gamma]$.
+
+设 $m \geqslant 1$ 为 $F$ 全体有理系数的最小正公分母, 则 $m F \in \mathbb{Z}[\Gamma]$ 且 $m F$ 的全体整系数的最大公因数为 $1$. 在 $X^\gamma = 1$ 处求值得整数 $(m F)(1) = m F(1) = m / k$, 故 $k \mid m$.
+
+记非零整系数多项式 $D$ 全体系数的最大正公因数为 $g \geqslant 1$, 写 $D = g D_0$, 其中 $D_0 \in \mathbb{Z}[\Gamma]$ 全体系数的最大公因数为 $1$. 对整除 $m$ 的任一素数 $p$, 在模 $p$ 归约环 $\mathbb{F}_p[\Gamma] \cong \mathbb{F}_p[Y_1^{\pm 1}, \ldots, Y_r^{\pm 1}]$ 中, 有 $D_0 \bmod p \neq 0$ 且 $(m F) \bmod p \neq 0$. 因为 $\mathbb{F}_p[\Gamma]$ 是整环, 乘积 $(D_0 \cdot m F) \bmod p \neq 0$, 即 $D_0 \cdot m F$ 至少有一个整系数不被 $p$ 整除. 但在 $\mathbb{Z}[\Gamma]$ 中有等式
+
+$$
+g (D_0 \cdot m F) = D (m F) = m (A^* - B),
+$$
+
+右端每一个整系数均被 $m$ 整除, 故 $m$ 中所含素数 $p$ 的最高幂次必整除 $g$. 对 $m$ 的全体素因子合并即得 $m \mid g$. 结合 $k \mid m$ 知 $k \mid g$, 即 $k$ 整除 $D$ 的每一个系数. 引理 1 证毕.
+
+## 4. 一般秩上界与偶数份达到上界时的运动归约
+
+本节将第 3 节的两个分支纳入同一个分组计数框架, 先证明一般秩上界 $d \leqslant \lfloor k/2 \rfloor - 1$, 再对奇数 $n \geqslant 5$ 与偶数 $k \geqslant 6$ 给出达到等号 $d = k/2 - 1$ 时的完整运动归约.
+
+### 4.1 支集方向空间与一般上界
+
+由第 3 节知必有以下两个分支之一成立.
+
+第一个分支为 $W_1(P) \neq 0$, 此时在 $\mathbb{C}[\Gamma]$ 中成立等式
+
+$$
+A_1 A_1^* = B_1 B_1^*.
+$$
+
+第二个分支为 $W_1(P) = 0$, 此时 $A F + B F^* = 1$, 由引理 1 知 $k$ 整除 $D = A A^* - B B^*$ 的各个整系数. 任取整除 $k$ 的一个素数 $p$ (当 $k$ 为偶数时可固定取 $p = 2$), 将 $D$ 对素数 $p$ 取模, 即在有限域群环 $\mathbb{F}_p[\Gamma]$ 中成立等式
+
+$$
+(A \bmod p)(A \bmod p)^* = (B \bmod p)(B \bmod p)^*.
+$$
+
+在两个分支中, 都将全部 $k$ 个运动按取向 ($+$ 或 $-$) 与次数 $[u_i] \in \Gamma$ 分成若干组, 同取向且同次数的项归入同一组. 在第一个分支中, 每组的合并系数取该组各乘子 $u_i$ 在 $\mathbb{C}$ 中的和. 在第二个分支中, 每组的合并系数取该组所含项数 (重数) 在 $\mathbb{F}_p$ 中的剩余类. 合并系数为零的组称为零组, 合并系数非零的组称为非零组. 因为单个单位复数模为 $1 \neq 0$, 且单个项的重数 $1$ 在 $\mathbb{F}_p$ 中不为 $0$, 故每一个零组至少含有 $2$ 项. 记零组的总数为 $t \geqslant 0$.
+
+若所有组都是零组, 则总组数至多为 $\lfloor k/2 \rfloor$. 由于子群 $J$ 由保向类内部各组次数差与反向类内部各组次数差生成, 当只有一类取向非空时, 至多 $\lfloor k/2 \rfloor$ 个次数的两两之差至多由 $\lfloor k/2 \rfloor - 1$ 个差生成, 得 $d \leqslant \lfloor k/2 \rfloor - 1$. 当两类取向均非空时, 保向组与反向组各自先选一个基点次数后, 内部差的总生成元个数至多为 $\lfloor k/2 \rfloor - 2$.
+
+下设至少存在一个非零组. 此时无论在域 $K = \mathbb{C}$ 还是 $K = \mathbb{F}_p$ 上, 方程 $P_+ P_+^* = P_- P_-^*$ (其中 $P_+, P_- \in K[\Gamma]$ 分别为两侧合并同类项后的多项式) 的一侧非零, 因而两侧均非零. 记 $P_+$ 与 $P_-$ 在 $\Gamma$ 中的非零支集分别为有限非空集 $S_+$ 与 $S_-$, 并将 $\Gamma$ 嵌入有限维实向量空间 $V = \Gamma \otimes_{\mathbb{Z}} \mathbb{R}$.
+
+我们证明 $S_+$ 与 $S_-$ 在 $V$ 中的仿射包具有相同的方向子空间, 即 $\operatorname{Span}_{\mathbb{R}}(S_+ - S_+) = \operatorname{Span}_{\mathbb{R}}(S_- - S_-)$. 任取实线性泛函 $\varphi \in V^*$. 因为有限集 $S_+ \cup S_-$ 中两两不同点的差只有有限个非零向量, 可选取辅助泛函 $\psi \in V^*$ 在这些非零差上均不为零. 对一切充分小的正数 $\varepsilon > 0$, 扰动泛函 $\varphi_\varepsilon = \varphi + \varepsilon \psi$ 在 $S_+$ 上达到唯一最大值点 $\gamma_+^{\max}$ 与唯一最小值点 $\gamma_+^{\min}$, 在 $S_-$ 上也达到唯一最大值点 $\gamma_-^{\max}$ 与唯一最小值点 $\gamma_-^{\min}$. 在乘积 $P_+ P_+^* \in K[\Gamma]$ 中, 使 $\varphi_\varepsilon$ 达到最大值的指数 $\gamma_1 - \gamma_2$ ($\gamma_1, \gamma_2 \in S_+$) 唯一由 $\gamma_1 = \gamma_+^{\max}$ 与 $\gamma_2 = \gamma_+^{\min}$ 给出, 因域 $K$ 无零因子, 该项系数非零且无其他项与之抵消, 故
+
+$$
+\max_{\eta \in \operatorname{supp}(P_+ P_+^*)} \varphi_\varepsilon(\eta) = \varphi_\varepsilon(\gamma_+^{\max}) - \varphi_\varepsilon(\gamma_+^{\min}).
+$$
+
+对 $P_- P_-^*$ 同理. 由 $P_+ P_+^* = P_- P_-^*$ 知两端在 $\varphi_\varepsilon$ 下的最大值相等, 令 $\varepsilon \to 0^+$ 即得投影宽度恒等式
+
+$$
+\max_{\gamma \in S_+} \varphi(\gamma) - \min_{\gamma \in S_+} \varphi(\gamma) = \max_{\gamma \in S_-} \varphi(\gamma) - \min_{\gamma \in S_-} \varphi(\gamma).
+$$
+
+特别地, $\varphi$ 在 $S_+ - S_+$ 上恒为零当且仅当左端宽度为零, 亦即当且仅当右端宽度为零, 即 $\varphi$ 在 $S_- - S_-$ 上恒为零. 故两个方向子空间完全重合, 记该公共子空间为 $V_0 = \operatorname{Span}_{\mathbb{R}}(S_+ - S_+) = \operatorname{Span}_{\mathbb{R}}(S_- - S_-)$, 并记其维数为 $s = \dim_{\mathbb{R}} V_0 \geqslant 0$.
+
+因为 $S_+ - S_+$ 与 $S_- - S_-$ 均张成 $s$ 维空间 $V_0$, 点集 $S_+$ 与 $S_-$ 各自至少含有 $s + 1$ 个仿射独立的点, 从而 $|S_+| \geqslant s + 1$ 且 $|S_-| \geqslant s + 1$. 每个非零组至少含 $1$ 项, 每个零组至少含 $2$ 项. 同时在保向非零支集 $S_+$ 中任选一个基点 $\alpha_0$, 在反向非零支集 $S_-$ 中任选一个基点 $\beta_0$, 则两类非零组内部次数差均落在 $V_0$ 内, 而 $t$ 个零组各自减去同取向基点 ($\alpha_0$ 或 $\beta_0$) 至多再增加 $t$ 个生成向量. 于是同时成立
+
+$$
+d \leqslant s + t, \qquad k \geqslant 2(s + 1) + 2t,
+$$
+
+故总有 $d \leqslant \lfloor k/2 \rfloor - 1$.
+
+自此在本节余下部分假定 $k \geqslant 6$ 为偶数, $n \geqslant 5$ 为奇数, 且达到上述上界等号 $d = k/2 - 1$ (此时 $d \geqslant 2 > 0$). 对照上述不等式取等条件可知, 若全是零组, 则必须只有一类取向 (即全在保向类中), 共有 $k/2$ 个零组, 每组恰含 $2$ 项. 若存在非零组, 则必须满足 $d = s + t$ 与 $k = 2(s + 1 + t)$, 这迫使 $|S_+| = |S_-| = s + 1$, 点集 $S_+$ 与 $S_-$ 各自恰由 $s + 1$ 个仿射独立的点组成, 每一个非零组都恰好只有 $1$ 项, 全部 $t$ 个零组都恰好各有 $2$ 项, 并且这 $t$ 个零组的次数各自减去同取向非零组基点 ($\alpha_0$ 或 $\beta_0$) 后在商空间 $V / V_0$ 中的像线性无关.
+
+### 4.2 有向面积分支不能达到上界
+
+假设在 $d = k/2 - 1 \geqslant 2$ 时第二个分支 $W_1(P) = 0$ 成立, 即 $A F + B F^* = 1$ 成立, 且以素数 $p = 2$ 定义分组.
+
+首先两类取向必须都非空. 事实上, $1 \in +$ 保证 $A \neq 0$. 若 $B = 0$, 则 $A F = 1$, 对任意实线性泛函用第 4.1 节的唯一极值点论证知 $\operatorname{supp}(A)$ 的投影宽度加上 $\operatorname{supp}(F)$ 的投影宽度等于 $\operatorname{supp}(1)$ 的投影宽度 $0$, 故 $A$ 只含单个次数, 推出 $d = 0$, 矛盾. 既然两类取向均非空, 由第 4.1 节知不可能全是零组, 故必存在非零组, 两侧各有 $s + 1$ 个重数为 $1$ 的仿射独立非零组, 以及共 $t$ 个重数为 $2$ 的零组.
+
+若 $t \geqslant 1$, 任取一个零组, 设其次数为 $\gamma_0$ (重数为 $2$). 不妨设该零组位于保向类中 (位于反向类中只需对 $-D$ 作完全对称的推理), 并任取保向非零支集中的一个次数 $\alpha \in S_+$ (重数为 $1$), 考察差值 $\delta = \gamma_0 - \alpha \in \Gamma$. 在商空间 $V / V_0$ 中, 整个 $S_+$ 映为同一个点 $[\alpha_0]$, 整个 $S_-$ 映为同一个点 $[\beta_0]$. 若保向类中某两组的次数 $\gamma_1, \gamma_2$ 满足 $\gamma_1 - \gamma_2 = \gamma_0 - \alpha$, 模去 $V_0$ 后得 $[\gamma_1 - \alpha_0] - [\gamma_2 - \alpha_0] = [\gamma_0 - \alpha_0] \neq 0$. 由全体 $t$ 个零组相对各自同侧基点在 $V / V_0$ 中的像线性无关, 必有 $\gamma_1 = \gamma_0$ 且 $[\gamma_2 - \alpha_0] = 0$, 即 $\gamma_2 \in S_+$, 再回代 $\gamma_1 - \gamma_2 = \gamma_0 - \alpha$ 即得 $\gamma_2 = \alpha$. 同理, 若反向类中某两组次数 $\eta_1, \eta_2$ 满足 $\eta_1 - \eta_2 = \gamma_0 - \alpha$, 模去 $V_0$ 后左端是反向零组对应独立向量的组合, 不可能等于非零的保向零组独立向量 $[\gamma_0 - \alpha_0]$. 因此次数 $\delta$ 在 $D = A A^* - B B^*$ 中仅由保向类中的有序对 $(\gamma_0, \alpha)$ 唯一给出, 其整系数的绝对值等于这两组的重数之积 $2 \times 1 = 2$. 但 $k \geqslant 6 > 2$, 这与引理 1 中 $k$ 整除 $D$ 的每个系数矛盾.
+
+于是必有 $t = 0$, 此时无零组且 $s = d \geqslant 2$. 设 $S_+ = \{\alpha_0, \alpha_1, \ldots, \alpha_s\}$, 则 $A = \sum_{r=0}^s X^{\alpha_r}$. 因为 $S_+$ 是仿射独立点集, 若对 $p \neq q$ 与 $p' \neq q'$ 有 $\alpha_p - \alpha_q = \alpha_{p'} - \alpha_{q'}$, 则系数和为零的仿射组合 $\alpha_p - \alpha_q - \alpha_{p'} + \alpha_{q'} = 0$ 迫使 $p = p'$ 且 $q = q'$, 即 $S_+$ 中不同两点的非零差两两互异. 对 $S_-$ 同理. 因此 $A A^*$ 与 $B B^*$ 的常数项同为 $s + 1$, 各自所有非零指数项的系数均为 $1$, 故 $D = A A^* - B B^*$ 的常数项为 $0$, 其余各项系数只可能取 $1, 0, -1$, 绝对值均小于 $k$. 由引理 1 知 $D = 0$, 代入消元式 $D F = A^* - B$ 得 $B = A^*$, 从而 $A F + A^* F^* = 1$.
+
+然而 $\alpha_1 - \alpha_0, \ldots, \alpha_s - \alpha_0$ 在 $V$ 中 $\mathbb{R}$-线性无关 ($s \geqslant 2$), 故存在实线性泛函 $\theta \in V^*$ 使得对每个 $r \in \{1, \ldots, s\}$ 都有
+
+$$
+\theta(\alpha_r - \alpha_0) = \frac{2\pi r}{s + 1}.
+$$
+
+将群同态 $\gamma \mapsto \mathrm{e}^{\mathrm{i}\theta(\gamma)}$ 线性延拓为环同态 $\widetilde{\chi}$ 从 $\mathbb{C}[\Gamma]$ 映到 $\mathbb{C}$, 则对一切 $H \in \mathbb{C}[\Gamma]$ 都有 $\widetilde{\chi}(H^*) = \overline{\widetilde{\chi}(H)}$. 但在此同态下
+
+$$
+\widetilde{\chi}(A) = \mathrm{e}^{\mathrm{i}\theta(\alpha_0)} \sum_{r=0}^s \mathrm{e}^{2\pi\mathrm{i} r / (s + 1)} = 0,
+$$
+
+故 $\widetilde{\chi}(A^*) = 0$, 代入 $A F + A^* F^* = 1$ 得 $0 = 1$, 矛盾. 因此有向面积分支绝不能达到上界 $d = k/2 - 1$.
+
+### 4.3 外法向一次分支中全零组与正维支集空间的排除
+
+由第 4.2 节知, 当奇数 $n \geqslant 5$ 且偶数 $k \geqslant 6$ 达到 $d = k/2 - 1$ 时, 必有 $W_1(P) \neq 0$, 即处于第一个分支 $A_1 A_1^* = B_1 B_1^*$. 同时由第 3.1 节, 对奇数 $l = n$ 有
+
+$$
+A_n F_n + B_n F_n^* = 1, \qquad (A_n A_n^* - B_n B_n^*) F_n = A_n^* - B_n.
+$$
+
+在第一个分支中, 每个两项零组内的两个单位复数乘子之和为零, 故两乘子必互为相反数 $w$ 与 $-w$. 因为 $n$ 为奇数, $(-w)^n = -w^n$, 每个两项零组在 $A_n$ 与 $B_n$ 中依然满足 $w^n X^{[w]} + (-w)^n X^{[w]} = 0$, 全部抵消为零.
+
+若所有组都是零组, 则全部组均为两项零组, 于是 $A_n = 0$ 且 $B_n = 0$, 代入 $A_n F_n + B_n F_n^* = 1$ 得 $0 = 1$, 矛盾.
+
+故必存在非零组. 由第 4.1 节, 保向非零组恰为 $s + 1$ 个单项 $u_{+,r} X^{\alpha_r}$ ($0 \leqslant r \leqslant s$), 反向非零组也恰为 $s + 1$ 个单项 $u_{-,r} X^{\beta_r}$ ($0 \leqslant r \leqslant s$), 其中 $S_+ = \{\alpha_0, \ldots, \alpha_s\}$ 与 $S_- = \{\beta_0, \ldots, \beta_s\}$ 均为仿射独立点集, 其余 $t$ 个零组全为两项相反数零组. 因此在 $l = 1$ 与 $l = n$ 时消去两项零组后分别为
+
+$$
+A_1 = \sum_{r=0}^s u_{+,r} X^{\alpha_r}, \qquad B_1 = \sum_{r=0}^s u_{-,r} X^{\beta_r},
+$$
+
+以及
+
+$$
+A_n = \sum_{r=0}^s u_{+,r}^n X^{\alpha_r}, \qquad B_n = \sum_{r=0}^s u_{-,r}^n X^{\beta_r}.
+$$
+
+因为 $S_+$ 与 $S_-$ 各自仿射独立, $S_+$ 中所有 $s(s + 1)$ 个有序不同点对的非零差 $\alpha_p - \alpha_q$ ($p \neq q$) 两两互异, $S_-$ 中所有非零差 $\beta_{p'} - \beta_{q'}$ ($p' \neq q'$) 也两两互异. 比较恒等式 $A_1 A_1^* = B_1 B_1^*$ 两端每一个非零指数处的单项式, 知存在点对之间的双射将 $(p, q)$ 对应到 $(p', q')$, 满足 $\alpha_p - \alpha_q = \beta_{p'} - \beta_{q'}$ 且 $u_{+,p} \overline{u_{+,q}} = u_{-,p'} \overline{u_{-,q'}}$. 对后一等式两边同取 $n$ 次幂得 $u_{+,p}^n \overline{u_{+,q}^n} = u_{-,p'}^n \overline{u_{-,q'}^n}$. 又 $A_n A_n^*$ 与 $B_n B_n^*$ 的常数项同为 $s + 1$, 逐项求和即证得 $A_n A_n^* = B_n B_n^*$. 代入消元式 $(A_n A_n^* - B_n B_n^*) F_n = A_n^* - B_n$, 得 $B_n = A_n^*$, 进而
+
+$$
+A_n F_n + A_n^* F_n^* = 1.
+$$
+
+假定 $s \geqslant 1$. 对每个 $r \in \{0, 1, \ldots, s\}$, 将单位复数 $u_{+,r}^n$ 写为 $\mathrm{e}^{\mathrm{i}\phi_r}$ ($\phi_r \in \mathbb{R}$). 因 $\alpha_1 - \alpha_0, \ldots, \alpha_s - \alpha_0$ 在 $V$ 中 $\mathbb{R}$-线性无关, 可取实线性泛函 $\theta \in V^*$ 使得对每个 $r \in \{1, \ldots, s\}$ 都有
+
+$$
+\theta(\alpha_r - \alpha_0) = \frac{2\pi r}{s + 1} - (\phi_r - \phi_0).
+$$
+
+将群同态 $\gamma \mapsto \mathrm{e}^{\mathrm{i}\theta(\gamma)}$ 延拓为从 $\mathbb{C}[\Gamma]$ 到 $\mathbb{C}$ 的环同态 $\widetilde{\chi}$, 同样有 $\widetilde{\chi}(H^*) = \overline{\widetilde{\chi}(H)}$, 且因 $s + 1 \geqslant 2$ 有
+
+$$
+\widetilde{\chi}(A_n) = \sum_{r=0}^s \mathrm{e}^{\mathrm{i}(\phi_r + \theta(\alpha_r))} = \mathrm{e}^{\mathrm{i}(\phi_0 + \theta(\alpha_0))} \sum_{r=0}^s \mathrm{e}^{2\pi\mathrm{i} r / (s + 1)} = 0.
+$$
+
+于是 $\widetilde{\chi}(A_n^*) = 0$, 作用于 $A_n F_n + A_n^* F_n^* = 1$ 得 $0 = 1$, 矛盾. 因此必有 $s = 0$.
+
+### 4.4 偶数份达到上界时的外框反射对与半转对标准形
+
+由 $s = 0$ 知 $t = d = k/2 - 1 \geqslant 2$. 此时保向类恰有一个单项非零组 $u X^\alpha$ ($|u| = 1$), 反向类恰有一个单项非零组 $v X^\beta$ ($|v| = 1$), 其余 $k - 2 = 2d$ 个运动组成 $d$ 个两项零组, 每组内两项同取向且乘子互为相反数. 由 $A_n = u^n X^\alpha$, $B_n = v^n X^\beta$ 及已证的 $B_n = A_n^*$, 比较指数与系数得
+
+$$
+\alpha + \beta = 0, \qquad (u v)^n = 1.
+$$
+
+同时, 因为 $V_0 = \{0\}$, 这 $d$ 个零组的次数各自减去同取向单项非零组的次数 ($\alpha$ 或 $\beta$) 后, 在自由交换群 $\Gamma$ 中 $\mathbb{Z}$-线性无关.
+
+现在应用第 2 节的定理 1. 因 $n \geqslant 5$, 在给定的 $k$ 个运动 $g_1, \ldots, g_k$ 中必存在两个不同下标 $p \neq q$ 使得 $g_q g_p^{-1} T = T$. 因为 $T$ 的中心在原点 $0$, 外框对称群 $\operatorname{Sym}(T)$ 是 $\mathrm{O}(2)$ 的有限二面体子群, 故 $g_q g_p^{-1} \in \operatorname{Sym}(T)$, 特别其平移部分为零且线性部分 $U_q U_p^{-1} \in \operatorname{Sym}(T)$.
+
+我们来确定点对 $(p, q)$ 的位置. 若 $p, q$ 同取向, 则 $U_q U_p^{-1} \in \operatorname{Sym}(T) \cap \mathrm{SO}(2)$ 是正 $n$ 边形的旋转对称, 其旋转乘子必为 $n$ 次单位根, 从而模 $\mu_\infty$ 后的次数差为零. 但同取向不同组之间的次数差由上述 $d$ 个零组差的线性无关性知均不为零, 而同一个两项零组内两项的乘子之比为 $-1$, 因 $n$ 为奇数, $(-1)^n = -1 \neq 1$, 正奇边形没有半转对称. 故同取向的任意两份均不能相差外框对称.
+
+因此 $p$ 与 $q$ 必异取向, 不妨设 $p \in +$ 且 $q \in -$. 此时 $U_q U_p^{-1}(z) = u_q u_p \bar{z}$ 是 $T$ 的外框反射. 在当前坐标系下 $T$ 有一条边的外法向为 $1$, 实轴是 $T$ 的一条对称轴, 复共轭 $z \mapsto \bar{z}$ 属于 $\operatorname{Sym}(T)$, 故 $\operatorname{Sym}(T)$ 中全体反射的乘子均为 $n$ 次单位根, 这要求 $[u_p] + [u_q] = 0$. 写 $[u_p] = \alpha + \delta_+$ 与 $[u_q] = \beta + \delta_-$, 其中 $\delta_+$ 为 $0$ (当 $p$ 为保向单项非零组时) 或某个保向零组相对 $\alpha$ 的次数差, $\delta_-$ 为 $0$ (当 $q$ 为反向单项非零组时) 或某个反向零组相对 $\beta$ 的次数差. 代入 $\alpha + \beta = 0$ 得 $\delta_+ + \delta_- = 0$. 由全体 $d$ 个零组差在 $\Gamma$ 中线性无关, 唯一可能是 $\delta_+ = 0$ 且 $\delta_- = 0$, 即第 $p$ 份与第 $q$ 份恰为保向与反向的两个单项非零组, 且它们实际相差外框 $T$ 的一个反射对称 $S_0 = g_q g_p^{-1} \in \operatorname{Sym}(T)$.
+
+为将整套分割化为最简标准形式, 重新绕原点 $0$ 旋转复平面坐标轴, 使该外框反射 $S_0$ 的镜轴与实轴重合, 即在新坐标下 $S_0(z) = S(z) = \bar{z}$, 满足 $S T = T$. 同时改取第 $p$ 份 $g_p P$ 作为新的原型, 仍记作 $P$ (各份仍是该新原型的单次等距像, 同取向相对旋转角及其有理秩 $d$ 完全不变). 于是第 $p$ 份与第 $q$ 份分别为 $P$ 与 $S P$.
+
+自此以下不再使用表示次数差子群的字母, 改将剩余 $d$ 个两项零组编号为 $1, \ldots, d$, 并以 $I$ 与 $J$ 表示 $\{1, \ldots, d\}$ 的两个互补不交子集, 其中 $i \in I$ 表示第 $i$ 对相对于新原型 $P$ 为保向等距, $i \in J$ 表示第 $i$ 对相对于新原型 $P$ 为反向等距.
+
+当 $i \in I$ 时, 该对两份的线性部分互为相反数 $\pm u_i$ ($|u_i| = 1$), 可写为 $u_i P + t_{i,+}$ 与 $-u_i P + t_{i,-}$. 令
+
+$$
+c_i = \frac{t_{i,+} + t_{i,-}}{2}, \qquad a_i = \frac{t_{i,-} - t_{i,+}}{2 u_i},
+$$
+
+则这两份恰好表示为 $c_i \pm u_i(P - a_i)$.
+
+当 $i \in J$ 时, 该对两份为反向等距且线性部分互为相反数, 可写为 $v_i \bar{P} + t_{i,+}$ 与 $-v_i \bar{P} + t_{i,-}$ ($|v_i| = 1$). 令 $u_i = v_i^{-1} \in S^1$, 并取
+
+$$
+c_i = \frac{t_{i,+} + t_{i,-}}{2}, \qquad a_i = \frac{\overline{t_{i,-} - t_{i,+}}}{2 u_i},
+$$
+
+因 $S\bigl(u_i(z - a_i)\bigr) = u_i^{-1}(\bar{z} - \bar{a}_i) = v_i \bar{z} - v_i \bar{a}_i$, 这两份恰好表示为 $c_i \pm S\bigl(u_i(P - a_i)\bigr)$.
+
+在新原型 $P$ 与反射 $S P$ 下, 保向单项 $P$ 与反向单项 $S P$ 的乘子均为 $1$, 次数均为 $0$. 对 $i \in I$, 保向对相对 $P$ 的次数差为 $[u_i]$. 对 $i \in J$, 反向对线性部分乘子为 $\pm u_i^{-1}$, 相对 $S P$ 的次数差为 $-[u_i]$. 由前已证这 $d$ 个次数差在 $S^1 / \mu_\infty$ 中 $\mathbb{Z}$-线性无关, 去掉负号后知 $[u_1], \ldots, [u_d]$ 在 $S^1 / \mu_\infty$ 中 $\mathbb{Z}$-线性无关. 综上, 若 $d = k/2 - 1 \geqslant 2$, 则 $T$ 必由 $P$, $S P$ 以及如下 $d$ 对图形内部两两不交地拼成.
+
+$$
+c_i \pm u_i(P - a_i) \quad (i \in I), \qquad c_i \pm S\bigl(u_i(P - a_i)\bigr) \quad (i \in J).
+$$
+
+这里不要求各半转中心 $c_i$ 之间有任何关联. 下文第 5 节至第 7 节将证明对一切奇数 $n \geqslant 5$ 与一切 $d \geqslant 2$, 上述标准形分割均不可能存在.
+
+## 5. 单条外边的两个一次矩与原型偏移点的合一
+
+假定第 4.4 节所得的标准形分割在某个 $d \geqslant 2$ 下存在. 引入 $d$ 个独立的形式变量 $X_1, \ldots, X_d$, 在多元 Laurent 多项式整环 $\mathbb{C}[X_1^{\pm 1}, \ldots, X_d^{\pm 1}]$ 中进行运算. 对任意多重指标 $m = (m_1, \ldots, m_d) \in \mathbb{Z}^d$, 记
+
+$$
+U_m = \prod_{i=1}^d u_i^{m_i}, \qquad X^m = \prod_{i=1}^d X_i^{m_i}.
+$$
+
+每次只固定选取正 $n$ 边形外框 $T$ 的一条边 $E_\nu$, 记其向外单位法向为 $\nu \in S^1$, 边长为 $l > 0$, 中点为 $p_\nu \in \mathbb{C}$. 对任意有限个实心闭多边形之并 $B$, 在 $\partial B$ 的细分边界边中只选取向外单位法向形如 $\delta \nu U_m$ (其中 $\delta \in \{1, -1\}$, $m \in \mathbb{Z}^d$) 的边 $e$ 入选.
+
+每条入选边 $e$ 的标记 $(\delta, m) \in \{1, -1\} \times \mathbb{Z}^d$ 是唯一确定的. 事实上, 若 $\delta_1 \nu U_{m^{(1)}} = \delta_2 \nu U_{m^{(2)}}$, 则 $U_{m^{(1)} - m^{(2)}} = \delta_1^{-1} \delta_2 \in \{1, -1\} \subset \mu_\infty$, 由 $[u_1], \ldots, [u_d]$ 在 $S^1 / \mu_\infty$ 中 $\mathbb{Z}$-线性无关立得 $m^{(1)} = m^{(2)}$, 进而 $\delta_1 = \delta_2$. 对多边形并 $B$, 沿入选边 $e$ 对弧长微元 $\mathrm{d}s$ 积分, 定义三个 Laurent 多项式
+
+$$
+W(B) = \sum_e \delta X^m |e|, \qquad E(B) = \sum_e \delta X^m \int_e z\,\mathrm{d}s, \qquad \widetilde{E}(B) = \sum_e \delta X^m \int_e \bar{z}\,\mathrm{d}s.
+$$
+
+在内部两两不交的并集中, 公共内边两侧若一侧入选且标记为 $(\delta, m)$, 则另一侧外法向相反, 必以标记 $(-\delta, m)$ 入选, 线段长度与两个坐标积分均相同而符号 $\delta$ 相反, 故公共内边在 $W, E, \widetilde{E}$ 中均逐段精确相消.
+
+考察外框 $T$ 上有哪些边入选. 正 $n$ 边形 $T$ 各边的外法向为 $\nu \zeta^r$ ($0 \leqslant r \leqslant n - 1$, $\zeta = \mathrm{e}^{2\pi\mathrm{i}/n}$). 若 $\nu \zeta^r = \delta \nu U_m$, 则 $U_m = \delta \zeta^r \in \mu_\infty$, 由 $[u_1], \ldots, [u_d]$ 的独立性必有 $m = 0$, 从而 $\zeta^r = \delta \in \{1, -1\}$. 因为 $n$ 为奇数, $-1$ 不为 $n$ 次单位根, 故只能 $\delta = 1$ 且 $r = 0$, 即外框 $T$ 仅有原先所选的这一条边 $E_\nu$ 入选, 其标记为 $(\delta, m) = (1, 0)$. 由于边 $E_\nu$ 长为 $l$ 且中点为 $p_\nu$, 有 $\int_{E_\nu} z\,\mathrm{d}s = l p_\nu$ 及 $\int_{E_\nu} \bar{z}\,\mathrm{d}s = l \bar{p}_\nu$, 从而
+
+$$
+W(T) = l, \qquad E(T) = l p_\nu, \qquad \widetilde{E}(T) = l \bar{p}_\nu.
+$$
+
+### 5.1 保向与反向半转对的逐边展开及偏移点的合一
+
+记 $e_i \in \mathbb{Z}^d$ 为第 $i$ 个标准基向量, 则 $U_{e_i} = u_i$ 且 $X^{e_i} = X_i$. 我们逐边计算每一对半转对在 $W, E, \widetilde{E}$ 中的两项和.
+
+首先取 $i \in I$, 考察保向对 $P_{i,\varepsilon} = c_i + \varepsilon u_i(P - a_i)$ ($\varepsilon \in \{1, -1\}$). 保向等距 $z \mapsto c_i + \varepsilon u_i(z - a_i)$ 将外法向 $w$ 映为 $\varepsilon u_i w$, 故 $P_{i,\varepsilon}$ 的入选边恰为 $P$ 的入选边 $e$ 的像. 设原边 $e \subset \partial P$ 标记为 $(\delta, m)$, 长度为 $|e|$, 中点为 $b_e$ (满足 $\int_e z\,\mathrm{d}s = |e| b_e$), 则像边的标记为 $(\varepsilon \delta, m + e_i)$, 长度为 $|e|$, 中点为 $c_i + \varepsilon u_i(b_e - a_i)$. 将正负两份 ($\varepsilon = 1$ 与 $\varepsilon = -1$) 相加, 长度项因 $\delta + (-\delta) = 0$ 相消, 得 $W(P_{i,+}) + W(P_{i,-}) = 0$. 对坐标 $z$ 与共轭坐标 $\bar{z}$ 的积分项, 正负两份相加分别为
+
+$$
+2 \delta |e| X^m X_i u_i (b_e - a_i), \qquad 2 \delta |e| X^m X_i u_i^{-1} (\bar{b}_e - \bar{a}_i).
+$$
+
+注意在第二式中 $|u_i| = 1$ 使 $\bar{u}_i = u_i^{-1}$, 而形式单项式 $X^m X_i$ 由像边自身的外法向标记 $m + e_i$ 决定, 被积函数换为 $\bar{z}$ 并不更换边或其外法向, 因此 $X^m X_i$ 保持不变, 不能替换成 $X^{-m} X_i^{-1}$. 同时半转中心 $c_i$ 与 $\bar{c}_i$ 在正负相加时完全消去. 对 $P$ 的全体入选边 $e$ 求和即得
+
+$$
+E(P_{i,+}) + E(P_{i,-}) = 2 u_i X_i \bigl(E(P) - a_i W(P)\bigr), \qquad \widetilde{E}(P_{i,+}) + \widetilde{E}(P_{i,-}) = 2 u_i^{-1} X_i \bigl(\widetilde{E}(P) - \bar{a}_i W(P)\bigr).
+$$
+
+其次取 $i \in J$, 考察反向对 $P_{i,\varepsilon} = c_i + \varepsilon S\bigl(u_i(P - a_i)\bigr)$ ($\varepsilon \in \{1, -1\}$). 由于反射 $S(w) = \bar{w}$ 会将参考法向 $\nu$ 变为 $\bar{\nu}$, 不能将 $S P$ 上的入选边集当作 $P$ 上入选边集的复共轭, 正确途径是以 $S P$ 为基准将其改写为保向旋转. 对任意 $z \in P$, 令 $w = S(z) = \bar{z} \in S P$, 则 $S\bigl(u_i(z - a_i)\bigr) = \overline{u_i(\bar{w} - a_i)} = u_i^{-1}(w - \bar{a}_i)$, 故
+
+$$
+P_{i,\varepsilon} = c_i + \varepsilon u_i^{-1}(S P - \bar{a}_i).
+$$
+
+这恰是对多边形并 $S P$ 施以保向旋转乘子 $u_i^{-1} = U_{-e_i}$ 与偏移点 $\bar{a}_i$. 直接将上一段保向对公式中的 $P$ 换为 $S P$, $u_i$ 换为 $u_i^{-1}$, $e_i$ 换为 $-e_i$ (即 $X_i$ 换为 $X_i^{-1}$), $a_i$ 换为 $\bar{a}_i$, 立即得到 $W(P_{i,+}) + W(P_{i,-}) = 0$, 以及
+
+$$
+E(P_{i,+}) + E(P_{i,-}) = 2 u_i^{-1} X_i^{-1} \bigl(E(S P) - \bar{a}_i W(S P)\bigr), \qquad \widetilde{E}(P_{i,+}) + \widetilde{E}(P_{i,-}) = 2 u_i X_i^{-1} \bigl(\widetilde{E}(S P) - a_i W(S P)\bigr).
+$$
+
+记 $z_i = u_i X_i$ ($1 \leqslant i \leqslant d$), 并简写 $W = W(P)$ 与 $W' = W(S P)$. 对整套分割取 $W$, 因全部 $d$ 对半转对贡献均为零, 得恒等式
+
+$$
+W + W' = l.
+$$
+
+再记 $E_0 = E(P)$ 与 $F_0 = E(S P)$, 对整套原分割取一次矩 $E$, 得第一行等式. 接着用外框反射 $S$ 作用整套分割, 因 $S T = T$ 且 $S^2 = \operatorname{id}$, 得到同一个外框 $T$ 的另一套全等分割, 其中 $P$ 与 $S P$ 互换, 原先 $i \in I$ 的保向对变为 $\bar{c}_i \pm S\bigl(u_i(P - a_i)\bigr)$, 原先 $i \in J$ 的反向对变为 $\bar{c}_i \pm u_i(P - a_i)$, 即下标集 $I$ 与 $J$ 的角色恰好互换. 仍对原来同一条外边 $E_\nu$ 取一次矩 $E$, 得第二行等式. 两行合写如下.
+
+$$
+\begin{aligned}
+l p_\nu &= E_0 + F_0 + 2 \sum_{i \in I} z_i (E_0 - a_i W) + 2 \sum_{i \in J} z_i^{-1} (F_0 - \bar{a}_i W'), \\
+l p_\nu &= E_0 + F_0 + 2 \sum_{i \in J} z_i (E_0 - a_i W) + 2 \sum_{i \in I} z_i^{-1} (F_0 - \bar{a}_i W').
+\end{aligned}
+$$
+
+定义符号 $\epsilon_i = 1$ ($i \in I$) 及 $\epsilon_i = -1$ ($i \in J$). 因为 $d \geqslant 2$, 全体 $d$ 次复单位根共有 $d$ 个互不相同的单位复数, 且它们的和与它们倒数的和均为零. 将全体 $d$ 次单位根任意排列为 $t_1, \ldots, t_d$. 对任意非零复数 $\tau \in \mathbb{C}^\times$, 在 Laurent 恒等式中代入非零复数值 $z_i = \tau \epsilon_i t_i$ (即 $X_i = \tau \epsilon_i u_i^{-1} t_i \in \mathbb{C}^\times$, $1 \leqslant i \leqslant d$). 将上述两行等式相减, $E_0$ 的系数为 $2 \tau \sum_{i=1}^d \epsilon_i^2 t_i = 2 \tau \sum_{i=1}^d t_i = 0$, $F_0$ 的系数为 $-2 \tau^{-1} \sum_{i=1}^d \epsilon_i^2 t_i^{-1} = -2 \tau^{-1} \sum_{i=1}^d t_i^{-1} = 0$, 两者同时消去. 记复数 $A_t = \sum_{i=1}^d a_i t_i$. 因为 $|t_i| = 1$, 有 $t_i^{-1} = \bar{t}_i$, 故 $\sum_{i=1}^d \bar{a}_i t_i^{-1} = \overline{A_t}$ (此处并未将 $\tau^{-1}$ 当作 $\bar{\tau}$). 相减后的等式化为
+
+$$
+\tau A_t W = \tau^{-1} \overline{A_t} W'.
+$$
+
+若 $A_t \neq 0$, 则 $-\overline{A_t} / A_t \neq 0$, 可固定选取一个非零复数 $\tau \in \mathbb{C}^\times$ 使得 $\tau^2 = -\overline{A_t} / A_t$. 在该选定参数对应的点 $(X_1, \ldots, X_d) \in (\mathbb{C}^\times)^d$ 处, 上式化为 $-W = W'$, 即 $W + W' = 0$, 与恒等式 $W + W' = l > 0$ 在同一点处的取值矛盾. 因此对全体 $d$ 次单位根的每一个排列 $(t_1, \ldots, t_d)$ 都有 $\sum_{i=1}^d a_i t_i = 0$. 任取两个不同下标 $p \neq q$, 交换排列中的 $t_p$ 与 $t_q$ 并作差, 得 $(a_p - a_q)(t_p - t_q) = 0$. 因 $t_p \neq t_q$, 推出 $a_p = a_q$. 故全部偏移点合一, 记其公共值为 $a = a_1 = \cdots = a_d \in \mathbb{C}$.
+
+### 5.2 平移原型后的两组同底线性方程与共同零点准则
+
+令平移后的多边形并为 $Q = P - a$, 则 $P = Q + a$ 且 $S P = S Q + \bar{a}$, 而 $d$ 对半转对简化为 $c_i \pm u_i Q$ ($i \in I$) 与 $c_i \pm S(u_i Q)$ ($i \in J$). 平移不改变边长与外法向, 故 $W(Q) = W$ 且 $W(S Q) = W'$. 同时由积分线性性有 $E_0 = E(Q + a) = E(Q) + a W$ 及 $F_0 = E(S Q + \bar{a}) = E(S Q) + \bar{a} W'$, 对 $\widetilde{E}$ 则有 $\widetilde{E}(P) = \widetilde{E}(Q) + \bar{a} W$ 及 $\widetilde{E}(S P) = \widetilde{E}(S Q) + a W'$.
+
+自此改记 $E = E(Q)$, $F = E(S Q)$, $\widetilde{E} = \widetilde{E}(Q)$, $\widetilde{F} = \widetilde{E}(S Q)$, 并定义关于 $z_i = u_i X_i$ 的四个 Laurent 多项式
+
+$$
+A = 1 + 2 \sum_{i \in I} z_i, \qquad B = 1 + 2 \sum_{i \in J} z_i^{-1}, \qquad C = 1 + 2 \sum_{i \in J} z_i, \qquad D = 1 + 2 \sum_{i \in I} z_i^{-1}.
+$$
+
+第 5.1 节关于一次矩 $E$ 的两行方程立即化为
+
+$$
+A E + B F = R, \qquad C E + D F = R, \qquad R = l p_\nu - a W - \bar{a} W'.
+$$
+
+接着对同一条外边 $E_\nu$ 计算共轭坐标一次矩 $\widetilde{E}(\cdot)$, 保持形式变量 $X_1, \ldots, X_d$ 不变. 在第 5.1 节的展开式中, 保向对系数 $2 u_i^{-1} X_i$ 与反向对系数 $2 u_i X_i^{-1}$ 通过引入非零常数 $\alpha_i = u_i^{-2}$ ($1 \leqslant i \leqslant d$) 及记号 $z'_i = \alpha_i z_i$, 恰好统一写为 $2 z'_i$ 与 $2 (z'_i)^{-1}$. 因此将 $A, B, C, D$ 中的每个 $z_i$ 替换为 $z'_i = \alpha_i z_i$ 所得的多项式依次记作 $A', B', C', D'$, 则关于原分割与整图 $S$-反射分割的 $\widetilde{E}(\cdot)$ 两行方程化为
+
+$$
+A' \widetilde{E} + B' \widetilde{F} = \widetilde{R}, \qquad C' \widetilde{E} + D' \widetilde{F} = \widetilde{R}, \qquad \widetilde{R} = l \bar{p}_\nu - \bar{a} W - a W'.
+$$
+
+上述两组方程均为 $\mathbb{C}[X_1^{\pm 1}, \ldots, X_d^{\pm 1}]$ 中的精确恒等式, 可以在单位圆以外的任意非零复数点 $(X_1, \ldots, X_d) \in (\mathbb{C}^\times)^d$ (等价地, 对任意 $(z_1, \ldots, z_d) \in (\mathbb{C}^\times)^d$) 处求值. 在同一组选定值处, 利用 $W + W' = l$, 将两个右端相加得
+
+$$
+R + \widetilde{R} = l(p_\nu + \bar{p}_\nu) - (a + \bar{a})(W + W') = 2 l \operatorname{Re}(p_\nu - a).
+$$
+
+若能仅由下标划分 $I, J$ 与常数 $\alpha_1, \ldots, \alpha_d$ (完全不依赖所选外边 $E_\nu$) 选定一组非零复数 $(z_1, \ldots, z_d) \in (\mathbb{C}^\times)^d$, 使得在该点处上述两组线性方程对每一条外边都同时迫使 $R = 0$ 与 $\widetilde{R} = 0$, 则对正 $n$ 边形 $T$ 的全部 $n$ 条外边均会有 $\operatorname{Re} p_\nu = \operatorname{Re} a$. 但 $n \geqslant 5$ 时正 $n$ 边形各边中点不共线, 实部不可能全相等, 由此即得矛盾.
+
+## 6. 六份分割时秩二情形的排除
+
+设 $k = 6$, 要排除 $d = k/2 - 1 = 2$. 由 $[u_1], [u_2]$ 在 $S^1 / \mu_\infty$ 中 $\mathbb{Z}$-线性无关, 知 $\alpha_1 = u_1^{-2} \neq 1$, $\alpha_2 = u_2^{-2} \neq 1$, 且 $\alpha_1 \neq \alpha_2$. 分两对半转对同取向与异取向两种情形讨论.
+
+### 6.1 两对半转对同取向
+
+此时 $|I| = 2$ 或 $|J| = 2$. 若 $|J| = 2$, 用外框反射 $S$ 作用整套分割即可交换 $I$ 与 $J$, 故不妨设 $I = \{1, 2\}$ 且 $J = \varnothing$. 简写 $x = z_1 = u_1 X_1$ 与 $y = z_2 = u_2 X_2$, 则 $A = 1 + 2x + 2y$, $B = 1$, $C = 1$, $D = 1 + 2x^{-1} + 2y^{-1}$. 将 $A E + B F = R$ 与 $C E + D F = R$ 两式相减得
+
+$$
+2(x + y)\Bigl(E - \frac{F}{x y}\Bigr) = 0.
+$$
+
+因为 $2(x + y) = 2(u_1 X_1 + u_2 X_2)$ 在整环 $\mathbb{C}[X_1^{\pm 1}, X_2^{\pm 1}]$ 中非零, 先在整环中约去因子 $2(x + y)$, 得恒等式 $F = x y E$ (约去后再代值, 即使所代入点满足 $x + y = 0$ 亦无例外). 代回第一式得
+
+$$
+R = (1 + 2x + 2y + x y) E.
+$$
+
+对第二组方程同样在整环中约去非零因子 $2(\alpha_1 x + \alpha_2 y)$, 得 $\widetilde{F} = \alpha_1 \alpha_2 x y \widetilde{E}$, 代回得
+
+$$
+\widetilde{R} = (1 + 2 \alpha_1 x + 2 \alpha_2 y + \alpha_1 \alpha_2 x y) \widetilde{E}.
+$$
+
+为使两个括号因子同时为零, 令 $y = -(1 + 2x)/(2 + x)$, 代入第二个括号因子并乘 $(2 + x)$, 得关于 $x$ 的多项式方程
+
+$$
+(1 + 2 \alpha_1 x)(2 + x) - \alpha_2 (1 + 2x)(2 + \alpha_1 x) = 0.
+$$
+
+展开左边多项式, 其二次项系数为 $2 \alpha_1 (1 - \alpha_2)$, 常数项为 $2(1 - \alpha_2)$. 因 $\alpha_1 \neq 0$ 且 $\alpha_2 \neq 1$, 二次项系数与常数项均非零, 故该方程存在有限非零复根 $x \in \mathbb{C}^\times$. 将 $x = -2$ 与 $x = -1/2$ 代入左边多项式, 取值分别为 $6 \alpha_2 (1 - \alpha_1)$ 与 $3(1 - \alpha_1)/2$, 因 $\alpha_2 \neq 0$ 且 $\alpha_1 \neq 1$, 两者均不为零. 于是所取复根满足 $x \notin \{0, -2, -1/2\}$, 对应的 $y = -(1 + 2x)/(2 + x)$ 亦属于 $\mathbb{C}^\times$. 这组不依赖外边的 $(x, y) \in (\mathbb{C}^\times)^2$ 使每条外边同时满足 $R = 0$ 与 $\widetilde{R} = 0$, 由第 5.2 节准则矛盾.
+
+### 6.2 两对半转对异取向
+
+此时 $|I| = 1$ 且 $|J| = 1$, 重排下标可令 $I = \{1\}$ 且 $J = \{2\}$. 在此情形下, 改对多边形边界的全部外法向同时加权求面积一次矩.
+
+取有限秩自由交换群 $\Gamma_0 \subset S^1 / \mu_\infty$, 由 $[u_1], [u_2]$ 以及 $T, Q, S Q$ 所有边界边实际向外单位法向在 $S^1 / \mu_\infty$ 中的像生成. 对任意有限个实心闭多边形之并 $B$, 遍历 $\partial B$ 的全部边界边 $e$, 记边 $e$ 指向 $B$ 外部的实际单位法向为 $w_e \in S^1$, 在整环 $\mathbb{C}[\Gamma_0]$ 中定义
+
+$$
+W_{\mathrm{all}}(B) = \sum_{e \subset \partial B} \overline{w_e} X^{[w_e]} |e|, \qquad E_{\mathrm{all}}(B) = \sum_{e \subset \partial B} \overline{w_e} X^{[w_e]} \int_e z\,\mathrm{d}s.
+$$
+
+公共内边两侧实际外法向相反 $\pm w_e$, 因 $[-w_e] = [w_e]$ 且 $\overline{-w_e} = -\overline{w_e}$, 内边逐段相消. 对平移有 $E_{\mathrm{all}}(B + c) = E_{\mathrm{all}}(B) + c W_{\mathrm{all}}(B)$. 对任意单位复数 $u \in S^1$ 与保向半转对 $c + \varepsilon u B$ ($\varepsilon \in \{1, -1\}$), 原边 $e \subset \partial B$ 的像边实际外法向为 $\varepsilon u w_e$, 次数为 $[u] + [w_e]$, 权因子为 $\varepsilon u^{-1} \overline{w_e}$, 弧长积分为 $c |e| + \varepsilon u \int_e z\,\mathrm{d}s$. 权因子与弧长积分相乘得
+
+$$
+\varepsilon u^{-1} c \overline{w_e} |e| + \varepsilon^2 u^{-1} u \overline{w_e} \int_e z\,\mathrm{d}s = \varepsilon u^{-1} c \overline{w_e} |e| + \overline{w_e} \int_e z\,\mathrm{d}s.
+$$
+
+将 $\varepsilon = 1$ 与 $\varepsilon = -1$ 两份相加, 含 $\varepsilon$ 的平移项相消, 直接给出
+
+$$
+E_{\mathrm{all}}(c + u B) + E_{\mathrm{all}}(c - u B) = 2 X^{[u]} E_{\mathrm{all}}(B).
+$$
+
+注意对反射图形 $S Q$, 定义 $E_{\mathrm{all}}(S Q)$ 时是对 $S Q$ 每条边的实际外法向重新赋权. 因第 $2$ 对 ($2 \in J$) 满足 $c_2 \pm S(u_2 Q) = c_2 \pm u_2^{-1}(S Q)$, 将上式应用于 $B = S Q$ 与旋转乘子 $u = u_2^{-1}$ (注意 $[u_2^{-1}] = -[u_2]$), 得该对贡献为 $2 X^{-[u_2]} E_{\mathrm{all}}(S Q)$.
+
+记 $x = X^{[u_1]} \in \mathbb{C}[\Gamma_0]$ 与 $y = X^{[u_2]} \in \mathbb{C}[\Gamma_0]$. 对原分割与整图经 $S$ 反射后的分割 (反射后 $I$ 与 $J$ 互换, 左端同为 $E_{\mathrm{all}}(T)$, 两端平移项同为 $a W_{\mathrm{all}}(Q) + \bar{a} W_{\mathrm{all}}(S Q)$) 比较 $E_{\mathrm{all}}$, 消去公共平移项得
+
+$$
+(1 + 2x) E_{\mathrm{all}}(Q) + (1 + 2y^{-1}) E_{\mathrm{all}}(S Q) = (1 + 2y) E_{\mathrm{all}}(Q) + (1 + 2x^{-1}) E_{\mathrm{all}}(S Q).
+$$
+
+移项整理为
+
+$$
+2(x - y)\Bigl(E_{\mathrm{all}}(Q) + \frac{E_{\mathrm{all}}(S Q)}{x y}\Bigr) = 0.
+$$
+
+因为 $[u_1]$ 与 $[u_2]$ 在 $\Gamma_0$ 中线性无关, 有 $[u_1] \neq [u_2]$, 故 $2(x - y) = 2(X^{[u_1]} - X^{[u_2]})$ 在整环 $\mathbb{C}[\Gamma_0]$ 中非零. 在整环中先约去 $2(x - y)$, 得恒等式
+
+$$
+E_{\mathrm{all}}(S Q) = -X^{[u_1] + [u_2]} E_{\mathrm{all}}(Q).
+$$
+
+现在将 $\Gamma_0$ 中全体单项式 $X^\gamma$ 置为 $1$. 对任意有限个实心闭多边形之并 $B$, 给 $\partial B$ 赋予使内部在左侧的正向定向, 则单位切向量为 $\tau_e = \mathrm{i} w_e$, 沿正向有 $\mathrm{d}z = \mathrm{i} w_e\,\mathrm{d}s$. 被积微元 $\overline{w_e} z\,\mathrm{d}s$ 的实部为 $\langle w_e, z \rangle\,\mathrm{d}s$, 由平面散度定理在 $\partial B$ 上积分等于 $\iint_B \operatorname{div}(x_1, x_2)\,\mathrm{d}x_1\,\mathrm{d}x_2 = 2|B|$. 其虚部由 $\overline{w_e}\,\mathrm{d}s = \mathrm{i}\,\mathrm{d}\bar{z}$ 化为 $\operatorname{Im}(\mathrm{i} z\,\mathrm{d}\bar{z}) = \operatorname{Re}(z\,\mathrm{d}\bar{z}) = \mathrm{d}(|z|^2)/2$, 作为平方距离的全微分在 $\partial B$ 的所有闭合有向边界回路上积分为零. 因此在 $X^\gamma = 1$ 处恒有 $E_{\mathrm{all}}(B)|_{X=1} = 2|B|$. 将上式在 $X^\gamma = 1$ 处求值即得
+
+$$
+2 |S Q| = -2 |Q|.
+$$
+
+但 $Q$ 含有非空开多边形区域, 面积 $|S Q| = |Q| > 0$, 矛盾. 六份分割的 $d = 2$ 情形全部排除.
+
+## 7. 八份及以上偶数份分割的一元结式消元
+
+最后设 $k \geqslant 8$ 为偶数, 假定 $d = k/2 - 1 \geqslant 3$. 因为 $|I| + |J| = d \geqslant 3$, 必有 $|I| \geqslant 2$ 或 $|J| \geqslant 2$. 必要时用外框反射 $S$ 作用整套分割交换 $I$ 与 $J$, 并重排下标, 可假定 $1, 2 \in I$.
+
+回到第 5.2 节单条外边 $E_\nu$ 的两组方程 $A E + B F = C E + D F = R$ 与 $A' \widetilde{E} + B' \widetilde{F} = C' \widetilde{E} + D' \widetilde{F} = \widetilde{R}$. 记行列式之半为 $\Delta = (A D - B C) / 2$ 与 $\Delta' = (A' D' - B' C') / 2$. 在某点 $(z_1, \ldots, z_d) \in (\mathbb{C}^\times)^d$ 处, 由 $A E + B F = R$ 与 $C E + D F = R$ 交叉消去 $F$ 与 $E$, 分别给出 $2 \Delta E = (D - B) R$ 与 $-2 \Delta F = (C - A) R$. 因此只要在该点处满足
+
+$$
+\Delta = 0, \qquad \text{且 } A \neq C \text{ 或 } B \neq D,
+$$
+
+就必然迫使 $R = 0$. 同理只要同时满足 $\Delta' = 0$, 且 $A' \neq C'$ 或 $B' \neq D'$, 就必然迫使 $\widetilde{R} = 0$.
+
+令 $z_1 = x$, 对所有 $i \in \{2, \ldots, d\}$ 令 $z_i = t_i y$, 其中 $t_2, \ldots, t_d \in \mathbb{C}^\times$ 先视作独立参数. 定义关于 $t_2, \ldots, t_d$ 的 Laurent 多项式
+
+$$
+a_0 = \sum_{i \in I \setminus \{1\}} t_i, \qquad b_0 = \sum_{i \in I \setminus \{1\}} t_i^{-1}, \qquad c_0 = \sum_{i \in J} t_i, \qquad e_0 = \sum_{i \in J} t_i^{-1},
+$$
+
+以及
+
+$$
+H = a_0 - c_0, \qquad K = b_0 - e_0, \qquad L = 1 + a_0 b_0 - c_0 e_0.
+$$
+
+将每个 $t_i$ ($i \geqslant 2$) 替换为 $\alpha_i t_i$ (其倒数变为 $\alpha_i^{-1} t_i^{-1}$) 所得的对应多项式依次记为 $a'_0, b'_0, c'_0, e'_0, H', K', L'$, 并简记 $\alpha = \alpha_1 = u_1^{-2}$. 将 $A = 1 + 2x + 2a_0 y$, $D = 1 + 2x^{-1} + 2b_0 y^{-1}$, $C = 1 + 2c_0 y$, $B = 1 + 2e_0 y^{-1}$ 代入 $\Delta = (A D - B C)/2$ 直接展开得
+
+$$
+\Delta = x + \frac{1}{x} + H y + \frac{K}{y} + 2 L + 2 b_0 \frac{x}{y} + 2 a_0 \frac{y}{x}.
+$$
+
+将上式中的 $x$ 换为 $\alpha x$ 且各无撇系数换为带撇系数即得 $\Delta'$.
+
+先检查退化条件 $A = C$ 且 $B = D$. 由 $A - C = 2(x + H y)$ 与 $D - B = 2(x^{-1} + K y^{-1})$, 对非零 $x, y$, 两式同时为零蕴含 $x = -H y$ 且 $x^{-1} = -K y^{-1}$, 相乘得 $H K = 1$. 因为 $d \geqslant 3$, 集合 $\{2, \ldots, d\}$ 至少含有两个不同下标 $2$ 与 $3$. 展开乘积 $H K$, 单项式 $t_2 t_3^{-1}$ 的系数为 $\epsilon_2 \epsilon_3 \in \{1, -1\}$, 无其他项抵消, 故 $H K - 1$ 在 $\mathbb{C}[t_2^{\pm 1}, \ldots, t_d^{\pm 1}]$ 中不是零多项式. 同理 $H' K' - 1$ 中 $t_2 t_3^{-1}$ 的系数为 $\epsilon_2 \epsilon_3 \alpha_2 \alpha_3^{-1} \neq 0$, 亦不是零多项式.
+
+作变量代换 $x = s y$ ($s, y \in \mathbb{C}^\times$). 将 $\Delta$ 与 $\Delta'$ 分别乘以 $s y$, 得到两个关于 $y$ 的二次多项式 $U y^2 + V y + W$ 与 $U' y^2 + V' y + W'$ (在本节结式计算中, 仅以 $U, V, W$ 及 $U', V', W'$ 表示这两组二次三项式的系数), 其中
+
+$$
+U = s(s + H), \qquad V = 2(b_0 s^2 + L s + a_0), \qquad W = K s + 1,
+$$
+
+$$
+U' = s(\alpha s + H'), \qquad V' = 2\Bigl(\alpha b'_0 s^2 + L' s + \frac{a'_0}{\alpha}\Bigr), \qquad W' = K' s + \frac{1}{\alpha}.
+$$
+
+定义三个关于 $s$ 的多项式 $D_1(s) = U V' - U' V$, $D_2(s) = U W' - U' W$, $D_3(s) = V W' - V' W$, 并取上述两个关于 $y$ 的二次式的结式
+
+$$
+\mathcal{R}(s) = D_2(s)^2 - D_1(s) D_3(s) = (U W' - U' W)^2 - (U V' - U' V)(V W' - V' W).
+$$
+
+因为 $U$ 与 $U'$ 均含因子 $s$ 且关于 $s$ 为二次, $W$ 与 $W'$ 关于 $s$ 至多一次, 故 $D_2(s)$ 仅含 $s$ 的一次至三次项, 其平方 $D_2(s)^2$ 仅含 $s^2$ 至 $s^6$ 项, 对 $\mathcal{R}(s)$ 的常数项, 一次项和七次项均无贡献. 直接读出 $D_1(s)$ 的最低次项为 $2(H a'_0 / \alpha - H' a_0) s$, 最高次项为 $2 \alpha (b'_0 - b_0) s^4$, 而 $D_3(s)$ 的常数项为 $2(a_0 - a'_0)/\alpha$, 最高次项为 $2(b_0 K' - \alpha b'_0 K) s^3$. 因此 $\mathcal{R}(s)$ 的常数项为零, 一次项系数与七次项系数分别为
+
+$$
+-4\Bigl(\frac{H a'_0}{\alpha} - H' a_0\Bigr)\frac{a_0 - a'_0}{\alpha}, \qquad -4 \alpha (b'_0 - b_0)(b_0 K' - \alpha b'_0 K).
+$$
+
+由 $[u_1], \ldots, [u_d]$ 在 $S^1 / \mu_\infty$ 中 $\mathbb{Z}$-线性无关, 知 $\alpha = u_1^{-2} \neq 1$, $\alpha_2 = u_2^{-2} \neq 1$, 且 $\alpha_2 \neq \alpha$. 又已知 $2 \in I \setminus \{1\}$, 考察关于变元 $t_2$ 的单项式系数. 在 $a_0 - a'_0$ 中, $t_2$ 的系数为 $1 - \alpha_2 \neq 0$. 在 $H a'_0 / \alpha - H' a_0$ 中, $t_2^2$ 的系数为 $\alpha_2(1/\alpha - 1) \neq 0$. 在 $b'_0 - b_0$ 中, $t_2^{-1}$ 的系数为 $\alpha_2^{-1} - 1 \neq 0$. 在 $b_0 K' - \alpha b'_0 K$ 中, $t_2^{-2}$ 的系数为 $\alpha_2^{-1}(1 - \alpha) \neq 0$. 此外, 在 $H' - \alpha H$ 中 $t_2$ 的系数为 $\alpha_2 - \alpha \neq 0$, 在 $K' - K/\alpha$ 中 $t_2^{-1}$ 的系数为 $\alpha_2^{-1} - \alpha^{-1} \neq 0$.
+
+因此, 八个 Laurent 多项式 $H K - 1$, $H' K' - 1$, $a_0 - a'_0$, $H a'_0 / \alpha - H' a_0$, $b'_0 - b_0$, $b_0 K' - \alpha b'_0 K$, $H' - \alpha H$ 与 $K' - K/\alpha$ 在整环 $\mathbb{C}[t_2^{\pm 1}, \ldots, t_d^{\pm 1}]$ 中全部非零, 它们的乘积亦非零. 故可在 $(\mathbb{C}^\times)^{d-1}$ 中同时选定一组非零复数 $(t_2, \ldots, t_d)$, 使这八个多项式在该处取值全部非零.
+
+在此选定参数下, $\mathcal{R}(s)/s$ 是首项 (六次项) 系数与常数项均非零的六次复系数多项式. 任取 $\mathcal{R}(s)/s = 0$ 的一个复根 $s$, 则必有 $s \neq 0$ 且 $\mathcal{R}(s) = 0$. 在此 $s \neq 0$ 处, 若 $U = U' = 0$ 则 $s = -H$ 且 $\alpha s = -H'$, 推出 $H' - \alpha H = 0$, 已被排除, 故 $U$ 与 $U'$ 不同时为零. 若 $W = W' = 0$ 则 $K s = -1$ (故 $s \neq 0$) 且 $K' s = -1/\alpha$, 推出 $K' - K/\alpha = 0$, 亦已被排除, 故 $W$ 与 $W'$ 不同时为零.
+
+现在恢复两个二次方程 $U y^2 + V y + W = 0$ 与 $U' y^2 + V' y + W' = 0$ 的公共非零有限根 $y \in \mathbb{C}^\times$.
+
+若 $D_1(s) \neq 0$, 令 $y = -D_2(s) / D_1(s)$. 假如 $D_2(s) = 0$, 由 $D_2(s)^2 - D_1(s) D_3(s) = 0$ 及 $D_1(s) \neq 0$ 知 $D_3(s) = 0$, 即 $U W' = U' W$ 且 $V W' = V' W$. 因 $W, W'$ 不同时为零, 不妨设 $W' \neq 0$ (若 $W \neq 0$ 同理), 则 $(U, V) = (W / W')(U', V')$, 推出 $D_1(s) = U V' - U' V = 0$, 矛盾. 故 $D_2(s) \neq 0$, 从而 $y \in \mathbb{C}^\times$. 再利用 $D_2(s)^2 = D_1(s) D_3(s)$, 知向量
+
+$$
+(y^2,\ y,\ 1) = \frac{1}{D_1(s)}\bigl(D_3(s),\ -D_2(s),\ D_1(s)\bigr)
+$$
+
+恰为三维向量 $(U, V, W)$ 与 $(U', V', W')$ 叉积的非零标量倍, 因而同时与 $(U, V, W)$ 及 $(U', V', W')$ 正交, 即 $y$ 同时满足两个二次方程.
+
+若 $D_1(s) = 0$, 由 $\mathcal{R}(s) = D_2(s)^2 - D_1(s) D_3(s) = 0$ 得 $D_2(s) = 0$. 因为 $U$ 与 $U'$ 不同时为零, 不妨设 $U \neq 0$ (若 $U' \neq 0$ 则交换两式). 由 $U V' = U' V$ 与 $U W' = U' W$ 得 $(U', V', W') = (U'/U)(U, V, W)$. 若 $W = 0$, 则 $W' = (U'/U) W = 0$, 与 $W, W'$ 不同时为零矛盾, 故 $W \neq 0$. 于是首项系数 $U \neq 0$ 且常数项 $W \neq 0$ 的二次方程 $U y^2 + V y + W = 0$ 必有有限非零复根 $y \in \mathbb{C}^\times$, 由两系数向量成比例知该 $y$ 同时满足 $U' y^2 + V' y + W' = 0$.
+
+在两种情形下均得到 $y \in \mathbb{C}^\times$, 从而 $x = s y \in \mathbb{C}^\times$, 给出一组完全不依赖外边的非零复数 $z_1 = x$, $z_i = t_i y$ ($2 \leqslant i \leqslant d$), 在该处有 $\Delta = 0$ 与 $\Delta' = 0$. 又因 $H K \neq 1$ 知 $A \neq C$ 或 $B \neq D$, 因 $H' K' \neq 1$ 知 $A' \neq C'$ 或 $B' \neq D'$, 故对正 $n$ 边形 $T$ 的每一条外边同时迫使 $R = 0$ 与 $\widetilde{R} = 0$, 由第 5.2 节准则得出矛盾.
+
+综上, 对一切奇数 $n \geqslant 5$ 与一切偶数 $k \geqslant 6$, 上界等号 $d = k/2 - 1$ 均不能达到, 结合第 4.1 节已证的 $d \leqslant k/2 - 1$, 必有 $d \leqslant k/2 - 2$. 主定理证毕.
