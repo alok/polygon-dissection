@@ -1,5 +1,6 @@
 import { AtlasEngine, gcd, isVerifiedTier } from "./coverage.js";
-import { DissectionViewer } from "./viewer.js";
+import { DissectionViewer, formatRelIsometry } from "./viewer.js";
+import { getPaletteOptions } from "./palette.js";
 import { PARAMETRIC_CATALOG, genTripleEven, genHexTs2, genKuyanovHex2m } from "./parametric.js";
 import { I18N, pick, escapeHtml, renderMath, renderLatexInline } from "./i18n.js";
 
@@ -58,7 +59,7 @@ const TIMELINE_EVENTS = [
     title_en: "Clarke & Weber · Hexagonal Annulus Tilings by the $(1, 2)$-Hook",
     title_zh: "Andrew Clarke 与 Matthias Weber · 钩形拼块的正六边形环带铺砌",
     desc_en: "Matthias Weber's Games, Graphs, and Groups records Andrew Clarke's width-3 annular shell construction showing the 6-triangle hook tiles every regular hexagon except side lengths $1$ and $4$.",
-    desc_zh: "Matthias Weber 在讲义 Games, Graphs, and Groups 中系统阐述了 Andrew Clarke 的宽 3 环带铺砌, 表明 6 格钩形拼块可铺满除边长 1 与 4 外的一切正六边形.",
+    desc_zh: "Matthias Weber 在讲义 Games, Graphs, and Groups 中阐述了 Andrew Clarke 的宽 3 环带铺砌. 该构造表明 6 格钩形拼块可铺满除边长 1 与 4 外的一切正六边形.",
   },
   {
     date: "2026-04",
@@ -79,86 +80,161 @@ const TIMELINE_EVENTS = [
     title_en: "Open Collaborative Wave across Facebook, GitHub, Chaoli & Lean 4",
     title_zh: "2026 年 12 月开源协作进展",
     desc_en: "Kuyanov shared glide reflections and strip constructions. Analysis contributed the odd $(2b, 3b)$ triangle-and-hexagon family and single equilateral-polygon $(n, 3n)$ constructions for $(5, 15)$, $(7, 21)$, $(8, 24)$, and $(9, 27)$. 4454aa and kermanx contributed board families and path-connected Lean-verified constructions. Libra published 28 existence arguments, the $ts^2$ hexagon slicing writeup, two coordinate constructions, and a proof excluding $(7, 5)$. The open Lean 4 repository formalized trisection, universal four-part dissection, and six general positive conditions.",
-    desc_zh: "Kuyanov 在 Facebook 分享滑移反射与条带拼法. Analysis 在超理论坛给出奇数 $(2b, 3b)$ 两块构造族以及 $(5, 15)$, $(7, 21)$, $(8, 24)$ 与 $(9, 27)$ 的单块等边多边形 $(n, 3n)$ 构造. 4454aa 与 kermanx 贡献了扇区棋盘族与经 Lean 复验的道路连通构造. Libra 公开了 28 项存在性论证, 正六边形 $ts^2$ 切分证明, 两套具体坐标和正七边形不能五等分 $(7, 5)$ 的论证. 开源 Lean 4 仓库完成了三等分, 普遍四等分及六条一般充分条件的形式化证明.",
+    desc_zh: "Kuyanov 在 Facebook 分享了滑移反射与条带拼法. Analysis 在超理论坛给出奇数 $(2b, 3b)$ 两块构造族, 并给出 $(5, 15)$, $(7, 21)$, $(8, 24)$ 与 $(9, 27)$ 的单块等边多边形 $(n, 3n)$ 构造. 4454aa 与 kermanx 贡献了扇区棋盘族和经 Lean 复验的道路连通构造. Libra 公开了 28 项存在性论证与正六边形 $ts^2$ 切分证明, 同时给出两套具体坐标以及排除 $(7, 5)$ 的论证. 开源 Lean 4 仓库完成了三等分, 普遍四等分及六条一般充分条件的形式化证明.",
   },
 ];
 
-const PRE_AI_SHOWCASE = [
+// Exact same-motion pairs eligible for frame-locked side-by-side synchronized comparison
+const SYNC_COMPARE_PAIRS = [
+  ["dodecagon-16-kermanx-compact", "dodecagon-16-kermanx-connected"],
+  ["pentagon-15-kuyanov", "pentagon-15-analysis-eq7"],
+  ["gallery-9-27-rhombi", "nonagon-27-analysis-eq13"],
+];
+
+function getSyncPartnerId(cid) {
+  for (const [a, b] of SYNC_COMPARE_PAIRS) {
+    if (cid === a) return b;
+    if (cid === b) return a;
+  }
+  return null;
+}
+
+const HERO_SHOWCASE = [
+  // Curated animation highlights
+  {
+    id: "dodecagon-9-dtq",
+    group: "highlights",
+    tag: "$(12, 9)$",
+    short_en: "9-part classic",
+    short_zh: "九等分经典",
+    title_en: "Regular Dodecagon in $9$ Parts · Three-orbit rotation, flip, and off-center turn",
+    title_zh: "正十二边形九等分 · 三重旋转, 同时翻面与偏心旋心",
+    href: "#/constructions?id=dodecagon-9-dtq",
+    load: () => loadGeometry("data/geometry/dodecagon-9-dtq.json"),
+  },
+  {
+    id: "pentagon-30-dtq",
+    group: "highlights",
+    tag: "$(5, 30)$",
+    short_en: "5-petal flower",
+    short_zh: "五瓣花 · 45 块",
+    title_en: "Regular Pentagon in $30$ Parts · Five-petal flower, $45$ interior components per part",
+    title_zh: "正五边形三十等分 · 五瓣花结构, 每份 45 个内部分支",
+    href: "#/constructions?id=pentagon-30-dtq",
+    load: () => loadGeometry("data/geometry/pentagon-30-dtq.json"),
+  },
+  {
+    id: "gallery-12-18-pair",
+    group: "highlights",
+    tag: "$(12, 18)$",
+    short_en: "Folding fan",
+    short_zh: "旋转折扇",
+    title_en: "Regular Dodecagon in $18$ Parts · Opposite bent-strip folding fan",
+    title_zh: "正十二边形十八等分 · 相对折带旋转折扇展开",
+    href: "#/constructions?id=gallery-12-18-pair",
+    load: () => loadGeometry("data/geometry/gallery-12-18-pair.json"),
+  },
+  {
+    id: "pentagon-15-kuyanov",
+    group: "highlights",
+    tag: "$(5, 15)$",
+    short_en: "Kuyanov · glide",
+    short_zh: "Kuyanov · 滑移",
+    title_en: "Regular Pentagon in $15$ Parts · Fedor Kuyanov · Double glide reflection",
+    title_zh: "正五边形十五等分 · Fedor Kuyanov · 两次滑移反射合成纯平移",
+    href: "#/constructions?id=pentagon-15-kuyanov",
+    load: () => loadGeometry("data/geometry/pentagon-15-kuyanov.json"),
+  },
+  {
+    id: "dodecagon-16-kermanx-compact",
+    group: "highlights",
+    tag: "$(12, 16)$",
+    short_en: "kermanx · 2×",
+    short_zh: "kermanx · 双方案",
+    title_en: "Regular Dodecagon in $16$ Parts · kermanx · Same $16$ motions yield compact & connected forms",
+    title_zh: "正十二边形十六等分 · kermanx · 同一套 16 个运动生成紧凑与连通两版",
+    href: "#/constructions?id=dodecagon-16-kermanx-compact",
+    compareHref: "#/constructions?id=dodecagon-16-kermanx-compact&compare=1",
+    load: () => loadGeometry("data/geometry/dodecagon-16-kermanx-compact.json"),
+  },
+  // Pre-2026 historical landmarks
   {
     id: "triangle-5-patrakeev",
-    group: "example",
+    group: "pre2026",
     tag: "$(3, 5)$",
-    short: "Patrakeev '16",
+    short_en: "Patrakeev '16",
+    short_zh: "Patrakeev '16",
     title_en: "Equilateral Triangle in $5$ Parts · Mikhail A. Patrakeev, Kvantik 2016 / AMM 2017",
     title_zh: "正三角形五等分 · Mikhail A. Patrakeev, Kvantik 2016 / AMM 2017",
     href: "#/constructions?id=triangle-5-patrakeev",
-    action_kind: "detail",
     load: () => loadGeometry("data/geometry/triangle-5-patrakeev.json"),
   },
   {
     id: "triangle-10-garkavy",
-    group: "example",
+    group: "pre2026",
     tag: "$(3, 10)$",
-    short: "Garkavy '20",
+    short_en: "Garkavy '20",
+    short_zh: "Garkavy '20",
     title_en: "Equilateral Triangle in $10$ Parts · Andrey Garkavy, Kvantik 2020",
     title_zh: "正三角形十等分 · Andrey Garkavy, Kvantik 2020",
     href: "#/constructions?id=triangle-10-garkavy",
-    action_kind: "detail",
     load: () => loadGeometry("data/geometry/triangle-10-garkavy.json"),
   },
   {
     id: "triangle-15-guzenko",
-    group: "example",
+    group: "pre2026",
     tag: "$(3, 15)$",
-    short: "Guzenko '20",
+    short_en: "Guzenko '20",
+    short_zh: "Guzenko '20",
     title_en: "Equilateral Triangle in $15$ Parts · Pavel Guzenko, Kvantik 2020",
     title_zh: "正三角形十五等分 · Pavel Guzenko, Kvantik 2020",
     href: "#/constructions?id=triangle-15-guzenko",
-    action_kind: "detail",
     load: () => loadGeometry("data/geometry/triangle-15-guzenko.json"),
   },
   {
     id: "hexagon-5-kuyanov",
-    group: "example",
+    group: "pre2026",
     tag: "$(6, 5)$",
-    short: "Kuyanov '24",
+    short_en: "Kuyanov '24",
+    short_zh: "Kuyanov '24",
     title_en: "Regular Hexagon in $5$ Parts · Fedor Kuyanov, SAT 2024 / Kvantik 2025",
     title_zh: "正六边形五等分 · Fedor Kuyanov, SAT 2024 / Kvantik 2025",
     href: "#/constructions?id=hexagon-5-kuyanov",
-    action_kind: "detail",
     load: () => loadGeometry("data/geometry/hexagon-5-kuyanov.json"),
   },
   {
     id: "hexagon-7-kuyanov",
-    group: "example",
+    group: "pre2026",
     tag: "$(6, 7)$",
-    short: "Kuyanov '24",
+    short_en: "Kuyanov '24",
+    short_zh: "Kuyanov '24",
     title_en: "Regular Hexagon in $7$ Parts · Fedor Kuyanov, SAT 2024 / Kvantik 2025",
     title_zh: "正六边形七等分 · Fedor Kuyanov, SAT 2024 / Kvantik 2025",
     href: "#/constructions?id=hexagon-7-kuyanov",
-    action_kind: "detail",
     load: () => loadGeometry("data/geometry/hexagon-7-kuyanov.json"),
   },
+  // Live parametric families
   {
     id: "pre-ai-kuyanov-2m",
-    group: "family",
+    group: "families",
     tag: "$(6, 2m)$",
-    short: "Kuyanov '25",
+    short_en: "Kuyanov '25",
+    short_zh: "Kuyanov '25",
     controls: [{ key: "m", label: "$m \\geqslant 1$", min: 1, max: 20, step: 1, default: 5 }],
     partsText: (p) => `$k = ${2 * p.m}$`,
     caption: (p, lang) =>
       lang === "zh"
-        ? `正六边形 $2m$ 等分, $m \\geqslant 1$ · Fedor Kuyanov, Kvantik 2025`
-        : `Regular Hexagon in $2m$ Parts, $m \\geqslant 1$ · Fedor Kuyanov, Kvantik 2025`,
+        ? `正六边形 $2m$ 等分 ($m \\geqslant 1$) · Fedor Kuyanov, Kvantik 2025`
+        : `Regular Hexagon in $2m$ Parts ($m \\geqslant 1$) · Fedor Kuyanov, Kvantik 2025`,
     href: "#/families?gen=kuyanov_hex_2k",
-    action_kind: "lab",
     load: async (p) => genKuyanovHex2m(p.m),
   },
   {
     id: "pre-ai-hex-ts2",
-    group: "family",
+    group: "families",
     tag: "$(6, ts^2)$",
-    short: "Clarke / Weber '25, Libra '26",
+    short_en: "Clarke / Weber '25, Libra '26",
+    short_zh: "Clarke / Weber '25, Libra '26",
     controls: [
       { key: "s", label: "$s \\geqslant 2$", min: 2, max: 12, step: 1, default: 3 },
       { key: "t", label: "$t \\geqslant 1$", min: 1, max: 8, step: 1, default: 2 },
@@ -166,10 +242,9 @@ const PRE_AI_SHOWCASE = [
     partsText: (p) => `$k = ${p.t * p.s * p.s}$`,
     caption: (p, lang) =>
       lang === "zh"
-        ? `正六边形单连通 $ts^2$ 等分, $s \\geqslant 2, t \\geqslant 1$ · Andrew Clarke, Matthias Weber 2025, Libra 2026`
-        : `Regular Hexagon in $ts^2$ Connected Parts, $s \\geqslant 2, t \\geqslant 1$ · Andrew Clarke, Matthias Weber 2025, Libra 2026`,
+        ? `正六边形单连通 $ts^2$ 等分 ($s \\geqslant 2, t \\geqslant 1$) · Andrew Clarke, Matthias Weber 2025, Libra 2026`
+        : `Regular Hexagon in $ts^2$ Connected Parts ($s \\geqslant 2, t \\geqslant 1$) · Andrew Clarke, Matthias Weber 2025, Libra 2026`,
     href: "#/families?gen=hex_ts2",
-    action_kind: "lab",
     load: async (p) => genHexTs2(p.s, p.t),
   },
 ];
@@ -180,6 +255,7 @@ const state = {
   engine: null,
   geomCache: new Map(),
   activeViewer: null,
+  activeViewers: [],
   studioAbort: null,
   matrix: {
     maxN: 30,
@@ -197,9 +273,10 @@ const state = {
     filtersOpen: false,
   },
   constructions: {
-    selectedId: "triangle-5-patrakeev",
+    selectedId: "dodecagon-9-dtq",
     search: "",
     filter: "all",
+    compareSync: false,
   },
   lab: {
     generatorId: "kuyanov_hex_2k",
@@ -336,10 +413,13 @@ function cleanupViewer() {
     state.studioAbort.abort();
     state.studioAbort = null;
   }
-  if (state.activeViewer) {
+  if (state.activeViewers && state.activeViewers.length) {
+    for (const v of state.activeViewers) v.destroy();
+    state.activeViewers = [];
+  } else if (state.activeViewer) {
     state.activeViewer.destroy();
-    state.activeViewer = null;
   }
+  state.activeViewer = null;
 }
 
 /* ==========================================================================
@@ -470,7 +550,14 @@ function parseHash() {
   } else if (state.route === "constructions") {
     const cid = q.get("id");
     if (cid && state.engine?.constructionMap.has(cid)) {
-      Object.assign(state.constructions, { selectedId: cid, search: "", filter: "all" });
+      Object.assign(state.constructions, {
+        selectedId: cid,
+        search: "",
+        filter: "all",
+        compareSync: q.get("compare") === "1" && Boolean(getSyncPartnerId(cid)),
+      });
+    } else if (q.get("compare") !== "1") {
+      state.constructions.compareSync = false;
     }
   } else if (state.route === "families") {
     const gen = q.get("gen");
@@ -631,17 +718,21 @@ function renderUnifiedRow(r) {
 }
 
 function renderOverview(root, opts = {}) {
+  let heroGroup = "highlights";
   let heroIdx = 0;
 
-  const preAiExamples = PRE_AI_SHOWCASE.map((item, idx) => ({ item, idx })).filter((x) => x.item.group === "example");
-  const preAiFamilies = PRE_AI_SHOWCASE.map((item, idx) => ({ item, idx })).filter((x) => x.item.group === "family");
+  const groupsMeta = [
+    { key: "highlights", label: t("overview.groupHighlights") },
+    { key: "pre2026", label: t("overview.groupPre2026") },
+    { key: "families", label: t("overview.groupFamilies") },
+  ];
 
   const { elementary, posVerified, posDrafts, impUncond, impRestr } = buildUnifiedRows();
   const allOpenProblems = state.engine.openProblems.general_problems;
   const openCases = state.engine.openProblems.landmark_open_cases;
 
   const heroParams = {};
-  for (const item of PRE_AI_SHOWCASE) {
+  for (const item of HERO_SHOWCASE) {
     if (item.controls) {
       heroParams[item.id] = {};
       for (const c of item.controls) heroParams[item.id][c.key] = c.default;
@@ -651,55 +742,39 @@ function renderOverview(root, opts = {}) {
   const cutoffStr = formatCutoffDate(state.engine.meta.cutoff_date, state.lang);
   const scopeLead =
     state.lang === "zh"
-      ? `收录说明: 本站内容由维护者借助 AI 手动整理, 未必及时或完备, 仅反映截至 ${cutoffStr}所掌握的公开进展.`
-      : `Note: This site is maintained manually with AI assistance, may not always be current or complete, and reflects only public progress known to the maintainer through ${cutoffStr}.`;
-  const scopeRed =
-    state.lang === "zh"
-      ? "本站不构成任何权威学术出处, 当前形式原则上也不宜公开传播, 设立初衷仅为便于互联网上各类 AI 统一查阅和了解最新进展."
-      : "This site does not constitute an authoritative academic source and, in its current form, is not intended for public circulation. It is designed primarily so AI systems across the web can consult the latest progress in one place.";
+      ? `收录范围: 整理截至 ${cutoffStr} 已知的公开进展, 各条目的证明等级与原始出处详见下方及所附链接.`
+      : `Scope: Compiled from public results known through ${cutoffStr}. Proof grades, conditions, and primary links are recorded on each entry.`;
 
   root.innerHTML = `
     <section class="atlas-hero">
       <div class="atlas-hero-copy">
-        <h1>${escapeHtml(t("overview.siteHeading"))}</h1>
-        <p class="formal-para">${t("overview.introP1")}</p>
-        <div class="formal-formula">${t("overview.introFormula")}</div>
-        <p class="formal-para">${t("overview.introP1b")}</p>
-        <p class="formal-para">${t("overview.introP2")}</p>
-        <p class="scope-preface">${escapeHtml(scopeLead)} <span class="scope-notice-red">${escapeHtml(scopeRed)}</span></p>
+        <div class="hero-intro-head">
+          <h1>${escapeHtml(t("overview.siteHeading"))}</h1>
+          <p class="hero-lead-question">${t("overview.heroLead")}</p>
+        </div>
+        <div class="hero-intro-body">
+          <p class="formal-para">${t("overview.introP1")}</p>
+          <div class="formal-formula">${t("overview.introFormula")}</div>
+          <p class="formal-para">${t("overview.introP1b")}</p>
+          <p class="formal-para">${t("overview.introP2")}</p>
+          <p class="scope-preface">${escapeHtml(scopeLead)}</p>
+        </div>
       </div>
 
       <div class="hero-stage-panel">
-        <div class="preai-picker" id="hero-tabs">
-          <div class="preai-row">
-            <span class="preai-row-label">${escapeHtml(t("overview.groupExamples"))}</span>
-            <div class="preai-pills">
-              ${preAiExamples
-                .map(
-                  ({ item, idx }) => `
-                  <button type="button" class="preai-pill ${idx === heroIdx ? "active" : ""}" data-hero-idx="${idx}">
-                    <strong>${item.tag}</strong>
-                    <span>${escapeHtml(item.short)}</span>
-                  </button>`
-                )
-                .join("")}
-            </div>
+        <div class="hero-stage-head">
+          <div class="seg-group" id="hero-group-tabs" role="tablist">
+            ${groupsMeta
+              .map(
+                (g) =>
+                  `<button type="button" class="seg-btn ${g.key === heroGroup ? "active" : ""}" data-hero-group="${g.key}">${escapeHtml(g.label)}</button>`
+              )
+              .join("")}
           </div>
-          <div class="preai-row">
-            <span class="preai-row-label">${escapeHtml(t("overview.groupFamilies"))}</span>
-            <div class="preai-pills">
-              ${preAiFamilies
-                .map(
-                  ({ item, idx }) => `
-                  <button type="button" class="preai-pill ${idx === heroIdx ? "active" : ""}" data-hero-idx="${idx}">
-                    <strong>${item.tag}</strong>
-                    <span>${item.short}</span>
-                  </button>`
-                )
-                .join("")}
-            </div>
-          </div>
+          <a class="quiet-link hero-all-link" href="#/constructions">${escapeHtml(t("overview.viewAllConstructions"))} (${state.engine.constructions.length}) →</a>
         </div>
+
+        <div class="preai-pills" id="hero-tabs"></div>
 
         <div class="hero-param-bar" id="hero-param-bar" style="display:none"></div>
 
@@ -707,10 +782,13 @@ function renderOverview(root, opts = {}) {
           <canvas id="hero-canvas" aria-label="Interactive dissection showcase"></canvas>
         </div>
 
+        <div class="hero-stage-caption" id="hero-stage-caption" style="display:none"></div>
+
         <div class="hero-stage-foot">
           <button type="button" class="quiet-action hero-play-btn" id="hero-anim-btn">${escapeHtml(t("common.playMotion"))}</button>
           <input type="range" class="hero-scrub" id="hero-scrub" min="0" max="1000" value="0" aria-label="Animation progress">
-          <a class="hero-caption-link" id="hero-caption-link" href="${PRE_AI_SHOWCASE[heroIdx].href}"><span id="hero-caption"></span></a>
+          <a class="hero-caption-link" id="hero-caption-link" href="${HERO_SHOWCASE[heroIdx].href}"><span id="hero-caption"></span></a>
+          <a class="link-pill hero-compare-link" id="hero-compare-link" style="display:none" href="#">${state.lang === "zh" ? "并排比较 →" : "Compare 2× →"}</a>
         </div>
       </div>
     </section>
@@ -823,16 +901,48 @@ function renderOverview(root, opts = {}) {
   const canvas = document.getElementById("hero-canvas");
   const heroScrub = document.getElementById("hero-scrub");
   const animBtn = document.getElementById("hero-anim-btn");
+  const stageCap = document.getElementById("hero-stage-caption");
+  const heroTabsEl = document.getElementById("hero-tabs");
+  const heroGroupTabs = document.getElementById("hero-group-tabs");
+  const compareLink = document.getElementById("hero-compare-link");
+
   const viewer = new DissectionViewer(canvas, {
     compact: true,
     onAnimProgress: (u) => {
       if (heroScrub) heroScrub.value = String(Math.round(u * 1000));
       if (!viewer.animPlaying && animBtn) animBtn.textContent = t("common.playMotion");
     },
+    onStageChange: (stage) => {
+      if (!stageCap) return;
+      const lbl = stage ? (state.lang === "zh" ? stage.label_zh : stage.label_en) : "";
+      if (lbl && viewer.animActive) {
+        stageCap.style.display = "block";
+        stageCap.textContent = lbl;
+      } else {
+        stageCap.style.display = "none";
+        stageCap.textContent = "";
+      }
+    },
   });
   state.activeViewer = viewer;
+  state.activeViewers = [viewer];
 
   const paramBar = document.getElementById("hero-param-bar");
+
+  function renderHeroGroupPills() {
+    if (!heroTabsEl) return;
+    const items = HERO_SHOWCASE.map((item, idx) => ({ item, idx })).filter((x) => x.item.group === heroGroup);
+    heroTabsEl.innerHTML = items
+      .map(
+        ({ item, idx }) => `
+        <button type="button" class="preai-pill ${idx === heroIdx ? "active" : ""}" data-hero-idx="${idx}">
+          <strong>${item.tag}</strong>
+          <span>${escapeHtml(pick(item, "short", state.lang))}</span>
+        </button>`
+      )
+      .join("");
+    renderMath(heroTabsEl);
+  }
 
   function renderHeroParamBar(item) {
     if (!paramBar) return;
@@ -860,7 +970,7 @@ function renderOverview(root, opts = {}) {
   }
 
   async function refreshHeroGeometry(idx) {
-    const item = PRE_AI_SHOWCASE[idx];
+    const item = HERO_SHOWCASE[idx];
     const curParams = heroParams[item.id] || {};
     const readout = document.getElementById("hero-parts-readout");
     if (readout && item.partsText) {
@@ -870,20 +980,37 @@ function renderOverview(root, opts = {}) {
     viewer.stopAnimation();
     if (animBtn) animBtn.textContent = t("common.playMotion");
     if (heroScrub) heroScrub.value = "0";
+    if (stageCap) { stageCap.style.display = "none"; stageCap.textContent = ""; }
     const geom = await item.load(curParams);
     if (state.activeViewer === viewer && heroIdx === idx) viewer.setGeometry(geom);
   }
 
   async function showHero(idx) {
     heroIdx = idx;
-    const item = PRE_AI_SHOWCASE[idx];
-    document.querySelectorAll("#hero-tabs .preai-pill").forEach((b) => {
-      b.classList.toggle("active", Number(b.dataset.heroIdx) === idx);
-    });
+    const item = HERO_SHOWCASE[idx];
+    if (item.group !== heroGroup) {
+      heroGroup = item.group;
+      heroGroupTabs?.querySelectorAll("[data-hero-group]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.heroGroup === heroGroup);
+      });
+      renderHeroGroupPills();
+    } else {
+      heroTabsEl?.querySelectorAll(".preai-pill").forEach((b) => {
+        b.classList.toggle("active", Number(b.dataset.heroIdx) === idx);
+      });
+    }
     renderHeroParamBar(item);
     const curParams = heroParams[item.id] || {};
     const capLink = document.getElementById("hero-caption-link");
     if (capLink) capLink.href = item.href;
+    if (compareLink) {
+      if (item.compareHref) {
+        compareLink.href = item.compareHref;
+        compareLink.style.display = "inline-flex";
+      } else {
+        compareLink.style.display = "none";
+      }
+    }
     const cap = document.getElementById("hero-caption");
     if (cap) {
       const capText = item.caption ? item.caption(curParams, state.lang) : pick(item, "title", state.lang);
@@ -893,7 +1020,19 @@ function renderOverview(root, opts = {}) {
     await refreshHeroGeometry(idx);
   }
 
-  document.getElementById("hero-tabs").addEventListener("click", (e) => {
+  heroGroupTabs?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-hero-group]");
+    if (!btn) return;
+    heroGroup = btn.dataset.heroGroup;
+    heroGroupTabs.querySelectorAll("[data-hero-group]").forEach((b) => {
+      b.classList.toggle("active", b.dataset.heroGroup === heroGroup);
+    });
+    const firstIdx = HERO_SHOWCASE.findIndex((item) => item.group === heroGroup);
+    renderHeroGroupPills();
+    if (firstIdx >= 0) showHero(firstIdx);
+  });
+
+  heroTabsEl?.addEventListener("click", (e) => {
     const btn = e.target.closest(".preai-pill");
     if (btn) showHero(Number(btn.dataset.heroIdx));
   });
@@ -902,7 +1041,7 @@ function renderOverview(root, opts = {}) {
   paramBar?.addEventListener("input", (e) => {
     const inp = e.target.closest(".hero-slider");
     if (!inp) return;
-    const item = PRE_AI_SHOWCASE[heroIdx];
+    const item = HERO_SHOWCASE[heroIdx];
     if (!item || !heroParams[item.id]) return;
     const key = inp.dataset.hpKey;
     heroParams[item.id][key] = Number(inp.value);
@@ -932,6 +1071,7 @@ function renderOverview(root, opts = {}) {
     viewer.setEnsembleProgress(Number(heroScrub.value) / 1000);
   });
 
+  renderHeroGroupPills();
   showHero(heroIdx);
 
   const matrixMount = document.getElementById("matrix-section");
@@ -1858,6 +1998,7 @@ function renderConstructionsView(root) {
 
   document.getElementById("c-mobile")?.addEventListener("change", (e) => {
     cs.selectedId = e.target.value;
+    if (!getSyncPartnerId(cs.selectedId)) cs.compareSync = false;
     renderConstructionDetail();
   });
   document.getElementById("c-search").addEventListener("input", (e) => {
@@ -1879,6 +2020,7 @@ function renderConstructionsView(root) {
     const item = e.target.closest(".c-item");
     if (!item) return;
     cs.selectedId = item.dataset.cid;
+    if (!getSyncPartnerId(cs.selectedId)) cs.compareSync = false;
     document.querySelectorAll(".c-item").forEach((el) => el.classList.toggle("active", el.dataset.cid === cs.selectedId));
     renderConstructionDetail();
   });
@@ -1891,24 +2033,44 @@ function renderConstructionsView(root) {
 function renderMinimalMotionBar() {
   return `
     <div class="viewer-bar">
-      <div class="motion-row">
-        <button type="button" class="btn btn-sm btn-primary" id="mot-play">${escapeHtml(t("common.playMotion"))}</button>
-        <input type="range" class="motion-slider" id="mot-slider" min="0" max="1000" value="0" aria-label="Animation progress">
-        <div class="seg-group" id="mot-mode-group">
-          <button type="button" class="seg-btn active" data-anim-mode="ensemble">${escapeHtml(t("common.modeEnsemble"))}</button>
-          <button type="button" class="seg-btn" data-anim-mode="pair">${escapeHtml(t("common.modePair"))}</button>
+      <div class="motion-row motion-row-top">
+        <div class="seg-group" id="mot-mode-group" role="tablist">
+          <button type="button" class="seg-btn active" data-view-mode="full">${escapeHtml(t("common.modeFull"))}</button>
+          <button type="button" class="seg-btn" data-view-mode="single">${escapeHtml(t("common.modeSingle"))}</button>
+          <button type="button" class="seg-btn" data-view-mode="ensemble">${escapeHtml(t("common.modeEnsemble"))}</button>
+          <button type="button" class="seg-btn" data-view-mode="pair">${escapeHtml(t("common.modePair"))}</button>
         </div>
-        <span class="pair-select-group" id="mot-pair-wrap" style="display:none">
-          <select id="mot-src" aria-label="Source part"></select>
-          <span>→</span>
-          <select id="mot-dst" aria-label="Target part"></select>
-        </span>
-        <label class="inline-check" id="chk-comp-wrap" style="display:none">
-          <input type="checkbox" id="chk-comp-color">
-          <span>${escapeHtml(t("common.colorByComp"))}</span>
-        </label>
-        <button type="button" class="btn btn-sm" id="btn-dl-svg">${escapeHtml(t("common.downloadSvg"))}</button>
+        <div class="motion-row-utils">
+          <div class="seg-group" id="mot-palette-wrap" style="display:none"></div>
+          <button type="button" class="btn btn-sm" id="btn-dl-svg">${escapeHtml(t("common.downloadSvg"))}</button>
+        </div>
       </div>
+
+      <div class="motion-row motion-row-ctx" id="mot-ctx-row">
+        <span class="viewer-hint-text" id="mot-full-hint">${escapeHtml(t("common.clickHint"))}</span>
+
+        <div class="single-part-wrap" id="mot-single-wrap" style="display:none">
+          <span class="ctx-label">${escapeHtml(t("common.partLabel"))}</span>
+          <button type="button" class="btn btn-sm step-btn" id="mot-part-prev" aria-label="Previous part">◀</button>
+          <select id="mot-single-part" aria-label="Selected part"></select>
+          <button type="button" class="btn btn-sm step-btn" id="mot-part-next" aria-label="Next part">▶</button>
+          <label class="inline-check" id="chk-comp-wrap" style="display:none">
+            <input type="checkbox" id="chk-comp-color">
+            <span>${escapeHtml(t("common.colorByComp"))}</span>
+          </label>
+        </div>
+
+        <div class="play-scrub-wrap" id="mot-play-wrap" style="display:none">
+          <button type="button" class="btn btn-sm btn-primary" id="mot-play">${escapeHtml(t("common.playMotion"))}</button>
+          <input type="range" class="motion-slider" id="mot-slider" min="0" max="1000" value="0" aria-label="Animation progress">
+          <span class="pair-select-group" id="mot-pair-wrap" style="display:none">
+            <select id="mot-src" aria-label="Source part"></select>
+            <span>→</span>
+            <select id="mot-dst" aria-label="Target part"></select>
+          </span>
+        </div>
+      </div>
+
       <div class="viewer-subline" id="mot-subline" style="display:none">
         <span id="mot-formula-line"></span>
       </div>
@@ -1923,12 +2085,17 @@ async function renderConstructionDetail() {
   const mobile = document.getElementById("c-mobile");
   if (mobile) mobile.value = c.id;
   const list = document.getElementById("c-list");
-  const chosen = list.querySelector(".c-item.active");
-  if (chosen && (chosen.offsetTop < list.scrollTop || chosen.offsetTop + chosen.offsetHeight > list.scrollTop + list.clientHeight)) {
+  const chosen = list?.querySelector(".c-item.active");
+  if (chosen && list && (chosen.offsetTop < list.scrollTop || chosen.offsetTop + chosen.offsetHeight > list.scrollTop + list.clientHeight)) {
     list.scrollTop = chosen.offsetTop - 24;
   }
 
   const siblings = (state.engine.constructionsByCell.get(`${c.n},${c.k}`) || []).filter((s) => s.id !== c.id);
+  const partnerId = getSyncPartnerId(c.id);
+  const partner = partnerId ? state.engine.constructionMap.get(partnerId) : null;
+  if (!partner) state.constructions.compareSync = false;
+  const isCompare = Boolean(partner && state.constructions.compareSync);
+
   const topo = c.topology;
   const connLabel = topo.simply_connected
     ? t("constructions.connSimply")
@@ -1941,12 +2108,49 @@ async function renderConstructionDetail() {
   const isStaticMedia = c.viewer.type === "svg" || c.viewer.type === "image";
 
   let stageHtml = "";
-  if (isInteractive) {
+  if (isCompare && isInteractive) {
+    const pTopo = partner.topology;
+    const pConnLabel = pTopo.simply_connected
+      ? t("constructions.connSimply")
+      : pTopo.path_connected
+      ? t("constructions.connPath")
+      : t("constructions.connDisc");
+    stageHtml = `
+      <div class="sync-compare-banner">
+        <span>${escapeHtml(t("common.compareSyncNote"))}</span>
+      </div>
+      <div class="sync-compare-grid">
+        <div class="sync-pane">
+          <div class="sync-pane-head">
+            <div>
+              <strong>${escapeHtml(shortTitle(c))}</strong>
+              <span class="sync-pane-meta">${escapeHtml(contributorNames(c.contributors))} · ${escapeHtml(connLabel)}${topo.edge_components ? ` · ${topo.edge_components} ${state.lang === "zh" ? "分支" : "comp."}` : ""}</span>
+            </div>
+          </div>
+          <div class="sync-canvas-box">
+            <canvas id="detail-canvas" aria-label="${escapeHtml(pick(c, "title", state.lang))}"></canvas>
+          </div>
+        </div>
+        <div class="sync-pane">
+          <div class="sync-pane-head">
+            <div>
+              <strong>${escapeHtml(shortTitle(partner))}</strong>
+              <span class="sync-pane-meta">${escapeHtml(contributorNames(partner.contributors))} · ${escapeHtml(pConnLabel)}${pTopo.raw_cells ? ` · ${pTopo.raw_cells} ${state.lang === "zh" ? "块" : "poly."}` : ""}</span>
+            </div>
+            <button type="button" class="mini-text-btn" data-switch-cid="${escapeHtml(partner.id)}">${state.lang === "zh" ? "切为主览" : "Focus"} →</button>
+          </div>
+          <div class="sync-canvas-box">
+            <canvas id="detail-canvas-partner" aria-label="${escapeHtml(pick(partner, "title", state.lang))}"></canvas>
+          </div>
+        </div>
+      </div>
+      ${renderMinimalMotionBar()}`;
+  } else if (isInteractive) {
     stageHtml = `
       <div class="viewer-stage-box">
         <canvas id="detail-canvas" aria-label="${escapeHtml(pick(c, "title", state.lang))}"></canvas>
       </div>
-      ${renderMinimalMotionBar(true)}`;
+      ${renderMinimalMotionBar()}`;
   } else if (isStaticMedia) {
     const fullHref = c.viewer.original_url || c.viewer.file;
     stageHtml = `
@@ -1981,7 +2185,10 @@ async function renderConstructionDetail() {
           <h2 style="font-size:1.35rem">${escapeHtml(shortTitle(c))}</h2>
           <div class="meta-line" style="margin-top:3px">${escapeHtml(contributorNames(c.contributors))} · ${escapeHtml(c.date)}</div>
         </div>
-        ${Math.max(c.n, c.k) <= 100 ? `<a class="link-pill" href="#/table?n=${c.n}&k=${c.k}">${escapeHtml(t("common.highlightInMatrix"))} →</a>` : ""}
+        <div class="tag-row">
+          ${partner ? `<button type="button" class="btn btn-sm ${isCompare ? "btn-primary" : ""}" id="btn-toggle-sync">${escapeHtml(isCompare ? t("common.compareExitBtn") : t("common.compareSyncBtn"))}</button>` : ""}
+          ${Math.max(c.n, c.k) <= 100 ? `<a class="link-pill" href="#/table?n=${c.n}&k=${c.k}">${escapeHtml(t("common.highlightInMatrix"))} →</a>` : ""}
+        </div>
       </div>
 
       ${stageHtml}
@@ -2027,10 +2234,18 @@ async function renderConstructionDetail() {
   detail.querySelectorAll("[data-switch-cid]").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.constructions.selectedId = btn.dataset.switchCid;
+      if (!getSyncPartnerId(state.constructions.selectedId)) state.constructions.compareSync = false;
       document.querySelectorAll(".c-item").forEach((el) => el.classList.toggle("active", el.dataset.cid === state.constructions.selectedId));
       renderConstructionDetail();
     });
   });
+
+  const toggleSync = () => {
+    state.constructions.compareSync = !state.constructions.compareSync;
+    renderConstructionDetail();
+  };
+  document.getElementById("btn-toggle-sync")?.addEventListener("click", toggleSync);
+  document.getElementById("btn-toggle-sync-inline")?.addEventListener("click", toggleSync);
 
   if (isInteractive) {
     let geom;
@@ -2041,91 +2256,206 @@ async function renderConstructionDetail() {
       geom = p.generator === "triple_even" ? genTripleEven(p.n) : genHexTs2(p.s, p.t || 1);
     }
     if (state.constructions.selectedId !== c.id) return;
-    mountInteractiveStudio(geom, "detail-canvas", c.id);
+
+    if (isCompare && partner && partner.viewer.type === "interactive") {
+      const partnerGeom = await loadGeometry(partner.viewer.file, partner.viewer.sub_id || null);
+      if (state.constructions.selectedId !== c.id || !state.constructions.compareSync) return;
+      mountInteractiveStudio(geom, "detail-canvas", c.id, {
+        partnerGeom,
+        partnerCanvasId: "detail-canvas-partner",
+      });
+    } else {
+      mountInteractiveStudio(geom, "detail-canvas", c.id);
+    }
   }
 }
 
-function mountInteractiveStudio(geom, canvasId, downloadStem) {
+function mountInteractiveStudio(geom, canvasId, downloadStem, extra = {}) {
   const canvas = document.getElementById(canvasId);
   if (!canvas) return null;
 
   state.studioAbort = new AbortController();
   const sig = { signal: state.studioAbort.signal };
 
+  const modeGroup = document.getElementById("mot-mode-group");
+  const fullHint = document.getElementById("mot-full-hint");
+  const singleWrap = document.getElementById("mot-single-wrap");
+  const singleSel = document.getElementById("mot-single-part");
+  const prevBtn = document.getElementById("mot-part-prev");
+  const nextBtn = document.getElementById("mot-part-next");
+  const playWrap = document.getElementById("mot-play-wrap");
+  const playBtn = document.getElementById("mot-play");
+  const slider = document.getElementById("mot-slider");
+  const pairWrap = document.getElementById("mot-pair-wrap");
   const srcSel = document.getElementById("mot-src");
   const dstSel = document.getElementById("mot-dst");
-  const pairWrap = document.getElementById("mot-pair-wrap");
   const subline = document.getElementById("mot-subline");
-  const slider = document.getElementById("mot-slider");
-  const playBtn = document.getElementById("mot-play");
-  const modeGroup = document.getElementById("mot-mode-group");
   const formulaLine = document.getElementById("mot-formula-line");
   const compChk = document.getElementById("chk-comp-color");
   const compWrap = document.getElementById("chk-comp-wrap");
+  const paletteWrap = document.getElementById("mot-palette-wrap");
 
   let curGeom = geom;
   let curStem = downloadStem;
-  let pairOptsPopulated = false;
+  let optsPopulated = false;
+  let syncingPartner = false;
+  let lastStage = null;
+
+  const partnerCanvas = extra.partnerCanvasId ? document.getElementById(extra.partnerCanvasId) : null;
+  let partnerViewer = null;
+
+  function syncPartSelects(idx) {
+    if (singleSel && idx !== null && idx < singleSel.options.length) {
+      singleSel.value = String(idx);
+    }
+    if (idx !== null && srcSel && curGeom) {
+      ensurePartOptions();
+      if (idx < srcSel.options.length) srcSel.value = String(idx);
+      const k = curGeom.motions.length;
+      const nxt = (idx + 1) % k;
+      if (dstSel && Number(dstSel.value) === idx && nxt < dstSel.options.length) {
+        dstSel.value = String(nxt);
+      }
+    }
+  }
+
+  function updatePairReadout(s, d) {
+    if (!formulaLine || !curGeom || !curGeom.motions[s] || !curGeom.motions[d]) return;
+    const relDesc = formatRelIsometry(curGeom.motions[s], curGeom.motions[d], state.lang);
+    const md = curGeom.motions[d];
+    const formulaHtml = md.formula ? ` <span class="sep-dot">·</span> ${renderLatexInline(md.formula)}` : "";
+    formulaLine.innerHTML = `<strong>${escapeHtml(t("common.relIsometry"))} (#${s + 1} → #${d + 1}):</strong> ${relDesc}${formulaHtml}`;
+    renderMath(formulaLine);
+  }
+
+  function updateStageReadout(stage) {
+    lastStage = stage;
+    if (viewer.viewMode !== "ensemble") return;
+    if (!subline || !formulaLine) return;
+    const lbl = stage ? (state.lang === "zh" ? stage.label_zh : stage.label_en) : "";
+    if (lbl) {
+      subline.style.display = "flex";
+      formulaLine.textContent = lbl;
+    } else {
+      subline.style.display = "none";
+      formulaLine.textContent = "";
+    }
+  }
 
   const viewer = new DissectionViewer(canvas, {
+    compact: Boolean(partnerCanvas),
     onSelectPart: (idx) => {
-      if (idx !== null && srcSel && curGeom) {
-        const k = curGeom.motions.length;
-        ensurePairOptions();
-        srcSel.value = String(idx);
-        const nxt = (idx + 1) % k;
-        if (dstSel && Number(dstSel.value) === idx) dstSel.value = String(nxt);
-        updateFormula(idx, Number(dstSel.value));
+      if (partnerViewer && !syncingPartner) {
+        syncingPartner = true;
+        partnerViewer.selectPart(idx);
+        syncingPartner = false;
       }
+      syncPartSelects(idx);
+      syncModeUI();
     },
     onAnimProgress: (u, s, d) => {
       if (slider) slider.value = String(Math.round(u * 1000));
-      if (viewer.animMode === "pair") {
-        if (srcSel) srcSel.value = String(s);
-        if (dstSel) dstSel.value = String(d);
-        updateFormula(s, d);
+      if (partnerViewer) {
+        if (viewer.viewMode === "pair") {
+          partnerViewer.setMotionState(s, d, u);
+        } else if (viewer.viewMode === "ensemble") {
+          partnerViewer.setEnsembleProgress(u);
+        }
+      }
+      if (viewer.viewMode === "pair") {
+        if (srcSel && s < srcSel.options.length) srcSel.value = String(s);
+        if (dstSel && d < dstSel.options.length) dstSel.value = String(d);
+        updatePairReadout(s, d);
       }
       if (!viewer.animPlaying && playBtn) playBtn.textContent = t("common.playMotion");
     },
+    onStageChange: (stage) => {
+      updateStageReadout(stage);
+    },
   });
-  state.activeViewer = viewer;
 
-  function ensurePairOptions() {
-    if (pairOptsPopulated || !srcSel || !dstSel || !curGeom) return;
+  if (partnerCanvas && extra.partnerGeom) {
+    partnerViewer = new DissectionViewer(partnerCanvas, {
+      compact: true,
+      onSelectPart: (idx) => {
+        if (!syncingPartner) {
+          syncingPartner = true;
+          viewer.selectPart(idx);
+          syncingPartner = false;
+          syncPartSelects(idx);
+          syncModeUI();
+        }
+      },
+    });
+  }
+
+  state.activeViewer = viewer;
+  state.activeViewers = partnerViewer ? [viewer, partnerViewer] : [viewer];
+
+  function ensurePartOptions() {
+    if (optsPopulated || !curGeom) return;
     const k = curGeom.motions.length;
     const cap = Math.min(k, 200);
     const opts = Array.from({ length: cap }, (_, i) => `<option value="${i}">#${i + 1}</option>`).join("");
-    srcSel.innerHTML = opts;
-    dstSel.innerHTML = opts;
-    srcSel.value = "0";
-    dstSel.value = cap > 1 ? "1" : "0";
-    pairOptsPopulated = true;
+    if (singleSel) singleSel.innerHTML = opts;
+    if (srcSel) srcSel.innerHTML = opts;
+    if (dstSel) dstSel.innerHTML = opts;
+    const seed = viewer.getDefaultSeed();
+    if (singleSel && seed < cap) singleSel.value = String(seed);
+    if (srcSel && viewer.animSrc < cap) srcSel.value = String(viewer.animSrc);
+    if (dstSel && viewer.animDst < cap) dstSel.value = String(viewer.animDst);
+    optsPopulated = true;
   }
 
-  function updateFormula(s, d) {
-    if (!formulaLine || !curGeom || !curGeom.motions[d]) return;
-    const md = curGeom.motions[d];
-    const lbl = state.lang === "zh" ? md.label_zh : md.label_en;
-    formulaLine.innerHTML = `<strong>${escapeHtml(t("common.motionFormula"))}:</strong> ${escapeHtml(lbl)} &nbsp; ${renderLatexInline(md.formula)}`;
+  function renderPaletteSwitcher() {
+    if (!paletteWrap || !curGeom) return;
+    const options = getPaletteOptions(curGeom);
+    if (!options || options.length < 2) {
+      paletteWrap.style.display = "none";
+      paletteWrap.innerHTML = "";
+      return;
+    }
+    paletteWrap.style.display = "inline-flex";
+    paletteWrap.innerHTML = options
+      .map(
+        (opt) =>
+          `<button type="button" class="seg-btn ${viewer.paletteKey === opt.key ? "active" : ""}" data-pal-key="${escapeHtml(opt.key)}">${escapeHtml(state.lang === "zh" ? opt.label_zh : opt.label_en)}</button>`
+      )
+      .join("");
   }
 
   function syncModeUI() {
-    const isPair = viewer.animMode === "pair";
-    if (pairWrap) pairWrap.style.display = isPair ? "inline-flex" : "none";
-    if (subline) subline.style.display = isPair ? "flex" : "none";
-    modeGroup?.querySelectorAll("[data-anim-mode]").forEach((b) => {
-      b.classList.toggle("active", b.dataset.animMode === viewer.animMode);
+    const mode = viewer.viewMode;
+    modeGroup?.querySelectorAll("[data-view-mode]").forEach((b) => {
+      b.classList.toggle("active", b.dataset.viewMode === mode);
     });
-    if (isPair) {
-      ensurePairOptions();
-      updateFormula(Number(srcSel?.value || 0), Number(dstSel?.value || 1));
+    if (fullHint) fullHint.style.display = mode === "full" ? "inline" : "none";
+    if (singleWrap) singleWrap.style.display = mode === "single" ? "inline-flex" : "none";
+    if (playWrap) playWrap.style.display = mode === "ensemble" || mode === "pair" ? "flex" : "none";
+    if (pairWrap) pairWrap.style.display = mode === "pair" ? "inline-flex" : "none";
+
+    if (mode === "single") {
+      ensurePartOptions();
+      if (singleSel && viewer.selectedPart !== null && viewer.selectedPart < singleSel.options.length) {
+        singleSel.value = String(viewer.selectedPart);
+      }
+      if (subline) subline.style.display = "none";
+    } else if (mode === "pair") {
+      ensurePartOptions();
+      if (subline) subline.style.display = "flex";
+      updatePairReadout(viewer.animSrc, viewer.animDst);
+    } else if (mode === "ensemble") {
+      updateStageReadout(lastStage);
+    } else {
+      if (subline) subline.style.display = "none";
     }
   }
 
   function loadGeom(nextGeom, nextStem) {
     curGeom = nextGeom;
     curStem = nextStem;
-    pairOptsPopulated = false;
+    optsPopulated = false;
+    lastStage = null;
     if (compChk) compChk.checked = false;
     if (compWrap) {
       const hasMultiComp = Array.isArray(nextGeom.closed_comp) && new Set(nextGeom.closed_comp).size > 1;
@@ -2134,26 +2464,82 @@ function mountInteractiveStudio(geom, canvasId, downloadStem) {
     if (slider) slider.value = "0";
     if (playBtn) playBtn.textContent = t("common.playMotion");
     viewer.setGeometry(nextGeom);
+    if (partnerViewer && extra.partnerGeom) partnerViewer.setGeometry(extra.partnerGeom);
+    renderPaletteSwitcher();
     syncModeUI();
   }
 
   loadGeom(geom, downloadStem);
 
   modeGroup?.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-anim-mode]");
+    const btn = e.target.closest("[data-view-mode]");
     if (!btn) return;
-    viewer.setAnimMode(btn.dataset.animMode);
-    if (slider) slider.value = "0";
-    if (playBtn) playBtn.textContent = t("common.playMotion");
+    const mode = btn.dataset.viewMode;
+    lastStage = null;
+    if (mode === "ensemble") {
+      viewer.setViewMode("ensemble");
+      if (partnerViewer) partnerViewer.setViewMode("ensemble");
+      if (slider) slider.value = "0";
+      viewer.playEnsemble(true);
+      if (playBtn) playBtn.textContent = t("common.stopAnim");
+    } else if (mode === "pair") {
+      ensurePartOptions();
+      const s = Number(srcSel?.value ?? viewer.animSrc);
+      const d = Number(dstSel?.value ?? viewer.animDst);
+      viewer.setMotionState(s, d, 0);
+      if (partnerViewer) partnerViewer.setMotionState(s, d, 0);
+      if (slider) slider.value = "0";
+      if (playBtn) playBtn.textContent = t("common.playMotion");
+    } else if (mode === "single") {
+      ensurePartOptions();
+      const partIdx = viewer.selectedPart ?? viewer.getDefaultSeed();
+      viewer.selectPart(partIdx);
+      if (partnerViewer) partnerViewer.selectPart(partIdx);
+      if (playBtn) playBtn.textContent = t("common.playMotion");
+    } else {
+      viewer.setViewMode("full");
+      if (partnerViewer) partnerViewer.setViewMode("full");
+      if (slider) slider.value = "0";
+      if (playBtn) playBtn.textContent = t("common.playMotion");
+    }
     syncModeUI();
+  }, sig);
+
+  paletteWrap?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-pal-key]");
+    if (!btn) return;
+    const key = btn.dataset.palKey;
+    viewer.setPaletteKey(key);
+    if (partnerViewer) partnerViewer.setPaletteKey(key);
+    renderPaletteSwitcher();
+  }, sig);
+
+  const stepSinglePart = (delta) => {
+    if (!curGeom) return;
+    ensurePartOptions();
+    const k = Math.min(curGeom.motions.length, 200);
+    const cur = viewer.selectedPart ?? viewer.getDefaultSeed();
+    const nxt = (cur + delta + k) % k;
+    viewer.selectPart(nxt);
+    if (partnerViewer) partnerViewer.selectPart(nxt);
+    if (singleSel) singleSel.value = String(nxt);
+  };
+  prevBtn?.addEventListener("click", () => stepSinglePart(-1), sig);
+  nextBtn?.addEventListener("click", () => stepSinglePart(1), sig);
+  singleSel?.addEventListener("change", () => {
+    const idx = Number(singleSel.value);
+    viewer.selectPart(idx);
+    if (partnerViewer) partnerViewer.selectPart(idx);
   }, sig);
 
   if (srcSel && dstSel) {
     const onPairChange = () => {
       const s = Number(srcSel.value);
       const d = Number(dstSel.value);
-      viewer.setMotionState(s, d, Number(slider.value) / 1000);
-      updateFormula(s, d);
+      const u = Number(slider?.value || 0) / 1000;
+      viewer.setMotionState(s, d, u);
+      if (partnerViewer) partnerViewer.setMotionState(s, d, u);
+      updatePairReadout(s, d);
     };
     srcSel.addEventListener("change", onPairChange, sig);
     dstSel.addEventListener("change", onPairChange, sig);
@@ -2163,11 +2549,14 @@ function mountInteractiveStudio(geom, canvasId, downloadStem) {
     viewer.stopAnimation();
     if (playBtn) playBtn.textContent = t("common.playMotion");
     const u = Number(slider.value) / 1000;
-    if (viewer.animMode === "pair") {
-      ensurePairOptions();
-      viewer.setMotionState(Number(srcSel.value), Number(dstSel.value), u);
+    if (viewer.viewMode === "pair") {
+      ensurePartOptions();
+      const s = Number(srcSel.value), d = Number(dstSel.value);
+      viewer.setMotionState(s, d, u);
+      if (partnerViewer) partnerViewer.setMotionState(s, d, u);
     } else {
       viewer.setEnsembleProgress(u);
+      if (partnerViewer) partnerViewer.setEnsembleProgress(u);
     }
   }, sig);
 
@@ -2177,8 +2566,8 @@ function mountInteractiveStudio(geom, canvasId, downloadStem) {
       playBtn.textContent = t("common.playMotion");
     } else {
       playBtn.textContent = t("common.stopAnim");
-      if (viewer.animMode === "pair") {
-        ensurePairOptions();
+      if (viewer.viewMode === "pair") {
+        ensurePartOptions();
         viewer.playMotion(Number(srcSel.value), Number(dstSel.value), false);
       } else {
         viewer.playEnsemble(true);
@@ -2188,6 +2577,7 @@ function mountInteractiveStudio(geom, canvasId, downloadStem) {
 
   compChk?.addEventListener("change", (e) => {
     viewer.setColorByComponent(e.target.checked);
+    if (partnerViewer) partnerViewer.setColorByComponent(e.target.checked);
   }, sig);
 
   document.getElementById("btn-dl-svg")?.addEventListener("click", () => {
@@ -2201,7 +2591,7 @@ function mountInteractiveStudio(geom, canvasId, downloadStem) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }, sig);
 
-  return { updateGeometry: loadGeom, viewer };
+  return { updateGeometry: loadGeom, viewer, partnerViewer };
 }
 
 /* ==========================================================================
@@ -2895,7 +3285,7 @@ async function boot() {
       if (state.route !== "table" && state.route !== "open-problems") window.scrollTo({ top: 0, behavior: "instant" });
     });
     window.addEventListener("resize", () => {
-      if (state.activeViewer) state.activeViewer.render();
+      for (const v of state.activeViewers) v.render();
     });
   } catch (err) {
     document.getElementById("app").innerHTML = `

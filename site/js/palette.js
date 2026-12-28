@@ -1,38 +1,669 @@
 /**
- * Perceptual OKLab / OKLCH geometric coloring engine for regular polygon dissections.
+ * Perceptual OKLab / OKLCH geometric coloring engine + hand-curated palettes
+ * for regular polygon dissections.
  *
- * Absorbs the repository's local OKLCH design methodology (dodecagon-9-dissection/colorlib.py
- * & palettes.py):
- *  - Exact Björn Ottosson OKLab / OKLCH math with binary-search sRGB gamut clamping
- *    (C <= 0.90 * cmax(L, h)) so hues never clip, muddy, or shift unpredictably.
- *  - Warm-on-light hue drift inside each archival mineral family so stepped shades
- *    stay luminous and effortlessly legible on warm vellum (#FCFBF7).
- *  - Structure-aware grouping (parallel bundles, concentric shells/rings, symmetry
- *    orbits, orientation halves) paired with edge-length-weighted DSATUR graph coloring
- *    maximizing perceptual OKLab separation and lightness contrast across shared edges.
+ * Design principles:
+ *  1. Each congruent part (all its disconnected components) shares one color.
+ *  2. Color groupings reveal symmetry orbits, translation bundles, reflection
+ *     halves, and petal/ring structures.
+ *  3. Shared edges maintain clear perceptual lightness & hue contrast in OKLab.
+ *  4. Author-crafted palettes are preserved per construction (with optional
+ *     toggle when a historic palette and a structure-highlighted variant coexist).
+ *  5. Stroke weight and style adapt to polygon density so thin connected
+ *     filaments and tiny mosaic pieces are never swallowed by thick white lines.
  */
 
 export const FAMILY_ORDER = ["warm", "cool", "sage", "plum", "indigo"];
 
-// Archival OKLCH family definitions (hue center in deg, hue drift from dark->light, chroma cap, L range)
 const FAMILY_SPECS = {
-  warm:   { h: 36,  drift: 44,  c: 0.135, lMin: 0.44, lMax: 0.84 }, // crimson-terracotta -> ochre-gold
-  cool:   { h: 212, drift: -40, c: 0.105, lMin: 0.36, lMax: 0.80 }, // prussian navy -> cerulean -> seafoam
-  sage:   { h: 146, drift: -26, c: 0.108, lMin: 0.40, lMax: 0.82 }, // forest pine -> sage -> warm olive
-  plum:   { h: 332, drift: 30,  c: 0.112, lMin: 0.38, lMax: 0.80 }, // aubergine -> mauve -> rose blush
-  indigo: { h: 266, drift: -18, c: 0.115, lMin: 0.38, lMax: 0.81 }, // deep cobalt -> periwinkle -> sky
+  warm:   { h: 36,  drift: 44,  c: 0.135, lMin: 0.44, lMax: 0.84 },
+  cool:   { h: 212, drift: -40, c: 0.105, lMin: 0.36, lMax: 0.80 },
+  sage:   { h: 146, drift: -26, c: 0.108, lMin: 0.40, lMax: 0.82 },
+  plum:   { h: 332, drift: 30,  c: 0.112, lMin: 0.38, lMax: 0.80 },
+  indigo: { h: 266, drift: -18, c: 0.115, lMin: 0.38, lMax: 0.81 },
 };
 
-// Curated distinct palette for small k <= 7 (echoing demo.html & editorial plates)
 export const CURATED_SMALL = [
-  "#1B9488", // mineral teal
-  "#D34754", // vermilion crimson
-  "#E0A22E", // ochre gold
-  "#6E5CC0", // royal violet
-  "#266294", // prussian blue
-  "#C45982", // carmine rose
-  "#4D8C54", // botanical sage
+  "#1B9488",
+  "#D34754",
+  "#E0A22E",
+  "#6E5CC0",
+  "#266294",
+  "#C45982",
+  "#4D8C54",
 ];
+
+/**
+ * Hand-crafted per-construction palettes & visual profiles.
+ * Fields:
+ *   colors: default color array matching geom.motions order
+ *   stroke: "white" | "ink" | "soft-ink" | "self"
+ *   strokePx: optional explicit pixel width on standard stage
+ *   ghost: "pastel" | "vellum" (preferred unrevealed background style)
+ *   alt: optional alternate palette { label_en, label_zh, colors }
+ */
+export const CURATED_VISUALS = {
+  // (1) Classic dodecagon-9-dtq (dodecagon-motion.svg)
+  "dodecagon-9-dtq": {
+    colors: [
+      "#DF3E43", "#2AAAC5", "#F7C62F",
+      "#6158BA", "#A2397D", "#13805C",
+      "#F18019", "#115475", "#89BB47",
+    ],
+    stroke: "white",
+    strokePx: 1.25,
+    ghost: "pastel",
+  },
+
+  // (2) gallery-12-18-pair: 6 folding-fan triples (teal, vermilion, indigo, gold, lake, rose)
+  "gallery-12-18-pair": {
+    colors: [
+      "#36A69A", "#075866", "#9BDCC9",
+      "#E77855", "#A13B42", "#F8B59A",
+      "#8582CE", "#413E81", "#C2BCF0",
+      "#EBA436", "#AD5B21", "#F8D580",
+      "#4C91BD", "#214671", "#A0CEE0",
+      "#CA688E", "#783660", "#F0ADC2",
+    ],
+    stroke: "white",
+    strokePx: 1.05,
+    ghost: "pastel",
+  },
+
+  // (3) gallery-12-18-three: 12 deep/light cool + 6 glowing warm voids
+  "gallery-12-18-three": {
+    colors: [
+      "#174A70", "#7CC4BC", "#354D94", "#99BEDD",
+      "#116564", "#8CD5C4", "#344775", "#90BDDB",
+      "#126A85", "#A0D8CB", "#424B85", "#7CB6D0",
+      "#962743", "#CC4B24", "#F6AC32", "#F8D27C", "#ED708A", "#933B70",
+    ],
+    stroke: "white",
+    strokePx: 1.0,
+    ghost: "vellum",
+  },
+
+  // (4a) dodecagon-16-kermanx-compact (kermanx)
+  "dodecagon-16-kermanx-compact": {
+    colors: [
+      "#1E315B", "#ECA42A", "#2D5690", "#FADB79",
+      "#508ABE", "#CC611E", "#493E91", "#FFB193",
+      "#772455", "#0A514D", "#B33150", "#0A9686",
+      "#E4567D", "#8AD6B6", "#A65390", "#50AEBB",
+    ],
+    stroke: "white",
+    strokePx: 0.88,
+    ghost: "vellum",
+  },
+
+  // (4b) dodecagon-16-kermanx-connected (kermanx — same 16 motions, fine connected bridges)
+  "dodecagon-16-kermanx-connected": {
+    colors: [
+      "#1E315B", "#ECA42A", "#2D5690", "#FADB79",
+      "#508ABE", "#CC611E", "#493E91", "#FFB193",
+      "#772455", "#0A514D", "#B33150", "#0A9686",
+      "#E4567D", "#8AD6B6", "#A65390", "#50AEBB",
+    ],
+    stroke: "soft-ink",
+    strokePx: 0.42,
+    ghost: "vellum",
+  },
+
+  // (5) gallery-12-20-seven: 12 cool + 8 warm core/reflected
+  "gallery-12-20-seven": {
+    colors: [
+      "#0C4B61", "#94D0B6", "#558BCD",
+      "#3B4077", "#9DDADC", "#278BA1",
+      "#075358", "#A1D6B6", "#638FBE",
+      "#253E65", "#98C8EA", "#2B9097",
+      "#E29A25", "#922343", "#F8D66D", "#D04530",
+      "#FAD690", "#DD5A73", "#E39346", "#A53C68",
+    ],
+    stroke: "white",
+    strokePx: 0.92,
+    ghost: "vellum",
+  },
+
+  // (6) pentagon-15-kuyanov (Fedor Kuyanov): 5 glide-reflection triples
+  "pentagon-15-kuyanov": {
+    colors: [
+      "#1B5D6D", "#F0AD48", "#7FC9BD",
+      "#38497C", "#DB573B", "#9DB4E2",
+      "#0A6764", "#E99636", "#8AD4BE",
+      "#3B5892", "#CC4B3D", "#94C6E8",
+      "#265366", "#F3BF55", "#79C1C2",
+    ],
+    stroke: "white",
+    strokePx: 1.05,
+    ghost: "pastel",
+  },
+
+  // (7) pentagon-15-dtq: Exact original pentagon-15/pentagon-15.svg colors + orbit-grouped toggle
+  "pentagon-15-dtq": {
+    colors: [
+      "#0E978F", "#4275AB", "#D76043", "#7A5787", "#164866",
+      "#5A5D98", "#0F676B", "#2D3D72", "#E59523", "#B13E54",
+      "#F67947", "#F4D678", "#36AFAD", "#8DCAA2", "#F3B444",
+    ],
+    stroke: "white",
+    strokePx: 1.05,
+    ghost: "pastel",
+    defaultLabel_en: "Original SVG",
+    defaultLabel_zh: "原图配色",
+    alt: {
+      label_en: "Orbit contrast",
+      label_zh: "按轨道着色",
+      colors: [
+        // 0..4 Base C5 orbit: deep marine / indigo jewels
+        "#124B6B", "#256699", "#3B4A8B", "#0F6E72", "#2C5882",
+        // 5..9 Shifted orbit: luminous mint / seafoam / sky
+        "#7AC9B8", "#92C8E4", "#6BB3C9", "#9DD8AC", "#86B8DC",
+        // 10..14 Reflected orbit: rich vermilion / ochre / coral / plum
+        "#D9533F", "#EFA93B", "#B83B5E", "#F4CE6A", "#E27848",
+      ],
+    },
+  },
+
+  // (8) pentagon-30-dtq: Five-petal flower with 45 micro-components per part (pentagon-30.svg)
+  "pentagon-30-dtq": {
+    colors: [
+      "#C3422D", "#293876", "#95501B", "#145C56", "#164766",
+      "#384B8B", "#AF6D21", "#207C6B", "#1A647B", "#9D362A",
+      "#D56A48", "#4861A5", "#D28E30", "#439E80", "#257F96",
+      "#7389BE", "#E9AD49", "#68B99A", "#389EA6", "#EB8058",
+      "#F3A771", "#97B0D5", "#F8D684", "#A3D8A2", "#67BDBE",
+      "#BDCFE3", "#F3C46A", "#C9E6BF", "#A2D9CE", "#F8C088",
+    ],
+    stroke: "ink",
+    strokePx: 0.55,
+    ghost: "vellum",
+  },
+
+  // Classic flagships preserved faithfully
+  "pentagon-4-dtq": {
+    colors: ["#1B9488", "#E0A22E", "#D34754", "#6E5CC0"],
+    stroke: "white",
+    strokePx: 1.0,
+    ghost: "pastel",
+  },
+  "octagon-6-dtq": {
+    colors: ["#DF3E43", "#6158BA", "#2AAAC5", "#A2397D", "#F7C62F", "#13805C"],
+    stroke: "white",
+    strokePx: 0.72,
+    ghost: "pastel",
+  },
+  "triangle-5-patrakeev": {
+    colors: ["#768CC3", "#D88BAE", "#67B181", "#F0F063", "#E3B165"],
+    stroke: "ink",
+    strokePx: 0.95,
+    ghost: "pastel",
+    defaultLabel_en: "Original Kvantik",
+    defaultLabel_zh: "Kvantik 原色",
+    alt: {
+      label_en: "Mineral ink",
+      label_zh: "矿物深浅",
+      colors: ["#266294", "#D34754", "#1B9488", "#E9B438", "#745CC2"],
+    },
+  },
+
+  // Classic triangles, hexagons, and connected pentagon-4
+  "pentagon-4-kermanx": {
+    colors: ["#1B9488", "#E0A22E", "#D34754", "#6E5CC0"],
+    stroke: "soft-ink",
+    strokePx: 0.42,
+    ghost: "vellum",
+  },
+  "triangle-10-garkavy": {
+    colors: [
+      "#184E73", "#84C8BE", "#D95F43", "#F2B644", "#55509A",
+      "#2C938D", "#B93D64", "#366AA6", "#E88438", "#7CB564",
+    ],
+    stroke: "white",
+    strokePx: 1.05,
+    ghost: "pastel",
+  },
+  "triangle-15-guzenko": {
+    colors: [
+      "#164A70", "#C9484B", "#E8A236", "#598DC2", "#F4CE6A",
+      "#217E7D", "#2E5E94", "#D86A44", "#82C6B8", "#9D426D",
+      "#3F5899", "#F0AE5A", "#1C6E63", "#4F4A8E", "#E06D62",
+    ],
+    stroke: "white",
+    strokePx: 0.95,
+    ghost: "vellum",
+  },
+  "hexagon-5-kuyanov": {
+    colors: ["#175E73", "#DF5A47", "#EAB038", "#2B9B8E", "#5A4F96"],
+    stroke: "white",
+    strokePx: 0.95,
+    ghost: "pastel",
+  },
+  "hexagon-7-kuyanov": {
+    colors: ["#174F73", "#D84E4E", "#289C92", "#E8A934", "#5B54A0", "#8CC46A", "#C44E82"],
+    stroke: "white",
+    strokePx: 0.9,
+    ghost: "pastel",
+  },
+
+  // Gallery cousins of (12, 18), (12, 20), and (6, 10)
+  "gallery-8-12-pair": {
+    colors: [
+      "#36A69A", "#075866", "#9BDCC9",
+      "#E77855", "#A13B42", "#F8B59A",
+      "#8582CE", "#413E81", "#C2BCF0",
+      "#EBA436", "#AD5B21", "#F8D580",
+    ],
+    stroke: "white",
+    strokePx: 1.05,
+    ghost: "pastel",
+  },
+  "gallery-8-12-three": {
+    colors: [
+      "#174A70", "#7CC4BC", "#354D94", "#99BEDD",
+      "#116564", "#8CD5C4", "#3B4A85", "#90BDDB",
+      "#9C2B46", "#D95B2B", "#F2AE34", "#D96688",
+    ],
+    stroke: "white",
+    strokePx: 1.05,
+    ghost: "vellum",
+  },
+  "octagon-12-4454aa": {
+    // 8 cool rotated parts (0,1, 3,4, 6,7, 9,10) with high intra-cool separation + 4 warm translated parts (2,5,8,11)
+    colors: [
+      "#153F6B", "#7AD0BE", "#D95738",
+      "#4D3E8F", "#9CC2EC", "#F2AE30",
+      "#0B6E5C", "#BCE39A", "#B23058",
+      "#2977A8", "#C8B8EC", "#E87A44",
+    ],
+    stroke: "soft-ink",
+    strokePx: 0.52,
+    ghost: "vellum",
+  },
+  "gallery-10-15-two": {
+    colors: [
+      "#174A70", "#7CC4BC", "#354D94", "#99BEDD", "#116564",
+      "#8CD5C4", "#344775", "#90BDDB", "#146B84", "#A0D8CB",
+      "#A12E48", "#D65529", "#F4AE34", "#E67289", "#8E3E78",
+    ],
+    stroke: "white",
+    strokePx: 1.0,
+    ghost: "vellum",
+  },
+  "gallery-14-21-two": {
+    colors: [
+      "#174A70", "#7CC4BC", "#354D94", "#99BEDD", "#116564", "#8CD5C4", "#344775",
+      "#90BDDB", "#126A85", "#A0D8CB", "#424B85", "#86BBD4", "#1A5D68", "#9AD4BC",
+      "#962743", "#CC4B24", "#F2A832", "#F7CE70", "#E56D88", "#943C72", "#D97542",
+    ],
+    stroke: "white",
+    strokePx: 0.92,
+    ghost: "vellum",
+  },
+  "gallery-18-30-seven": {
+    // 18 alternating cool spokes + 12 distinctly separated warm core pairs (alternating deep berry/bright gold/vermilion/plum)
+    colors: [
+      "#0C4B61", "#94D0B6", "#558BCD", "#3B4077", "#9DDADC", "#278BA1",
+      "#075358", "#A1D6B6", "#638FBE", "#253E65", "#98C8EA", "#2B9097",
+      "#15546E", "#8ACDB8", "#4D7EC2", "#35447C", "#94D2D6", "#237E99",
+      "#E59C26", "#8F2242", "#F8D86A", "#D2442D", "#F4B888", "#9D3A7A",
+      "#C85B24", "#702958", "#E6C23A", "#DA546B", "#F9E29A", "#B2303B",
+    ],
+    stroke: "white",
+    strokePx: 0.72,
+    ghost: "vellum",
+  },
+  "gallery-24-40-seven": {
+    // 24 alternating cool spokes + 16 alternating warm core pairs (no adjacent core repeat)
+    colors: [
+      "#0C4B61", "#94D0B6", "#558BCD", "#3B4077", "#9DDADC", "#278BA1",
+      "#075358", "#A1D6B6", "#638FBE", "#253E65", "#98C8EA", "#2B9097",
+      "#15546E", "#8ACDB8", "#4D7EC2", "#35447C", "#94D2D6", "#237E99",
+      "#0E575D", "#9AD4BA", "#5B89C4", "#2D426D", "#91C6E4", "#288894",
+      "#E69D26", "#8E2142", "#F8DA6E", "#CE412C", "#F6BA86", "#742B5E", "#C45A22", "#E4607C",
+      "#B3303C", "#F4CE52", "#9A3778", "#EC8A38", "#7C2644", "#FAD990", "#D94B4E", "#E6B438",
+    ],
+    stroke: "white",
+    strokePx: 0.58,
+    ghost: "vellum",
+  },
+  "gallery-6-10-rectangles": {
+    colors: [
+      "#A73E42", "#D3533E", "#E67A45", "#F0A952", "#F5CB6B",
+      "#2F4165", "#2C6082", "#237E93", "#389F9D", "#78C4AC",
+    ],
+    stroke: "white",
+    strokePx: 1.0,
+    ghost: "pastel",
+  },
+
+  // Glide-reflection equilateral-polygon star families
+  "pentagon-15-analysis-eq7": {
+    colors: [
+      "#1B5D6D", "#F0AD48", "#7FC9BD",
+      "#38497C", "#DB573B", "#9DB4E2",
+      "#0A6764", "#E99636", "#8AD4BE",
+      "#3B5892", "#CC4B3D", "#94C6E8",
+      "#265366", "#F3BF55", "#79C1C2",
+    ],
+    stroke: "white",
+    strokePx: 1.0,
+    ghost: "pastel",
+  },
+  "heptagon-21-equilateral": {
+    colors: [
+      "#185B6B", "#F0AC46", "#7FC8BC",
+      "#384A7E", "#D9563B", "#9AB4E2",
+      "#0B6863", "#EA9738", "#8AD3BD",
+      "#3B5992", "#CA493E", "#94C6E7",
+      "#235268", "#F3BE54", "#77C0C2",
+      "#47427A", "#E0694B", "#ACB6E4",
+      "#146974", "#E59D3E", "#87D0CA",
+    ],
+    stroke: "white",
+    strokePx: 0.9,
+    ghost: "pastel",
+  },
+  "octagon-24-analysis-eq11": {
+    colors: [
+      "#185B6B", "#F0AC46", "#7FC8BC",
+      "#384A7E", "#D9563B", "#9AB4E2",
+      "#0B6863", "#EA9738", "#8AD3BD",
+      "#3B5992", "#CA493E", "#94C6E7",
+      "#235268", "#F3BE54", "#77C0C2",
+      "#47427A", "#E0694B", "#ACB6E4",
+      "#146974", "#E59D3E", "#87D0CA",
+      "#2F4F84", "#CF5244", "#8EC0E2",
+    ],
+    stroke: "white",
+    strokePx: 0.85,
+    ghost: "pastel",
+  },
+  "gallery-9-27-rhombi": {
+    colors: [
+      "#164A6A", "#DF583A", "#7EC9BC",
+      "#3A4B84", "#F2B63C", "#9CB7E4",
+      "#0E6864", "#C23B58", "#8CD4BF",
+      "#1F5776", "#E6793E", "#7DC2CE",
+      "#444682", "#F5CB54", "#A9B5E2",
+      "#11696E", "#D44E46", "#87D2C6",
+      "#2A5386", "#EA9A3E", "#93C2E6",
+      "#145A62", "#B6396A", "#84CEB6",
+      "#354D7D", "#F1B046", "#9ABCE0",
+    ],
+    stroke: "white",
+    strokePx: 0.82,
+    ghost: "pastel",
+  },
+  "nonagon-27-analysis-eq13": {
+    colors: [
+      "#164A6A", "#DF583A", "#7EC9BC",
+      "#3A4B84", "#F2B63C", "#9CB7E4",
+      "#0E6864", "#C23B58", "#8CD4BF",
+      "#1F5776", "#E6793E", "#7DC2CE",
+      "#444682", "#F5CB54", "#A9B5E2",
+      "#11696E", "#D44E46", "#87D2C6",
+      "#2A5386", "#EA9A3E", "#93C2E6",
+      "#145A62", "#B6396A", "#84CEB6",
+      "#354D7D", "#F1B046", "#9ABCE0",
+    ],
+    stroke: "white",
+    strokePx: 0.82,
+    ghost: "pastel",
+  },
+
+  // High-complexity decagons & dodecagon
+  "decagon-6-dtq": {
+    colors: ["#164A73", "#90BADC", "#1A9B86", "#F4BF47", "#EA7246", "#B74A75"],
+    stroke: "self",
+    strokePx: 0.35,
+    ghost: "vellum",
+  },
+  "decagon-8-4454aa": {
+    // 0,1,4,5 direct; 3,2,7,6 reflected across 0°
+    colors: ["#174B73", "#E8A234", "#1A9288", "#D9504A", "#3B5998", "#F4CD62", "#4B9FB4", "#AD396A"],
+    stroke: "white",
+    strokePx: 0.85,
+    ghost: "vellum",
+  },
+  "decagon-8-kermanx-compact": {
+    // 0..3 direct; 4..7 reflected across 0°
+    colors: ["#1B3F6E", "#ECA12E", "#447EB4", "#F5CE6E", "#B83452", "#13857B", "#E26B46", "#6CC2B0"],
+    stroke: "white",
+    strokePx: 0.85,
+    ghost: "vellum",
+  },
+  "decagon-8-kermanx-connected": {
+    colors: ["#1B3F6E", "#ECA12E", "#447EB4", "#F5CE6E", "#B83452", "#13857B", "#E26B46", "#6CC2B0"],
+    stroke: "soft-ink",
+    strokePx: 0.4,
+    ghost: "vellum",
+  },
+  "decagon-8-dtq": {
+    // 0,2,4,6 direct; 1,3,5,7 reflected across 0°
+    colors: ["#174C74", "#DF5544", "#447EB5", "#F0AA36", "#13867C", "#B6396A", "#6BC2B2", "#E9814C"],
+    stroke: "self",
+    strokePx: 0.35,
+    ghost: "vellum",
+  },
+  "decagon-8-knop": {
+    colors: ["#174C74", "#DF5544", "#447EB5", "#F0AA36", "#13867C", "#B6396A", "#6BC2B2", "#E9814C"],
+    stroke: "self",
+    strokePx: 0.35,
+    ghost: "vellum",
+  },
+  "decagon-12-dtq": {
+    // 0,1,2,3 quad A; 4,5,6,7 quad B (-72°); 8,9,10,11 quad C (off-center)
+    colors: [
+      "#184770", "#558DC0", "#8AC8BC", "#287686",
+      "#B3344A", "#E56B45", "#F2AD3B", "#F6D478",
+      "#473F88", "#8B69B5", "#2E8A64", "#98CE8E",
+    ],
+    stroke: "self",
+    strokePx: 0.35,
+    ghost: "vellum",
+  },
+  "decagon-14-yingqi": {
+    // 0..9 C_10 well-spaced cool/jewel spectrum; 10..13 4 warm core/reflected
+    colors: [
+      "#143C68", "#74CEBC", "#4B3D8F", "#9CC2EE", "#0C6B5A",
+      "#BCE39C", "#2974A6", "#C8B8EE", "#289C8E", "#6CA4D4",
+      "#B53048", "#F4B434", "#DC5932", "#E87098",
+    ],
+    stroke: "self",
+    strokePx: 0.35,
+    ghost: "vellum",
+  },
+  "dodecagon-14-yingqi": {
+    // 0..7 D_4 well-spaced cool spectrum; 8..13 D_3 warm spectrum
+    colors: [
+      "#143C68", "#72CEBC", "#4B3D8F", "#9CC2EE",
+      "#0B6C5B", "#BEE29A", "#2A76A8", "#C8B8EE",
+      "#9E2A45", "#F4B636", "#D4512C", "#F8DA82", "#C84E8A", "#E68248",
+    ],
+    stroke: "self",
+    strokePx: 0.35,
+    ghost: "vellum",
+  },
+};
+
+/**
+ * Structured procedural palettes for multi-sector large gallery dissections
+ * (k = 25..80) where rhythmic sector contrast reveals the symmetry group cleanly.
+ */
+function buildStructuredGalleryPalette(id, k) {
+  // Glide chains: (5, 25), (7, 35), (9, 45), (7, 49) — m = 5 or 7 tiles per sector
+  const glideMap = {
+    "gallery-5-25-glide": [5, 5],
+    "gallery-7-35-glide": [7, 5],
+    "gallery-9-45-glide": [9, 5],
+    "gallery-7-49-glide": [7, 7],
+  };
+  if (glideMap[id]) {
+    const [n, m] = glideMap[id];
+    const coolSets = [
+      ["#154B6A", "#39889B", "#88CFC4", "#BBE5D8"],
+      ["#324082", "#5D74B8", "#9DB5E4", "#CBD9F4"],
+      ["#0F625E", "#36998C", "#86D2BE", "#BAE8D6"],
+      ["#245888", "#5088BC", "#95C4E4", "#C3DFF2"],
+      ["#4A3C84", "#786CB6", "#B2A8E0", "#D6D1F2"],
+      ["#125B76", "#3E94A8", "#8AD2D0", "#BEE6E4"],
+      ["#264874", "#547EB0", "#9ABCE2", "#C6DCF0"],
+    ];
+    // 7 distinct warm rows with high hue/lightness contrast across adjacent sectors (handles n = 5, 7, 9 cleanly)
+    const warmSets = [
+      ["#C44236", "#F2AE3C", "#F8D67C"],
+      ["#9A2C58", "#E06884", "#F4B0C2"],
+      ["#BD5224", "#F4C244", "#F9DF8E"],
+      ["#A8303E", "#E47448", "#F6BC84"],
+      ["#84326E", "#D65E72", "#F2A8AC"],
+      ["#CC5E2A", "#EFA238", "#F7CE70"],
+      ["#B23850", "#EC8258", "#F6C49C"],
+    ];
+    const out = [];
+    for (let s = 0; s < n; s++) {
+      // Ensure last sector (s = n - 1) never wraps onto row 0 when n > warmSets.length
+      const cIdx = (s === n - 1 && s % coolSets.length === 0) ? 2 : s % coolSets.length;
+      const wIdx = (s === n - 1 && s % warmSets.length === 0) ? 3 : s % warmSets.length;
+      const cRow = coolSets[cIdx];
+      const wRow = warmSets[wIdx];
+      let ci = 0, wi = 0;
+      for (let j = 0; j < m; j++) {
+        out.push(j % 2 === 0 ? cRow[ci++ % cRow.length] : wRow[wi++ % wRow.length]);
+      }
+    }
+    return { colors: out, stroke: "white", strokePx: k >= 45 ? 0.62 : 0.78, ghost: "pastel" };
+  }
+
+  // Octagon parallel strips: (8, 40) = 8 x 5 alternating cool/warm compass rose
+  if (id === "gallery-8-40-strip" && k === 40) {
+    const cools = [
+      ["#134866", "#236E8E", "#3C96AE", "#72BDC8", "#AEE0DE"],
+      ["#273E78", "#3F5FA0", "#6186C2", "#8FB0DC", "#C2D6EE"],
+    ];
+    const warms = [
+      ["#9A333E", "#C8523A", "#E68042", "#F2AE52", "#F8D784"],
+      ["#8E3856", "#BE526A", "#DF7A78", "#F0A88A", "#F8D0B4"],
+    ];
+    const out = [];
+    for (let s = 0; s < 8; s++) {
+      const ramp = s % 2 === 0 ? cools[(s >> 1) % 2] : warms[(s >> 1) % 2];
+      out.push(...ramp);
+    }
+    return { colors: out, stroke: "white", strokePx: 0.65, ghost: "pastel" };
+  }
+
+  // Octagon herringbone strips: (8, 80) = 8 x (5 direct + 5 reflected interleaved)
+  if (id === "gallery-8-80-strip" && k === 80) {
+    const pairs = [
+      [["#124864", "#246F8D", "#3F98AE", "#75C1CA", "#B2E2DE"], ["#9B323E", "#C8523C", "#E68244", "#F2B256", "#F8DA88"]],
+      [["#943058", "#C84E68", "#E67676", "#F2A88C", "#FAD2B6"], ["#253E7C", "#3E60A6", "#6088C6", "#8EB4E0", "#C4DAF2"]],
+    ];
+    const out = [];
+    for (let s = 0; s < 8; s++) {
+      const [a, b] = pairs[s % 2];
+      const flip = (s >> 1) % 2 === 1;
+      const rA = flip ? [...a].reverse() : a;
+      const rB = flip ? [...b].reverse() : b;
+      for (let j = 0; j < 5; j++) out.push(rA[j], rB[j]);
+    }
+    return { colors: out, stroke: "white", strokePx: 0.45, ghost: "vellum" };
+  }
+
+  // gallery-10-25-alternating: 5 sectors x [2 direct cool, 3 reflected warm]
+  if (id === "gallery-10-25-alternating" && k === 25) {
+    const cools = [
+      ["#12485B", "#4F9596"],
+      ["#294378", "#688FC4"],
+      ["#0F5E5B", "#52A496"],
+      ["#224E78", "#5E98BF"],
+      ["#354276", "#748EC2"],
+    ];
+    const warms = [
+      ["#A33432", "#DC6F3C", "#F0B64C"],
+      ["#96324E", "#D65E58", "#F2AE52"],
+      ["#A8412C", "#E47E3C", "#F4C45A"],
+      ["#9E3442", "#D86446", "#EDAE48"],
+      ["#8F3658", "#D26362", "#F1B75C"],
+    ];
+    const out = [];
+    for (let s = 0; s < 5; s++) out.push(...cools[s], ...warms[s]);
+    return { colors: out, stroke: "white", strokePx: 0.82, ghost: "pastel" };
+  }
+
+  // gallery-10-60-alternating: inner 15 (5x3) + outer 45 (5x9: 4 warm reflected + 5 cool direct)
+  if (id === "gallery-10-60-alternating" && k === 60) {
+    const out = [];
+    const innerC = ["#12495E", "#28447A", "#0F5E5B", "#23507C", "#36437A"];
+    const innerW1 = ["#C44736", "#B63A56", "#CA5230", "#BC3E48", "#AE3B62"];
+    const innerW2 = ["#F6C452", "#F4B464", "#F8CE5E", "#F4C056", "#F2B870"];
+    for (let s = 0; s < 5; s++) out.push(innerC[s], innerW1[s], innerW2[s]);
+    const outerW = ["#962D38", "#C84E38", "#E2803E", "#F4C466"];
+    const outerC = ["#144B63", "#246E88", "#4394A8", "#76BAC2", "#ADDAD6"];
+    const outerC2 = ["#2A4278", "#4262A2", "#6286C0", "#8EB0D8", "#BED4EC"];
+    for (let s = 0; s < 5; s++) {
+      const cBand = s % 2 === 0 ? outerC : outerC2;
+      out.push(...outerW, ...cBand);
+    }
+    return { colors: out, stroke: "white", strokePx: 0.52, ghost: "vellum" };
+  }
+
+  // Concentric pairs bloom: (10, 45) (m=5) and (14, 63) (m=7)
+  if ((id === "gallery-10-90-pairs" && k === 45) || (id === "gallery-14-126-pairs" && k === 63)) {
+    const m = k / 9;
+    const out = [];
+    // Ring 1 (0..m-1): high-contrast jewel center pinwheel (alternating deep navy/bright teal/indigo/sky/emerald)
+    const r1 = ["#143C68", "#349A9A", "#4D3E90", "#82C6DE", "#0E6B58", "#6C60B4", "#2876A8"];
+    for (let s = 0; s < m; s++) out.push(r1[s % r1.length]);
+    // Ring 2 (m..4m-1): warm coral/ochre pairs + plum reflected bridge
+    const r2a = ["#D95F3E", "#E67B42", "#C94E48", "#DF6C3E", "#D25552", "#E27640", "#C44854"];
+    const r2b = ["#F3B44B", "#F6C862", "#EEAA44", "#F4BE56", "#ECAA50", "#F5C45E", "#EBA648"];
+    const r2g = ["#6D4A8C", "#5B5498", "#7E4884", "#645094", "#764A88", "#5E5296", "#7A4882"];
+    for (let s = 0; s < m; s++) out.push(r2a[s % r2a.length], r2b[s % r2b.length], r2g[s % r2g.length]);
+    // Ring 3 (4m..9m-1): fresh teal/seafoam/sky outer trio + warm apricot/rose reflected pair
+    const r3 = [
+      ["#247A8C", "#5CB2B6", "#9BD6CA", "#DF7E5A", "#F6BF82"],
+      ["#38629E", "#6F98C8", "#A8C6E4", "#CA5C78", "#F0A4B4"],
+    ];
+    for (let s = 0; s < m; s++) out.push(...r3[s % 2]);
+    return { colors: out, stroke: "white", strokePx: k >= 60 ? 0.55 : 0.65, ghost: "vellum" };
+  }
+
+  return null;
+}
+
+export function getConstructionVisual(geom) {
+  if (!geom) return { stroke: "white", strokePx: 0.95, ghost: "pastel" };
+  const entry = CURATED_VISUALS[geom.id];
+  if (entry) return entry;
+  const k = geom.motions ? geom.motions.length : 1;
+  const structured = buildStructuredGalleryPalette(geom.id, k);
+  if (structured) return structured;
+  const protoCount = geom.prototype ? geom.prototype.length : 1;
+  if (geom.strokeStyle === "ink") {
+    return { stroke: "ink", strokePx: protoCount > 30 ? 0.55 : 0.9, ghost: protoCount > 30 ? "vellum" : "pastel" };
+  }
+  if (protoCount > 150) {
+    return { stroke: "self", strokePx: 0.35, ghost: "vellum" };
+  }
+  if (protoCount > 55) {
+    return { stroke: "soft-ink", strokePx: 0.42, ghost: "vellum" };
+  }
+  return {
+    stroke: "white",
+    strokePx: k >= 120 ? 0.38 : k >= 50 ? 0.55 : k >= 24 ? 0.78 : 1.0,
+    ghost: "pastel",
+  };
+}
+
+export function getPaletteOptions(geom) {
+  if (!geom) return [];
+  const entry = CURATED_VISUALS[geom.id];
+  if (!entry || !entry.alt) return [];
+  return [
+    { key: "default", label_en: entry.defaultLabel_en || "Curated", label_zh: entry.defaultLabel_zh || "默认配色" },
+    { key: "alt", label_en: entry.alt.label_en, label_zh: entry.alt.label_zh },
+  ];
+}
 
 export function hexToRgb(hex) {
   const h = hex.replace("#", "");
@@ -63,7 +694,6 @@ function linearToSrgb(v) {
   return Math.max(0, Math.min(255, Math.round(c * 255)));
 }
 
-// Björn Ottosson OKLab matrices (identical to dodecagon-9-dissection/colorlib.py)
 function linRgbToOklab(r, g, b) {
   const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
   const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
@@ -133,18 +763,19 @@ export function hexToLab(hex) {
 }
 
 /**
- * Blend a hex color cleanly toward white (w = 0 -> original, w = 1 -> #ffffff).
- * Matches the crisp pastel ghost background in dodecagon-motion.svg and octagon-motion.svg.
+ * Blend a hex color cleanly toward warm ivory / white (w = 0 -> original, w = 1 -> target).
  */
-export function mixWithWhite(hex, w) {
+export function mixWithWhite(hex, w, target = [253, 252, 248]) {
   const [r, g, b] = hexToRgb(hex);
   const inv = 1 - w;
-  return rgbToHex([r * inv + 255 * w, g * inv + 255 * w, b * inv + 255 * w]);
+  return rgbToHex([r * inv + target[0] * w, g * inv + target[1] * w, b * inv + target[2] * w]);
 }
 
 /**
- * Smooth luminous OKLCH polar interpolation (shorter hue arc) between two hex colors,
- * keeping chroma vivid so complementary pairs (e.g. red -> cyan) never wash out to gray.
+ * Smooth perceptual color interpolation between two hex colors.
+ * Uses OKLCH polar arc for neighboring hues (|dh| <= 100 deg) so luminance & chroma stay vivid,
+ * and falls back smoothly to direct OKLab for near-opposite hues (|dh| >= 135 deg) so
+ * complementary moves (e.g. teal -> vermilion) never swing through an unrelated chartreuse hue.
  */
 export function mixOklabHex(hexA, hexB, u) {
   if (u <= 1e-3) return hexA;
@@ -165,15 +796,22 @@ export function mixOklabHex(hexA, hexB, u) {
   let dh = hb - ha;
   if (dh > 180) dh -= 360;
   if (dh < -180) dh += 360;
+  const absDh = Math.abs(dh);
+  if (absDh >= 120) {
+    // Crisp crossfade centered at u = 0.5 avoids both hue detours and prolonged muddy mid-tones
+    const t = Math.max(0, Math.min(1, (u - 0.25) / 0.5));
+    const s = t * t * (3 - 2 * t);
+    const Lc = a[0] + (b[0] - a[0]) * s;
+    const ca = a[1] + (b[1] - a[1]) * s;
+    const cb = a[2] + (b[2] - a[2]) * s;
+    const [lr, lg, lb] = oklabToLinRgb(Lc, ca, cb);
+    return rgbToHex([linearToSrgb(lr), linearToSrgb(lg), linearToSrgb(lb)]);
+  }
   const h = ha + dh * u;
   const C = Ca + (Cb - Ca) * u;
   return oklchToHex(L, C, h);
 }
 
-/**
- * Perceptual OKLab distance (scaled x100 for compatibility; plus extra lightness weight
- * so adjacent shapes always preserve crisp luminance edges even for color-vision deficiency).
- */
 export function deltaE(hex1, hex2) {
   const a = cachedOklab(hex1);
   const b = cachedOklab(hex2);
@@ -185,11 +823,6 @@ export function deltaE(hex1, hex2) {
 
 const SAMPLE_CACHE = new Map();
 
-/**
- * Sample `count` perceptually balanced analogous colors from a curated OKLCH mineral family.
- * Automatically adds a gentle odd/even lightness alternation for dense counts (>= 7)
- * so even very thin adjacent parallel strips remain effortlessly distinguishable.
- */
 export function sampleFamily(familyName, count, opts = {}) {
   const { reverse = false, zigzag = true } = opts;
   if (count <= 0) return [];
@@ -204,10 +837,9 @@ export function sampleFamily(familyName, count, opts = {}) {
     out.push(oklchToHex(L, spec.c, spec.h));
   } else {
     for (let i = 0; i < count; i++) {
-      const u = i / (count - 1); // 0 (deep) -> 1 (luminous)
+      const u = i / (count - 1);
       let L = spec.lMin + (spec.lMax - spec.lMin) * u;
       const h = spec.h + spec.drift * (u - 0.5);
-      // Slight bell-shaped chroma boost in midtones, gentle lightness ripple on dense strips
       const midBoost = 1 - 0.18 * Math.pow(2 * u - 1, 2);
       if (zigzag && count >= 7) {
         const amp = count >= 12 ? 0.052 : 0.042;
@@ -222,21 +854,12 @@ export function sampleFamily(familyName, count, opts = {}) {
   return [...result];
 }
 
-/**
- * High-contrast cyclic tone pool (4 or 5 OKLCH stops) within one family,
- * ordered so consecutive picks jump sharply across both lightness and hue.
- */
 export function familyRingPool(familyName, poolSize = 4) {
   const s = sampleFamily(familyName, poolSize, { zigzag: false });
   if (poolSize === 5) return [s[0], s[3], s[1], s[4], s[2]];
   return [s[0], s[2], s[1], s[3]];
 }
 
-/**
- * Exact edge-adjacency graph for a list of parts (each part is an array of 2D polygons).
- * Detects shared edges AND T-junction partial-edge contacts while ignoring pure
- * point/vertex contacts. Falls back cleanly on very dense dissections.
- */
 export function buildPartAdjacency(renderedParts) {
   const k = renderedParts.length;
   const adj = Array.from({ length: k }, () => new Set());
@@ -320,7 +943,6 @@ export function buildPartAdjacency(renderedParts) {
     return adj;
   }
 
-  // Fast quantized shared-vertex fallback for very dense polygons
   const vMap = new Map();
   for (let i = 0; i < k; i++) {
     for (const poly of renderedParts[i]) {
@@ -356,9 +978,6 @@ export function buildPartAdjacency(renderedParts) {
   return adj;
 }
 
-/**
- * DSATUR graph coloring into indices [0..numColors-1].
- */
 export function dsaturGraphColor(nNodes, adj, numColors, preferIdx = null, distMatrix = null) {
   const color = new Int32Array(nNodes).fill(-1);
   const sat = Array.from({ length: nNodes }, () => new Set());
@@ -435,9 +1054,6 @@ export function dsaturGraphColor(nNodes, adj, numColors, preferIdx = null, distM
   return Array.from(color);
 }
 
-/**
- * Interpolate `count` smooth stops in OKLab between two hex colors.
- */
 function sampleSubRamp(hexA, hexB, count) {
   if (count <= 1) return [hexA];
   const a = cachedOklab(hexA);
@@ -455,9 +1071,6 @@ function sampleSubRamp(hexA, hexB, count) {
   return out;
 }
 
-/**
- * Color a subset of parts using one OKLCH family while keeping every shared edge distinct.
- */
 function colorGroupWithFamily(indices, familyName, info, adj, outColors) {
   const m = indices.length;
   if (m === 0) return;
@@ -656,33 +1269,33 @@ function sortBundleAlongAxis(bundle) {
 }
 
 /**
- * Automatic OKLCH structure-aware smart palette for any dissection geometry.
- * Preserves explicit `geom.colors` when supplied by an author or parametric generator.
+ * Resolve curated palette (with optional variantKey: "default" | "alt") or
+ * fall back to automatic OKLCH structure-aware palette.
  */
-export function computeSmartColors(geom, renderedParts) {
+export function computeSmartColors(geom, renderedParts, variantKey = "default") {
   const k = renderedParts.length;
+  if (k === 0) return [];
+
+  const curated = CURATED_VISUALS[geom.id];
+  if (curated) {
+    if (variantKey === "alt" && curated.alt && curated.alt.colors.length === k) {
+      return curated.alt.colors;
+    }
+    if (curated.colors && curated.colors.length === k) {
+      return curated.colors;
+    }
+  }
+  const structured = buildStructuredGalleryPalette(geom.id, k);
+  if (structured && structured.colors.length === k) {
+    return structured.colors;
+  }
+
   if (Array.isArray(geom.colors) && geom.colors.length === k) {
     return geom.colors;
   }
-  if (k === 0) return [];
 
   const info = partMetrics(geom, renderedParts);
 
-  // Faithful flagship palettes matching the repository's own vector animations
-  if (geom.id === "pentagon-4-dtq" && k === 4) {
-    // [0: id, 1: turn(144), 2: conj, 3: conj o turn] -> demo.html colors
-    return ["#1B9488", "#E0A22E", "#D34754", "#6E5CC0"];
-  }
-  if (geom.id === "dodecagon-9-dtq" && k === 9) {
-    // Exact dodecagon-motion.svg / dodecagon.mp4 nine-color orbit palette
-    return ["#DF3E43", "#2AAAC5", "#F7C62F", "#6158BA", "#A2397D", "#13805C", "#F18019", "#115475", "#89BB47"];
-  }
-  if (geom.id === "octagon-6-dtq" && k === 6) {
-    // Exact octagon-motion.svg / octagon.mp4 six-color orbit palette
-    return ["#DF3E43", "#6158BA", "#2AAAC5", "#A2397D", "#F7C62F", "#13805C"];
-  }
-
-  // Small k <= 7: curated editorial palette (preserving demo.html 4-color signature)
   if (k <= 7) {
     const out = new Array(k);
     const direct = info.filter((x) => !x.reflect).sort((a, b) => a.theta - b.theta);
@@ -709,7 +1322,6 @@ export function computeSmartColors(geom, renderedParts) {
 
   const out = new Array(k);
 
-  // 1. Parallel translation bundles (e.g. (12, 18) bent strips = 6 x 3, (6, 10) = 2 x 5)
   const bundles = detectParallelBundles(info);
   if (bundles) {
     const B = bundles.length;
@@ -727,7 +1339,6 @@ export function computeSmartColors(geom, renderedParts) {
 
   const adj = buildPartAdjacency(renderedParts);
 
-  // 2. Concentric radial rings (e.g. (9, 27), (7, 21), (5, 15), (9, 108))
   const rings = detectRadialRings(info);
   if (rings.length >= 2) {
     rings.forEach((ringIndices, rIdx) => {
@@ -737,7 +1348,6 @@ export function computeSmartColors(geom, renderedParts) {
     return out;
   }
 
-  // 3. Single radial layer: split cleanly into direct vs reflected halves if balanced
   const direct = info.filter((x) => !x.reflect).map((x) => x.i);
   const mirror = info.filter((x) => x.reflect).map((x) => x.i);
   if (direct.length >= 2 && mirror.length >= 2) {
@@ -749,7 +1359,6 @@ export function computeSmartColors(geom, renderedParts) {
     }
   }
 
-  // 4. Single orientation, single layer: split cyclically into 2 or 3 harmonious analogous arcs
   const sorted = [...info].sort((a, b) => a.theta - b.theta).map((x) => x.i);
   const numSectors = k >= 15 ? 3 : 2;
   const chunk = Math.ceil(k / numSectors);
