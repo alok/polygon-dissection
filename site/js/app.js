@@ -352,7 +352,7 @@ function tierText(tier) {
   return map[tier] || tier;
 }
 
-function tierBadgeHtml(tier) {
+function tierBadgeHtml(tier, label = "") {
   const lang = state.lang;
   const map = {
     elementary: { cls: "badge-elementary", en: "Elementary", zh: "常规" },
@@ -368,7 +368,7 @@ function tierBadgeHtml(tier) {
     "Lv.0": { cls: "badge-Lv0", en: "Reported", zh: "未公开证明" },
   };
   const info = map[tier] || { cls: "badge-neutral", en: tier, zh: tier };
-  return `<span class="badge ${info.cls}">${escapeHtml(info[lang] || info.en)}</span>`;
+  return `<span class="badge ${info.cls}">${escapeHtml(label || info[lang] || info.en)}</span>`;
 }
 
 function levelLabel(level) {
@@ -2971,12 +2971,17 @@ function renderTheoremsView(root) {
         ${state.engine.existence
           .map((e) => {
             const hlId = e.id === "ex-universal-four-dtq" ? "fam-universal-four" : e.id === "ex-four-a-4454aa" ? "fam-four-a" : e.id === "ex-yingqi-tri-3m" ? "fam-yingqi-tri-3m" : e.id;
+            const proofLabel = e.level === "Lv.0" ? pick(e, "proof_label", state.lang) : "";
+            const threshold = pick(e, "threshold", state.lang);
+            const verification = `<div class="formal-audit-box">
+              <strong>${escapeHtml(t("theorems.formalCheckLabel"))}:</strong> ${pick(e, "formalization_note", state.lang)}
+            </div>`;
             return `
               <article class="card theorem-card" id="${escapeHtml(e.id)}">
                 <div class="theorem-card-head">
                   <div>
                     <div class="tag-row" style="margin-bottom:5px">
-                      ${tierBadgeHtml(e.level)}
+                      ${tierBadgeHtml(e.level, proofLabel)}
                       <span class="badge badge-neutral">${escapeHtml(t(`theorems.constructivity.${e.constructivity}`))}</span>
                     </div>
                     <h3>${pick(e, "title", state.lang)}</h3>
@@ -2985,11 +2990,11 @@ function renderTheoremsView(root) {
                   ${e.predicate.matrix !== false && e.predicate.type !== "asymptotic_only" ? `<a class="link-pill" href="#/table?theorem=${escapeHtml(hlId)}">${escapeHtml(t("common.highlightInMatrix"))} →</a>` : ""}
                 </div>
                 <div class="theorem-statement">${pick(e, "statement", state.lang)}</div>
+                ${proofLabel ? verification : ""}
                 <details><summary>${state.lang === "zh" ? "方法与核验" : "Method and verification"}</summary>
                 <p class="theorem-note">${pick(e, "method", state.lang)}</p>
-                <div class="formal-audit-box">
-                  <strong>${escapeHtml(t("theorems.formalCheckLabel"))}:</strong> ${pick(e, "formalization_note", state.lang)}
-                </div>
+                ${threshold ? `<p class="theorem-note">${threshold}</p>` : ""}
+                ${proofLabel ? "" : verification}
                 </details>
                 <div class="tag-row">${renderSourceLinks(e.sources)}</div>
               </article>`;
@@ -3198,7 +3203,13 @@ function renderCurrentView() {
         const target = document.getElementById(section);
         if (target && root.contains(target)) {
           const block = target.matches("article") ? "center" : "start";
-          requestAnimationFrame(() => target.scrollIntoView({ behavior: "instant", block }));
+          requestAnimationFrame(() => {
+            target.scrollIntoView({ behavior: "instant", block });
+            if (block === "center") {
+              const gap = target.getBoundingClientRect().top - document.getElementById("topbar").offsetHeight;
+              if (gap < 8) window.scrollBy({ top: gap - 8, behavior: "instant" });
+            }
+          });
         }
       }
 
