@@ -2226,6 +2226,25 @@ async function renderConstructionDetail() {
     </div>
   `;
 
+  const variant = c.related_media;
+  if (variant) {
+    const query = new URLSearchParams(location.hash.split("?")[1]);
+    const first = query.get("figure") === variant.id;
+    detail.insertAdjacentHTML(first ? "afterbegin" : "beforeend", `
+      <figure class="card" style="display:grid;gap:12px;margin:0;min-width:0">
+        <h2 style="font-size:1.35rem">${escapeHtml(pick(variant, "title", state.lang))}</h2>
+        <a class="viewer-stage-box" href="${escapeHtml(variant.still)}" target="_blank" rel="noopener noreferrer">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="${escapeHtml(variant.still)}">
+            <img src="${escapeHtml(variant.animation)}" loading="lazy" alt="${escapeHtml(pick(variant, "alt", state.lang))}">
+          </picture>
+        </a>
+        <figcaption>${escapeHtml(pick(variant, "description", state.lang))}</figcaption>
+        <div class="tag-row">${renderSourceLinks(variant.sources)}</div>
+      </figure>
+    `);
+  }
+
   renderMath(detail);
 
   detail.querySelectorAll("[data-switch-cid]").forEach((btn) => {

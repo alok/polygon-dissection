@@ -1341,6 +1341,34 @@
   },
   {
     "id": "pentagon-30-dtq",
+    "related_media": {
+      "id": "petals",
+      "animation": "assets/pentagon-30/pentagon-30.gif",
+      "still": "assets/pentagon-30/pentagon-30.png",
+      "title_en": "Alternative construction with 44 interior components per piece",
+      "title_zh": "每份 44 个内部连通分支的另一种构造",
+      "description_en": "Adjusting the cuts near the outer edges gives another dissection of the regular pentagon into 30 congruent pieces, each with 44 connected interior components instead of 45 in the original version. Pieces may be disconnected, and all components of a single piece move together. Translating one piece twice in succession leaves 3 pieces, reflecting them together across an axis forms one petal of 6 pieces, and rotating this petal successively by 72° produces five petals and all 30 pieces.",
+      "description_zh": "这一构造调整了靠近外边区域的切割, 将正五边形分成 30 个全等部分, 允许每份不连通, 同一份的所有小块一起移动. 每份包含 44 个内部连通分支, 原版为 45 个. 将一份连续平移两次留下 3 份, 整体沿轴反射得到一瓣 6 份, 再依次旋转 72° 组成五瓣共 30 份.",
+      "alt_en": "Dissection of a regular pentagon into 30 congruent pieces in five petals, with 44 connected interior components per piece",
+      "alt_zh": "正五边形分成五瓣共 30 个全等部分的切割图, 每份含 44 个内部连通分支",
+      "sources": [
+        {
+          "label_en": "Animation",
+          "label_zh": "动画",
+          "url": "assets/pentagon-30/pentagon-30.gif"
+        },
+        {
+          "label_en": "High-resolution image",
+          "label_zh": "高清静态图",
+          "url": "assets/pentagon-30/pentagon-30.png"
+        },
+        {
+          "label_en": "Coordinates and verification",
+          "label_zh": "坐标和核验",
+          "url": "https://github.com/dtq1997/polygon-dissection/tree/main/pentagon-30/petals"
+        }
+      ]
+    },
     "n": 5,
     "k": 30,
     "featured": false,
