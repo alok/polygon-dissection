@@ -444,10 +444,15 @@ export class AtlasEngine {
     let status = "unknown";
     if (uncondImp.length > 0) {
       status = "impossible";
-    } else if (elemFamilies.length > 0) {
-      // Elementary constructions are teal, UNLESS there is a non-trivial construction?
-      // Wait: preserve original table convention: elementary cells remain 'elementary',
-      // while non-trivial additions (like equilateral tilings or triple-even) show in multiplicity badge & drawer!
+    } else if (
+      // The reference chart groups hexagon even-part constructions and direct
+      // triangle subdivisions with elementary cells. Keep all original sources.
+      elemFamilies.length > 0 ||
+      nonElemFamilies.some((f) =>
+        f.id === "fam-hex-kuyanov-2k" ||
+        (f.id === "fam-tri-patrakeev-family" && k !== 5 && k !== 15)
+      )
+    ) {
       status = "elementary";
     } else if (
       activeConstructions.length > 0 ||

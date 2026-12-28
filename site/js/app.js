@@ -1219,7 +1219,7 @@ function renderMatrixSection(container) {
           <span class="legend-item"><span class="legend-swatch cell-explicit" aria-hidden="true"></span> ${escapeHtml(t("matrix.legendExplicit"))}</span>
           <span class="legend-item"><span class="legend-swatch cell-lv2" aria-hidden="true"></span> ${escapeHtml(t("matrix.legendLv2"))}</span>
           <span class="legend-item"><span class="legend-swatch cell-lv1" aria-hidden="true"></span> ${escapeHtml(t("matrix.legendLv1"))}</span>
-          <span class="legend-item"><span class="legend-swatch cell-lv0" aria-hidden="true"></span> ${escapeHtml(t("matrix.legendLv0"))}</span>
+          <span class="legend-item" id="mx-legend-lv0"><span class="legend-swatch cell-lv0" aria-hidden="true"></span> ${escapeHtml(t("matrix.legendLv0"))}</span>
           <span class="legend-item"><span class="legend-swatch cell-impossible" aria-hidden="true"></span> ${escapeHtml(t("matrix.legendImp"))}</span>
           <span class="legend-item"><span class="legend-swatch cell-impossible_provisional" aria-hidden="true"></span> ${escapeHtml(t("matrix.legendImpProv"))}</span>
           <span class="legend-item"><span class="legend-swatch cell-unknown" aria-hidden="true"></span> ${escapeHtml(t("matrix.legendUnknown"))}</span>
@@ -1290,6 +1290,7 @@ function renderMatrixSection(container) {
     const statBox = container.querySelector("#mx-stat-pills");
     if (!statBox) return;
     const st = state.engine.computeStats(mx.maxN, mx.maxK, { verifiedOnly: mx.verifiedOnly });
+    container.querySelector("#mx-legend-lv0").style.display = st.lv0 ? "" : "none";
     const proved = st.elementary + st.explicit + st.lv2 + st.lv3;
     const reported = st.lv1 + st.lv0;
     const draft = st.impossible_provisional;
@@ -1449,9 +1450,6 @@ function renderMatrixSection(container) {
         rec.el.classList.remove(`cell-${rec.status}`);
         rec.el.classList.add(`cell-${cell.status}`);
         rec.status = cell.status;
-        const pip = cell.showMultiPip ? `<span class="cell-pip"></span>` : "";
-        const openDot = cell.hasOpenNote && cell.status === "unknown" ? `<span class="cell-open-dot"></span>` : "";
-        rec.el.innerHTML = `${pip}${openDot}`;
         const title = `(${rec.n}, ${rec.k}) · ${statusLabel(cell.status)}`;
         rec.el.title = title;
         rec.el.setAttribute("aria-label", title);
@@ -1516,11 +1514,9 @@ function renderMatrixSection(container) {
         if (!cell.matchesFilter) cls += " dimmed";
         if (isSel) cls += " selected";
         if (hasOverlay) cls += ov.hit ? ` ov-${ov.role}` : " ov-dim";
-        const pip = cell.showMultiPip ? `<span class="cell-pip"></span>` : "";
-        const openDot = cell.hasOpenNote && cell.status === "unknown" ? `<span class="cell-open-dot"></span>` : "";
         const title = `(${n}, ${k}) · ${statusLabel(cell.status)}`;
         parts.push(
-          `<button type="button" class="${cls}" data-n="${n}" data-k="${k}" title="${escapeHtml(title)}" aria-label="${escapeHtml(title)}">${pip}${openDot}</button>`
+          `<button type="button" class="${cls}" data-n="${n}" data-k="${k}" title="${escapeHtml(title)}" aria-label="${escapeHtml(title)}"></button>`
         );
       }
       parts.push(`<div class="nk-pad-cell" aria-hidden="true"></div>`);
