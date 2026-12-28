@@ -202,8 +202,11 @@ export function evalPredicate(pred, n, k) {
       return true;
     case "even_angles":
       return n >= 5 && n % 2 === 1 && k >= 6 && k % 2 === 0;
-    case "prime_five":
-      return k === 5 && n >= 11 && isPrime(n);
+    case "reflection_pair_five":
+      return k === 5 && n >= 11 && gcd(n, 30) === 1 &&
+        2 * totient(n) - n >= (n % 7 === 0 ? 11 : 9);
+    case "odd_six":
+      return k === 6 && n >= 5 && gcd(n, 6) === 1;
     case "k_eq_4":
       return k === 4;
     case "k_eq_4a":

@@ -974,21 +974,21 @@
     "id": "fam-yingqi-cubic-interval",
     "category": "existence",
     "tier": "Lv.1",
-    "name_en": "Cubic-Length Interval $n + A \\leqslant k \\leqslant C n^3$",
-    "name_zh": "大边数的立方连续区间 $n + A \\leqslant k \\leqslant C n^3$",
-    "statement_en": "Manuscripts claim an absolute constant $A$ such that for any fixed $0 < C < 4/\\pi^2$ and sufficiently large $n$, every integer $k$ in $n + A \\leqslant k \\leqslant C n^3$ is realizable; an explicit companion interval uses $A = 2^{65536}$ and $n \\geqslant A^2$ for $n + \\max\\{A, \\lceil \\sqrt{n}/2 \\rceil\\} \\leqslant k \\leqslant n + 4n^2$ (unreviewed AI-assisted manuscripts).",
-    "statement_zh": "研究稿主张存在绝对常数 $A$, 对任意固定 $0 < C < 4/\\pi^2$ 及充分大的 $n$, 区间 $n + A \\leqslant k \\leqslant C n^3$ 内的一切整数份数均可实现. 配套显式门槛版本取 $A = 2^{65536}$, 在 $n \\geqslant A^2$ 时覆盖 $n + \\max\\{A, \\lceil \\sqrt{n}/2 \\rceil\\} \\leqslant k \\leqslant n + 4n^2$ (均未经同行评审).",
-    "scope_en": "Large $n$, explicit $n \\geqslant 2^{131072}$",
-    "scope_zh": "充分大的 $n$, 显式版 $n \\geqslant 2^{131072}$",
-    "brief_en": "Every integer $k \\in [n + A, C n^3]$ is attainable for any fixed $0 < C < 4/\\pi^2$ and large $n$. Explicit version covers $[n + \\max\\{A, \\lceil \\sqrt{n}/2 \\rceil\\}, n + 4n^2]$ for $A = 2^{65536}$ and $n \\geqslant A^2$.",
-    "brief_zh": "对任意固定 $0 < C < 4/\\pi^2$ 与充分大的 $n$, 区间内一切整数份数均可分. 显式版取 $A = 2^{65536}$, 对 $n \\geqslant A^2$ 覆盖 $[n + \\max\\{A, \\lceil \\sqrt{n}/2 \\rceil\\}, n + 4n^2]$.",
+    "name_en": "Asymptotic Cubic and Explicit Quadratic Intervals",
+    "name_zh": "渐近立方区间与显式二次区间",
+    "statement_en": "There exists an absolute constant $A$ such that for every fixed $0 < C < 4 / \\pi^2$ and sufficiently large $n$, every integer $k$ in $n + A \\le k \\le C n^3$ is achievable, without claiming the endpoint coefficient $4 / \\pi^2$. Separately, for $H = 2^{65536}$ and $n \\ge H^2$, every integer $k$ in $n + \\max\\{H, \\lceil \\sqrt{n} / 2 \\rceil\\} \\le k \\le n + 4n^2$ is achievable, and these explicit constants cannot be transferred to the cubic result.",
+    "statement_zh": "存在绝对常数 $A$, 对每个固定 $0 < C < 4 / \\pi^2$ 和充分大的 $n$, 每个满足 $n + A \\le k \\le C n^3$ 的整数 $k$ 均可分, 未声称达到端点系数 $4 / \\pi^2$. 另有独立的显式二次区间, 令 $H = 2^{65536}$, 当 $n \\ge H^2$ 时满足 $n + \\max\\{H, \\lceil \\sqrt{n} / 2 \\rceil\\} \\le k \\le n + 4n^2$ 的每个整数 $k$ 均可分, 其显式常数不能移用到立方结论.",
+    "scope_en": "Fixed $0 < C < 4 / \\pi^2$ with large $n$, or $H = 2^{65536}$ with $n \\ge H^2$",
+    "scope_zh": "固定 $0 < C < 4 / \\pi^2$ 且 $n$ 充分大, 或 $H = 2^{65536}$, $n \\ge H^2$",
+    "brief_en": "Covers $n + A \\le k \\le C n^3$ asymptotically, and $n + \\max\\{H, \\lceil \\sqrt{n} / 2 \\rceil\\} \\le k \\le n + 4n^2$ in a separate explicit version.",
+    "brief_zh": "渐近区间覆盖 $n + A \\le k \\le C n^3$, 独立显式区间覆盖 $n + \\max\\{H, \\lceil \\sqrt{n} / 2 \\rceil\\} \\le k \\le n + 4n^2$.",
     "predicate": {
       "type": "asymptotic_only"
     },
-    "method_en": "Combines two-orbit matching bounds (with sharp two-orbit leading coefficient $4n^3/\\pi^2$), torus balancing, and Lemma E rounding; a companion three-answer algorithm claims only $O(N/\\ln N)$ exceptions with $n + k = N$ fail to receive a positive answer.",
-    "method_zh": "结合两轨道匹配上界 (两轨道主项 $4n^3/\\pi^2$), 环面配平与引理 E 整数化, 并配合三值判定算法主张每条对角线 $n+k=N$ 上未获正解的输入仅 $O(N/\\ln N)$ 个.",
-    "complexity_en": "Asymptotic / astronomical explicit threshold ($n \\geqslant 2^{131072}$); not applicable to the small finite table.",
-    "complexity_zh": "渐近或天文级显式门槛 ($n \\geqslant 2^{131072}$), 不适用于小参数题表.",
+    "method_en": "When restricted to partitions into two groups, each being the full orbit of one piece under a planar isometry group with possibly different groups and centers, the maximum piece count has leading term $4n^3 / \\pi^2$, or $2n^3 / \\pi^2$ when both groups are rotation groups. Neither bound applies to arbitrary partitions.",
+    "method_zh": "若仅限所有份恰分两组且每组为其中一份在一个平面等距群作用下的完整轨道, 群与中心可不同, 则该构造类的最大份数主项为 $4n^3 / \\pi^2$, 两群限为旋转群时主项为 $2n^3 / \\pi^2$. 两者并非任意分割的上界.",
+    "complexity_en": "The cubic version reaches $C n^3$ with nonexplicit constants, whereas the explicit quadratic version reaches $n + 4n^2$ for $n \\ge H^2$.",
+    "complexity_zh": "立方版达 $C n^3$ 但常数非显式, 显式二次版达 $n + 4n^2$ 且需 $n \\ge H^2$.",
     "connected": false,
     "simply_connected": false,
     "orientation_preserving": false,
@@ -998,19 +998,19 @@
     "date": "2026-12-27",
     "sources": [
       {
-        "label_en": "yingqi-z20 (RESULTS.md)",
-        "label_zh": "yingqi-z20 研究进展 (RESULTS.md)",
-        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/main/RESULTS.md"
-      },
-      {
         "label_en": "Libra (yingqi-z20), cubic interval",
         "label_zh": "Libra (yingqi-z20), 立方区间",
         "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/6268c958b1847d7534e9d963d622cc59166c8469/octagon/flow/立方常数.md"
       },
       {
-        "label_en": "Libra (yingqi-z20), Theorem 13 (divisor lower bound)",
-        "label_zh": "Libra (yingqi-z20), 由边数因子定下端的定理 13",
-        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/6268c958b1847d7534e9d963d622cc59166c8469/families/无比例界的推论.md"
+        "label_en": "Libra (yingqi-z20), unconditional interval for large n",
+        "label_zh": "Libra (yingqi-z20), 大边数无条件区间",
+        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/6268c958b1847d7534e9d963d622cc59166c8469/decidability/大边数的无条件区间.md"
+      },
+      {
+        "label_en": "Libra · Two orbits",
+        "label_zh": "Libra · 两轨道的锐上界",
+        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/6268c958b1847d7534e9d963d622cc59166c8469/even6/两轨道的锐上界.md"
       }
     ],
     "parametric_generator": null,

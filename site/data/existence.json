@@ -348,18 +348,18 @@
   },
   {
     "id": "ex-yingqi-asymptotic",
-    "title_en": "Asymptotic Rational-Ratio, Cubic-Interval, and Density-One Manuscripts",
-    "title_zh": "固定有理比, 立方区间与密度为一渐近存在性文稿",
-    "statement_en": "Claims that: (1) for fixed $N, K$, all sufficiently large $(Ns, Ks)$ admit orientation-preserving dissections; (2) for any fixed $0 < C < 4/\\pi^2$, all integers $k \\in [n+A, Cn^3]$ are realizable for large $n$ (with an explicit threshold $A = 2^{65536}, n \\geqslant A^2$ for $[n + \\max\\{A, \\lceil \\sqrt{n}/2 \\rceil\\}, n + 4n^2]$); and (3) a deterministic polynomial-time three-answer algorithm leaves at most $O(N/\\ln N)$ inputs with $n + k = N$ without a positive answer.",
-    "statement_zh": "研究稿主张: (1) 固定正整数 $N, K$, 一切充分大的 $(Ns, Ks)$ 均有保向分割. (2) 对任意 $0 < C < 4/\\pi^2$ 与充分大的 $n$, 区间 $[n+A, Cn^3]$ 内全部整数均可实现 (显式版取 $A = 2^{65536}, n \\geqslant A^2$ 覆盖 $[n + \\max\\{A, \\lceil \\sqrt{n}/2 \\rceil\\}, n + 4n^2]$). (3) 确定性多项式时间三值算法在每条对角线 $n+k=N$ 上未给出正解的输入至多 $O(N/\\ln N)$ 个.",
+    "title_en": "Asymptotic Partition Intervals and Natural Density Corollary",
+    "title_zh": "渐近可分区间与自然密度推论",
+    "statement_en": "There exist absolute constants $A, n_0$ without specified numerical values. For $n \\ge n_0$, every integer $k \\le n + n^3 / 16$ is achievable starting from the smallest applicable bound among $n + A$, $n / 2 + A$ for even $n$, and $2d$ for any divisor $d \\mid n$ with $d \\ge A$ having at least two distinct prime factors, without requiring $d \\mid k$. Consequently, for any $f(n)$ tending to infinity, there exists a set of polygon sizes of natural density $1$ on which every integer in $f(n) \\le k \\le n + n^3 / 16$ is achievable.",
+    "statement_zh": "存在未给具体数值的绝对常数 $A, n_0$. 对 $n \\ge n_0$, 上端 $n + n^3 / 16$ 以内的整数份数 $k$ 自下列三者中适用最小者起均可分, 即 $n + A$, $n$ 为偶数时的 $n / 2 + A$, 以及满足 $d \\mid n$, $d \\ge A$ 且至少有两个不同素因子的 $d$ 所对应的 $2d$, 不要求 $d \\mid k$. 由此对任意趋于无穷的函数 $f(n)$, 存在自然密度为 $1$ 的边数集合, 在这些边数上 $f(n) \\le k \\le n + n^3 / 16$ 的每个整数都可分.",
     "track": "ai_ladder",
     "level": "Lv.1",
     "constructivity": "non_constructive",
     "covers_full_statement": false,
-    "formalization_note_en": "AI-assisted manuscripts with arithmetic/combinatorial helper scripts only. The full geometric implications, torus-rounding Lemma E, and asymptotic density estimates are unformalized and unreviewed. Not applied to fill any cells of the small interactive table.",
-    "formalization_note_zh": "AI 辅助研究稿, 仅对算术判据与辅助步骤跑过脚本检查. 从算术条件推出几何分割, 引理 E 与密度估计均未形式化且未经评审, 不用于填充小参数题表.",
-    "scope_en": "Asymptotic $n \\gg 1$ (explicit variant requires $n \\geqslant 2^{131072}$)",
-    "scope_zh": "渐近大边数 $n \\gg 1$ (显式版门槛 $n \\geqslant 2^{131072}$)",
+    "formalization_note_en": "From an unrefereed public research manuscript, with no formalization yet.",
+    "formalization_note_zh": "完整证明属未同行评审的公开研究稿, 尚未进行形式化.",
+    "scope_en": "Sufficiently large $n \\ge n_0$, $k \\le n + n^3 / 16$",
+    "scope_zh": "充分大的 $n \\ge n_0$, $k \\le n + n^3 / 16$",
     "predicate": {
       "type": "asymptotic_only"
     },
@@ -367,30 +367,27 @@
       "yingqi-z20"
     ],
     "date": "2026-12-27",
-    "method_en": "Combines two-orbit fractional matching, prime-factor divisibility filters, torus averaging, and finite-window integer rounding.",
-    "method_zh": "结合两轨道分数匹配, 素因子整除筛选, 环面平均与有限窗口整数化.",
+    "method_en": "By exploiting evenness of $n$ or divisors $d \\mid n$ with at least two distinct prime factors without requiring $d \\mid k$, this construction lowers the starting point of the achievable interval below $n$ and into sublinear regimes, covering intervals above any slowly growing $f(n)$ for almost all polygon sizes.",
+    "method_zh": "该结果借助偶边数性质或含至少两个不同素因子的约数 $d \\mid n$, 在不要求 $d \\mid k$ 的前提下把连续可分区间的起点压到 $n$ 以下甚至次线性范围, 从而在自然密度为 $1$ 的绝大多数边数上覆盖任意缓慢增长下界 $f(n)$ 以上的区间.",
     "sources": [
-      {
-        "label_en": "yingqi-z20 (RESULTS.md §3 & §5)",
-        "label_zh": "yingqi-z20 进展总结第 3, 5 节",
-        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/main/RESULTS.md"
-      },
-      {
-        "label_en": "Libra Theorem 5 (prime powers)",
-        "label_zh": "Libra 定理 5 (含素数幂)",
-        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/6268c958b1847d7534e9d963d622cc59166c8469/families/任意有理比例的素数幂.md"
-      },
       {
         "label_en": "Libra (yingqi-z20), Theorem 13 (divisor lower bound)",
         "label_zh": "Libra (yingqi-z20), 由边数因子定下端的定理 13",
         "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/6268c958b1847d7534e9d963d622cc59166c8469/families/无比例界的推论.md"
       },
       {
-        "label_en": "Libra (yingqi-z20), cubic interval",
-        "label_zh": "Libra (yingqi-z20), 立方区间",
-        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/6268c958b1847d7534e9d963d622cc59166c8469/octagon/flow/立方常数.md"
+        "label_en": "Libra · Exceptions on each diagonal",
+        "label_zh": "Libra · 每条对角线的例外上界",
+        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/6268c958b1847d7534e9d963d622cc59166c8469/decidability/每条对角线的例外上界.md"
+      },
+      {
+        "label_en": "yingqi-z20 (RESULTS.md §3 & §5)",
+        "label_zh": "yingqi-z20 进展总结第 3, 5 节",
+        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/main/RESULTS.md"
       }
-    ]
+    ],
+    "brief_zh": "对任意 $f(n) \\to \\infty$, 在自然密度为 $1$ 的边数集合上 $f(n) \\le k \\le n + n^3 / 16$ 内整数均可分.",
+    "brief_en": "For any $f(n) \\to \\infty$, every integer in $f(n) \\le k \\le n + n^3 / 16$ is achievable on a set of polygon sizes of natural density $1$."
   },
   {
     "id": "ex-laczkovich-yoshida-2020",
@@ -609,18 +606,18 @@
         "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/6268c958b1847d7534e9d963d622cc59166c8469/families/整数化.md"
       }
     ],
-    "title_en": "Unconditional Explicit Cubic Interval",
-    "title_zh": "无公因数条件的显式立方区间",
-    "scope_en": "$n \\geqslant 2^{34},\\; n + 10^6 \\leqslant k \\leqslant 2n + \\lfloor n^3 / 3 \\rfloor$",
-    "scope_zh": "$n \\geqslant 2^{34},\\; n + 10^6 \\leqslant k \\leqslant 2n + \\lfloor n^3 / 3 \\rfloor$",
-    "brief_en": "Every integer $k$ in the interval is attainable with no assumption on $\\gcd(n, k)$.",
-    "brief_zh": "对区间内一切整数 $k$ 均可分, 不对 $\\gcd(n, k)$ 作额外限制.",
-    "statement_en": "For $n \\geqslant 2^{34}$, the regular $n$-gon admits a dissection into $k$ congruent parts for every integer $k$ with $n + 10^6 \\leqslant k \\leqslant 2n + \\lfloor n^3 / 3 \\rfloor$, with no condition on $\\gcd(n, k)$.",
-    "statement_zh": "当 $n \\geqslant 2^{34}$ 时, 对每个满足 $n + 10^6 \\leqslant k \\leqslant 2n + \\lfloor n^3 / 3 \\rfloor$ 的整数 $k$, 正 $n$ 边形均可分为 $k$ 个全等部分, 无需对 $\\gcd(n, k)$ 附加条件.",
-    "method_en": "Libra established the existence of a cubic-length interval of attainable part counts for sufficiently large $n$. This theorem gives explicit parameters for such an interval.",
-    "method_zh": "Libra 已证明当 $n$ 充分大时存在立方量级的连续可分区间. 此定理给出了该区间的显式参数.",
-    "formalization_note_en": "Only several supporting lemmas for this interval bound currently have Lean proofs, and the full theorem is not yet formalized.",
-    "formalization_note_zh": "此区间界目前仅有若干辅助引理完成了 Lean 证明, 整体定理尚未完整形式化."
+    "title_en": "Cubic Interval Without Common Factor Restrictions",
+    "title_zh": "无公因数限制的立方区间",
+    "scope_en": "$n \\ge 2^{30}$",
+    "scope_zh": "$n \\ge 2^{30}$",
+    "brief_en": "Every integer $k$ in $n + 32768 \\le k \\le 2n + \\lfloor n^3 / 3 \\rfloor$ is achievable without any common factor condition.",
+    "brief_zh": "$n + 32768 \\le k \\le 2n + \\lfloor n^3 / 3 \\rfloor$ 内所有整数 $k$ 均可分, 不要求公因数.",
+    "statement_en": "Let $n \\ge 2^{30}$ be an integer. For every integer $k$ satisfying $n + 32768 \\le k \\le 2n + \\lfloor n^3 / 3 \\rfloor$, a regular $n$-gon can be partitioned into $k$ congruent pieces, with no common factor restriction on $n$ and $k$.",
+    "statement_zh": "设整数 $n \\ge 2^{30}$. 对满足 $n + 32768 \\le k \\le 2n + \\lfloor n^3 / 3 \\rfloor$ 的每个整数 $k$, 正 $n$ 边形均可分割为 $k$ 份全等图形, 对 $n$ 与 $k$ 的公因数无限制.",
+    "method_en": "Refines Libra's construction quantitatively via Libra's integerization Lemma E. Whereas Libra's asymptotic coefficient approaches $4 / \\pi^2$, taking coefficient $1 / 3$ yields an explicit starting threshold.",
+    "method_zh": "沿用 Libra 的整数化引理 E 作显式定量推进. Libra 的渐近系数可趋近 $4 / \\pi^2$, 此处取系数 $1 / 3$ 以给出显式起点.",
+    "formalization_note_en": "The complete proof is not yet public, and only selected auxiliary lemmas are formalized in Lean.",
+    "formalization_note_zh": "完整证明尚未公开, 仅部分辅助引理完成了 Lean 形式化."
   },
   {
     "id": "ex-scale",
@@ -653,18 +650,18 @@
         "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/6268c958b1847d7534e9d963d622cc59166c8469/families/整数化.md"
       }
     ],
-    "title_en": "Uniform Scaling Threshold $A(k)$ for $(nt, kt)$",
-    "title_zh": "按比例 $(nt, kt)$ 缩放的显式门槛 $A(k)$",
-    "scope_en": "$(nt, kt),\\; k \\geqslant 3,\\; nt \\geqslant 3,\\; t \\geqslant A(k)$",
-    "scope_zh": "$(nt, kt),\\; k \\geqslant 3,\\; nt \\geqslant 3,\\; t \\geqslant A(k)$",
-    "brief_en": "With $j = k / \\gcd(2, k)$, every $t \\geqslant A(k)$ works uniformly in $n$, where $A(k) \\leqslant \\min\\{10000(k - 1),\\, \\max\\{10^6, \\lceil (19600 j^2 / 243)^{1/3} \\rceil\\}\\}$.",
-    "brief_zh": "记 $j = k / \\gcd(2, k)$, 对一切 $t \\geqslant A(k)$ 均可分, 其中 $A(k) \\leqslant \\min\\{10000(k - 1),\\, \\max\\{10^6, \\lceil (19600 j^2 / 243)^{1/3} \\rceil\\}\\}$ 与 $n$ 无关.",
-    "statement_en": "For a positive integer $k$, let $A(k)$ be the least positive integer such that $(nt, kt)$ is dissectible for all positive integers $n, t$ satisfying $nt \\geqslant 3$ and $t \\geqslant A(k)$. For $k \\geqslant 3$ with $j = k / \\gcd(2, k)$, one has $A(k) \\leqslant 10000(k-1)$ and $A(k) \\leqslant \\max\\{10^6, \\lceil (19600 j^2 / 243)^{1/3} \\rceil\\}$.",
-    "statement_zh": "对正整数 $k$, 令 $A(k)$ 为使 $(nt, kt)$ 对一切满足 $nt \\geqslant 3$ 且 $t \\geqslant A(k)$ 的正整数 $n, t$ 均可分的最小正整数. 对 $k \\geqslant 3$, 记 $j = k / \\gcd(2, k)$, 则 $A(k) \\leqslant 10000(k-1)$, 且 $A(k) \\leqslant \\max\\{10^6, \\lceil (19600 j^2 / 243)^{1/3} \\rceil\\}$.",
-    "method_en": "Theorem 5 of Libra gives orientation-preserving dissections for fixed $n, k$ and sufficiently large $t$. Allowing reflections yields explicit thresholds independent of $n$. Defining $K(L)$ as the least positive integer such that all $(n, k)$ with $n \\geqslant 3$, $k \\mid Ln$, and $k \\geqslant K(L)$ are dissectible, one has $K(L) = 1 + \\max_{d \\mid L} d(A(d) - 1)$ and in particular $K(8) = 1 + 8(A(8) - 1)$. The exact values of $K(8)$ and $K(12)$ remain undetermined.",
-    "method_zh": "Libra 定理 5 对固定 $n, k$ 与充分大的 $t$ 给出保向分割. 此处允许反射, 所得显式门槛与 $n$ 无关. 记 $K(L)$ 为使所有满足 $n \\geqslant 3$, $k \\mid Ln$ 且 $k \\geqslant K(L)$ 的 $(n, k)$ 均可分的最小正整数, 则 $K(L) = 1 + \\max_{d \\mid L} d(A(d) - 1)$, 特别地 $K(8) = 1 + 8(A(8) - 1)$. 目前 $K(8)$ 与 $K(12)$ 的精确值尚未确定.",
-    "formalization_note_en": "Only several supporting lemmas for these bounds currently have Lean proofs, and the full theorem is not yet formalized.",
-    "formalization_note_zh": "此界目前仅有若干辅助引理完成了 Lean 证明, 整体定理尚未完整形式化."
+    "title_en": "Explicit Upper Bounds on the Uniform Scaling Threshold $A(k)$",
+    "title_zh": "一致放大阈值 $A(k)$ 的显式上界",
+    "scope_en": "$k \\ge 3$, positive integers $n, t$ with $nt \\ge 3$, no further restriction on $n$",
+    "scope_zh": "$k \\ge 3$, 正整数 $n, t$ 满足 $nt \\ge 3$, 无需另限 $n$",
+    "brief_en": "$A(3) \\le 14000$, $A(6) \\le 14000$, $A(k) \\le 32768$ for $k \\le 3538950$, and $A(k) \\le 65536$ for $k \\le 28311558$.",
+    "brief_zh": "$A(3) \\le 14000$, $A(6) \\le 14000$, $k \\le 3538950$ 时 $A(k) \\le 32768$, $k \\le 28311558$ 时 $A(k) \\le 65536$.",
+    "statement_en": "Let $A(k)$ be the least positive integer such that for all positive integers $n, t$ with $nt \\ge 3$ and $t \\ge A(k)$, a regular $nt$-gon can be partitioned into $kt$ congruent pieces, with no restriction on $n$. For $k \\ge 3$ and $j = k / \\gcd(2, k)$, one has $$\\small\\begin{aligned} A(k)&\\le 7000(j-1),\\\\ A(k)&\\le \\max\\{32768,\\lceil\\sqrt{8192\\max(k-6,0)/27}\\rceil\\},\\\\ A(k)&\\le \\max\\{65536,\\lceil\\sqrt{4096\\max(k-6,0)/27}\\rceil\\}.\\end{aligned}$$ In particular $A(3) \\le 14000$ and $A(6) \\le 14000$. One may uniformly take $32768$ for $k \\le 3538950$, and $65536$ for $k \\le 28311558$.",
+    "statement_zh": "设 $A(k)$ 为使一切满足 $nt \\ge 3$ 和 $t \\ge A(k)$ 的正整数 $n, t$ 均能把正 $nt$ 边形分成 $kt$ 份的最小正整数, 无需限制 $n$. 对整数 $k \\ge 3$, 记 $j = k / \\gcd(2, k)$, 有上界 $$\\small\\begin{aligned} A(k)&\\le 7000(j-1),\\\\ A(k)&\\le \\max\\{32768,\\lceil\\sqrt{8192\\max(k-6,0)/27}\\rceil\\},\\\\ A(k)&\\le \\max\\{65536,\\lceil\\sqrt{4096\\max(k-6,0)/27}\\rceil\\}.\\end{aligned}$$ 特别地 $A(3) \\le 14000$, $A(6) \\le 14000$. 对 $k \\le 3538950$ 统一可取 $32768$, 对 $k \\le 28311558$ 统一可取 $65536$.",
+    "method_en": "This result is an explicit quantitative refinement by the site author of the public research manuscript by Libra (yingqi-z20), still relying on Libra's integerization Lemma E. Theorem 5 of Libra uses only rotations and translations, so its scaling threshold depends on both $n$ and $k$. Allowing reflections removes the dependence on $n$. This also connects to the earlier divisibility threshold $K(L)$, defined as the least positive integer such that every pair with $n \\ge 3$, $k \\mid Ln$, and $k \\ge K(L)$ admits a congruent $k$-partition of a regular $n$-gon. Known reductions give $K(L) = 1 + \\max_{d \\mid L} d(A(d) - 1)$ and in particular $K(8) = 1 + 8(A(8) - 1)$, while $K(8)$ and $K(12)$ remain undetermined.",
+    "method_zh": "本条是本站作者对 Libra (yingqi-z20) 公开研究稿的显式定量推进, 仍使用 Libra 的整数化引理 E. Libra 定理 5 只用旋转和平移, 但所需放大阈值同时依赖 $n$ 与 $k$. 本站版本允许反射, 从而消去对 $n$ 的依赖. 此外保留既有整除阈值 $K(L)$ 的归约关系, 其中 $K(L)$ 定义为使所有满足 $n \\ge 3$, $k \\mid Ln$ 且 $k \\ge K(L)$ 的正 $n$ 边形均可分成 $k$ 份的最小正整数. 已有关系给出 $K(L) = 1 + \\max_{d \\mid L} d(A(d) - 1)$, 特别地 $K(8) = 1 + 8(A(8) - 1)$, 目前 $K(8)$ 与 $K(12)$ 的值仍未确定.",
+    "formalization_note_en": "The complete proof is not yet public, and only selected auxiliary lemmas are formalized in Lean.",
+    "formalization_note_zh": "完整证明尚未公开, 仅部分辅助引理完成了 Lean 形式化."
   },
   {
     "id": "ex-gcd-range",
@@ -692,18 +689,18 @@
         "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/6268c958b1847d7534e9d963d622cc59166c8469/families/整数化.md"
       }
     ],
-    "title_zh": "大公因数与大边数上界内的可分范围",
-    "title_en": "Large-GCD and High-Ratio Explicit Range",
-    "scope_zh": "$\\gcd(n, k) \\geqslant 10^6$, 或 $n \\geqslant 3 \\times 10^6$ 且 $k \\geqslant 50n$",
-    "scope_en": "$\\gcd(n, k) \\geqslant 10^6$, or $n \\geqslant 3 \\times 10^6$ and $k \\geqslant 50n$",
-    "brief_zh": "上端条件为 $n < 2^{28}$ 时 $140k / \\gcd(2, k) \\leqslant n^{5/2}$, $n \\geqslant 2^{28}$ 时 $k \\leqslant 2n + \\lfloor n^3 / 3 \\rfloor$.",
-    "brief_en": "Under $140k / \\gcd(2, k) \\leqslant n^{5/2}$ for $n < 2^{28}$, and $k \\leqslant 2n + \\lfloor n^3 / 3 \\rfloor$ for $n \\geqslant 2^{28}$.",
-    "statement_zh": "设 $n \\geqslant 3$ 且 $k \\geqslant 2$. 当 $n < 2^{28}$ 时要求 $140k / \\gcd(2, k) \\leqslant n^{5/2}$, 当 $n \\geqslant 2^{28}$ 时要求 $k \\leqslant 2n + \\lfloor n^3 / 3 \\rfloor$. 在此上端条件下, 若 $\\gcd(n, k) \\geqslant 10^6$, 或同时满足 $n \\geqslant 3{,}000{,}000$ 与 $k \\geqslant 50n$, 则正 $n$ 边形可分为 $k$ 个全等部分.",
-    "statement_en": "Let $n \\geqslant 3$ and $k \\geqslant 2$. Assume $140k / \\gcd(2, k) \\leqslant n^{5/2}$ when $n < 2^{28}$, and $k \\leqslant 2n + \\lfloor n^3 / 3 \\rfloor$ when $n \\geqslant 2^{28}$. Under this upper bound, if $\\gcd(n, k) \\geqslant 10^6$, or if both $n \\geqslant 3{,}000{,}000$ and $k \\geqslant 50n$, then the regular $n$-gon admits a dissection into $k$ congruent parts.",
-    "method_zh": "证明采用 Libra 的有号方程与等变整数化方法, 并将有效范围化为显式数值门槛.",
-    "method_en": "The proof uses Libra's signed equation and equivariant integrality method, turning the effective range into explicit numerical thresholds.",
-    "formalization_note_zh": "此范围界目前仅有若干辅助引理完成了 Lean 证明, 整体定理尚未完整形式化.",
-    "formalization_note_en": "Only several supporting lemmas for this range bound currently have Lean proofs, and the full theorem is not yet formalized."
+    "title_zh": "公因数与份数比的显式条件",
+    "title_en": "Explicit Conditions via Common Factors and Piece Ratios",
+    "scope_zh": "$n \\ge 3$, $k \\ge 2$",
+    "scope_en": "$n \\ge 3$, $k \\ge 2$",
+    "brief_zh": "$8192(k - 2n) \\le n^3$ 时, $\\gcd(n, k) \\ge 32768$ 或 ($n \\ge 98304$ 且 $k / \\gcd(2, k) \\ge 11n$) 均可分.",
+    "brief_en": "When $8192(k - 2n) \\le n^3$, partitions exist if $\\gcd(n, k) \\ge 32768$, or if $n \\ge 98304$ and $k / \\gcd(2, k) \\ge 11n$.",
+    "statement_zh": "设整数 $n \\ge 3$, $k \\ge 2$. 当 $8192(k - 2n) \\le n^3$ 时, 若 $\\gcd(n, k) \\ge 32768$, 则正 $n$ 边形可分成 $k$ 份全等图形. 在同一上界 $8192(k - 2n) \\le n^3$ 内, 若 $n \\ge 98304$ 且 $k / \\gcd(2, k) \\ge 11n$, 无需公因数条件亦可分. 当 $\\gcd(n, k) \\ge 65536$ 时, 上界可改用 $4096(k - 2n) \\le n^3$.",
+    "statement_en": "Let $n \\ge 3$ and $k \\ge 2$ be integers. When $8192(k - 2n) \\le n^3$, a regular $n$-gon can be partitioned into $k$ congruent pieces if $\\gcd(n, k) \\ge 32768$. Under the same bound $8192(k - 2n) \\le n^3$, a partition also exists without common factor conditions if $n \\ge 98304$ and $k / \\gcd(2, k) \\ge 11n$. When $\\gcd(n, k) \\ge 65536$, the upper bound relaxes to $4096(k - 2n) \\le n^3$.",
+    "method_zh": "证明采用 Libra 的有号方程与等变整数化方法, 并将有效范围化为显式数值门槛. 当 $n \\geqslant 2^{28}$ 时要求 $k \\leqslant 2n + \\lfloor n^3 / 3 \\rfloor$. 在此上端条件下, 若 $\\gcd(n, k) \\geqslant 32768$, 或 $k \\geqslant 11n\\gcd(2,k)$, 则正 $n$ 边形可分为 $k$ 个全等部分.",
+    "method_en": "The proof uses Libra's signed equation and equivariant integrality method, turning the effective range into explicit numerical thresholds. Assume $n \\geqslant 2^{28}$ and $k \\leqslant 2n + \\lfloor n^3 / 3 \\rfloor$. Under this upper bound, if $\\gcd(n, k) \\geqslant 32768$, or if $k \\geqslant 11n\\gcd(2,k)$, then the regular $n$-gon admits a dissection into $k$ congruent parts.",
+    "formalization_note_zh": "完整证明尚未公开, 仅部分辅助引理完成了 Lean 形式化.",
+    "formalization_note_en": "The complete proof is not yet public, and only selected auxiliary lemmas are formalized in Lean."
   },
   {
     "id": "ex-divisor-range",

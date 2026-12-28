@@ -41,8 +41,8 @@
       "title_zh": "同时缩放的统一门槛",
       "statement_en": "Denote by $A(k)$ the least positive integer such that $(nt, kt)$ is attainable for all integers $n \\geqslant 1$ and $t \\geqslant A(k)$ with $nt \\geqslant 3$. Does $A(3) = 2$ hold? The noncoprime conjecture is equivalent to $A(k) \\leqslant 2$ for every $k$.",
       "statement_zh": "记 $A(k)$ 为最小正整数, 使得对任意满足 $t \\geqslant A(k)$ 与 $nt \\geqslant 3$ 的正整数 $n, t$, 正 $nt$ 边形均可 $kt$ 等分. 是否 $A(3) = 2$? 不互素猜想等价于对一切 $k$ 有 $A(k) \\leqslant 2$.",
-      "known_en": "Currently $A(1) = A(2) = A(4) = 1$ and $2 \\leqslant A(3) \\leqslant 20000$. Explicit upper bounds for general $k \\geqslant 3$ follow from the uniform scaling theorem.",
-      "known_zh": "目前已知 $A(1) = A(2) = A(4) = 1$ 且 $2 \\leqslant A(3) \\leqslant 20000$, 一般 $k \\geqslant 3$ 的显式上界见统一缩放定理.",
+      "known_en": "$A(1) = A(2) = A(4) = 1$. This site reports $2 \\le A(3) \\le 14000$, while $A(3) = 2$ remains open.",
+      "known_zh": "$A(1) = A(2) = A(4) = 1$. 本站报告 $2 \\le A(3) \\le 14000$, $A(3) = 2$ 待解.",
       "related_cells": [
         [
           6,
@@ -68,8 +68,8 @@
       "title_zh": "一般可判定性",
       "statement_en": "Is there an algorithm that decides, given integers $n \\geqslant 3$ and $k \\geqslant 1$, whether a regular $n$-gon can be dissected into $k$ congruent polygonal parts? Equivalently, does there exist a computable upper bound $T(n, k)$ on the minimum number of triangles per part whenever a dissection exists?",
       "statement_zh": "是否存在算法判定任意给定的整数 $n \\geqslant 3$ 与 $k \\geqslant 1$ 能否实现全等分割? 这等价于问, 每当分割存在时, 每份所需最少三角形数是否存在可计算上界 $T(n, k)$?",
-      "known_en": "Open in general. Even for small pairs such as $(3, 7)$ and $(5, 6)$, no general finiteness bound on the number of pieces or rotation angles is known.",
-      "known_zh": "一般情形仍未解决. 即便对 $(3, 7)$ 与 $(5, 6)$ 等小参数, 仍无关于块数或转角的先验有限界.",
+      "known_en": "General decidability remains open. Libra gives a deterministic polynomial time algorithm permitted to answer undecided, leaving at most $O(N / \\log N)$ inputs uncertified as partitionable along each line $n + k = N$, including all genuinely impossible inputs.",
+      "known_zh": "一般可判定性未解. Libra 给出允许回答未判定的确定性多项式时间算法, 对每条 $n + k = N$, 含真无解在内未被判为可分的输入至多 $O(N / \\log N)$ 个.",
       "related_cells": [
         [
           3,
@@ -215,8 +215,8 @@
       "k": 6,
       "status_en": "Smallest open case for the regular pentagon (Alexandersson MO 2016 asked connected version)",
       "status_zh": "正五边形最小未决份数, Alexandersson 于 2016 年在 MathOverflow 提出其连通版本",
-      "progress_en": "Known angle bounds restrict relative rotations of like-oriented copies use at most one independent angle modulo rational turns.",
-      "progress_zh": "相对转角界将同向放置之间的相对转角限制到至多一个独立角度, 其中忽略整圈的有理倍数.",
+      "progress_en": "If such a partition exists, it must use both direct and reflected placements, every piece has diameter smaller than the pentagon, and relative rotation angles between placements of the same orientation yield at most one independent angle modulo rational multiples of a full turn. None of these gives a complete exclusion.",
+      "progress_zh": "若有此分割, 必须同时用到保向与反向放置, 每份的直径都小于原五边形, 同向放置间的相对转角模去整圈的有理倍数后至多有一个独立角度. 以上均非完整排除.",
       "missing_en": "Neither finite rotation groups nor the remaining single-angle case have been fully excluded.",
       "missing_zh": "有限转角群与仍含一个独立角度的情形都未排尽.",
       "sources": [
@@ -229,6 +229,16 @@
           "label_en": "yingqi-z20 (pent6/)",
           "label_zh": "yingqi-z20 (pent6/)",
           "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/main/pent6/README.md"
+        },
+        {
+          "label_en": "Libra · Odd polygons in six parts",
+          "label_zh": "Libra · 奇数边形六等分的反射必要性",
+          "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/6268c958b1847d7534e9d963d622cc59166c8469/pent6/奇数边形六等分的反射必要性.md"
+        },
+        {
+          "label_en": "Libra · Diameter",
+          "label_zh": "Libra · 直径",
+          "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/6268c958b1847d7534e9d963d622cc59166c8469/pent6/直径.md"
         }
       ]
     },

@@ -1879,7 +1879,6 @@ details[open] > summary { margin-bottom: 10px; }
 .matrix-count-line {
   font-size: 0.78rem;
   color: var(--ink-3);
-  white-space: nowrap;
 }
 
 .thumb-nk {

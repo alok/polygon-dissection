@@ -519,7 +519,6 @@ function buildUnifiedRows() {
     "ex-universal-four-dtq",    // covered by fam-universal-four
     "ex-four-a-4454aa",         // covered by fam-four-a
     "ex-yingqi-tri-3m",         // covered by fam-yingqi-tri-3m
-    "ex-yingqi-asymptotic",     // covered by fam-yingqi-asymptotic-ratio & fam-yingqi-cubic-interval
     "ex-yingqi-28-flows",       // 28 sporadic pairs (visible in matrix & Theorems page)
     "ex-wan0201-analysis-lv0",  // forum notes (visible in Theorems page)
   ]);
@@ -612,7 +611,7 @@ function renderUnifiedRow(r) {
   const zh = state.lang === "zh";
   const titleHtml = r.matrixId
     ? `<button type="button" class="unified-title-btn" data-jump-th="${escapeHtml(r.matrixId)}">${r.title}</button>`
-    : `<span class="unified-title-plain">${r.title}</span>`;
+    : `<a class="unified-title-btn" href="#/theorems?section=${encodeURIComponent(r.id)}">${r.title}</a>`;
   const labHtml = r.labGen
     ? ` <a class="unified-lab-link" href="#/families?gen=${escapeHtml(r.labGen)}">${zh ? "实验台 ↗" : "Lab ↗"}</a>`
     : "";
@@ -800,6 +799,7 @@ function renderOverview(root, opts = {}) {
           <li>
             <strong>${pick(p, "title", state.lang)}</strong>
             <div class="frontier-stmt">${pick(p, "statement", state.lang)}</div>
+            ${p.id === "op-scale" || p.id === "op-decidability" ? `<div class="frontier-stmt">${pick(p, "known", state.lang)}</div>` : ""}
           </li>`
           )
           .join("")}
@@ -1152,10 +1152,13 @@ function renderMatrixSection(container) {
     const st = state.engine.computeStats(mx.maxN, mx.maxK, { verifiedOnly: mx.verifiedOnly });
     const proved = st.elementary + st.explicit + st.lv2 + st.lv3;
     const reported = st.lv1 + st.lv0;
-    const imp = st.impossible + st.impossible_provisional;
+    const draft = st.impossible_provisional;
+    const pending = !draft ? "" : zh
+      ? ` · ${t("matrix.legendImpProv")} ${draft}`
+      : ` · ${draft} ${t("matrix.legendImpProv").toLowerCase()}${draft === 1 ? "" : "s"}`;
     statBox.textContent = zh
-      ? `已证 ${proved} · 研究稿 ${reported} · 不可分 ${imp} · 未定 ${st.unknown}`
-      : `${proved} proved · ${reported} reports · ${imp} impossible · ${st.unknown} open`;
+      ? `已证 ${proved} · 研究稿 ${reported} · 不可分 ${st.impossible}${pending} · 未定 ${st.unknown}`
+      : `${proved} proved · ${reported} reports · ${st.impossible} impossible${pending} · ${st.unknown} open`;
   }
 
   function renderSlopeSvg() {
@@ -1525,7 +1528,7 @@ function renderMatrixSection(container) {
               return `
             <div class="mini-record">
               <h4>${pick(imp, "title", state.lang)}</h4>
-              <p class="mini-desc">${pick(imp, imp.scope === "unconditional" ? "formalization_note" : "restriction", state.lang)}</p>
+              <p class="mini-desc">${pick(imp, "brief", state.lang) || pick(imp, imp.scope === "unconditional" ? "formalization_note" : "restriction", state.lang)}</p>
               <div class="mini-meta">${escapeHtml(contributorNames(imp.contributors))} · ${escapeHtml(imp.date)} · ${escapeHtml(scopeTxt)} · ${escapeHtml(tierText(imp.level))}</div>
               ${src0 ? `<div class="mini-links"><a class="quiet-link" href="${escapeHtml(src0.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(pick(src0, "label", state.lang))} ↗</a></div>` : ""}
             </div>`;
@@ -2379,7 +2382,7 @@ function renderFamilyCard(f) {
           .join("")
       : "";
   return `
-    <article class="card family-card">
+    <article class="card family-card" id="${escapeHtml(f.id)}">
       <div style="display:flex;flex-direction:column;gap:8px">
         <div class="tag-row">
           ${tierBadgeHtml(f.tier)}
@@ -2573,11 +2576,12 @@ function renderTheoremsView(root) {
     <section id="existence" style="margin-bottom:32px">
       <h2 class="section-title">${escapeHtml(t("theorems.exHeading"))}</h2>
       <div class="theorem-list">
+        ${state.engine.families.filter((f) => f.predicate.type === "asymptotic_only").map(renderFamilyCard).join("")}
         ${state.engine.existence
           .map((e) => {
             const hlId = e.id === "ex-universal-four-dtq" ? "fam-universal-four" : e.id === "ex-four-a-4454aa" ? "fam-four-a" : e.id === "ex-yingqi-tri-3m" ? "fam-yingqi-tri-3m" : e.id;
             return `
-              <article class="card theorem-card">
+              <article class="card theorem-card" id="${escapeHtml(e.id)}">
                 <div class="theorem-card-head">
                   <div>
                     <div class="tag-row" style="margin-bottom:5px">
@@ -2629,7 +2633,7 @@ function renderImpossibilityCard(imp) {
       : `<span class="badge badge-neutral">${state.lang === "zh" ? "受限刚性 / 障碍" : "Restricted"}</span>`;
 
   return `
-    <article class="card theorem-card">
+    <article class="card theorem-card" id="${escapeHtml(imp.id)}">
       <div class="theorem-card-head">
         <div>
           <div class="tag-row" style="margin-bottom:5px">
@@ -2799,7 +2803,13 @@ function renderCurrentView() {
     case "theorems":
       renderTheoremsView(root);
       const section = new URLSearchParams(location.hash.split("?")[1]).get("section");
-      if (["existence", "negative", "restricted"].includes(section)) requestAnimationFrame(() => document.getElementById(section)?.scrollIntoView({behavior: "instant"}));
+      if (section) {
+        const target = document.getElementById(section);
+        if (target && root.contains(target)) {
+          const block = target.matches("article") ? "center" : "start";
+          requestAnimationFrame(() => target.scrollIntoView({ behavior: "instant", block }));
+        }
+      }
 
       break;
     case "open-problems":
