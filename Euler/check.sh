@@ -7,7 +7,7 @@ lake build RegularDissection.Seven RegularDissection.WholeSeven \
   RegularDissection.United27
 
 mkdir -p .lake/build/lib/lean/Euler
-for name in Whole TwelveBase TwelveArea TwelveData TwelveMoves TwelveNine Small; do
+for name in Whole TwelveBase TwelveArea TwelveData TwelveMoves TwelveNine Small Criteria; do
   lake env lean -DwarningAsError=true \
     -o ".lake/build/lib/lean/Euler/$name.olean" "Euler/$name.lean"
 done
