@@ -1,0 +1,639 @@
+[
+  {
+    "id": "folklore",
+    "name_en": "Classical / Elementary Geometry",
+    "name_zh": "经典初等几何",
+    "handle": null,
+    "period": "Classical",
+    "roles": [
+      "first_discovery"
+    ],
+    "summary_en": "Standard symmetry decompositions of regular polygons: radial right-triangle merging for $k \\mid 2n$, rhombus decomposition of regular $2m$-gons for $k = rm$, parallel strips for squares, and self-similar subdivisions $nt^2$, $2nt^2$, and $ct^2$ ($c \\in \\{1, 2, 3, 6\\}$ for $n = 3$).",
+    "summary_zh": "正多边形的经典对称分解, 包括径向直角三角形合并 ($k \\mid 2n$), 偶数 $2m$ 边形菱形剖分 ($k = rm$), 正方形平行条带, 以及自相似细分 $nt^2, 2nt^2$ 与正三角形的 $ct^2$ ($c \\in \\{1, 2, 3, 6\\}$).",
+    "links": [],
+    "short_en": "Classical",
+    "short_zh": "经典构造"
+  },
+  {
+    "id": "laczkovich",
+    "name_en": "Miklós Laczkovich",
+    "name_zh": "Miklós Laczkovich",
+    "handle": null,
+    "period": "1990–2020",
+    "roles": [
+      "first_discovery",
+      "restricted_theory"
+    ],
+    "summary_en": "Introduced equidecomposability and discrepancy techniques in his 1990 solution of Tarski's circle-squaring problem (which underlie the 2026 non-constructive matching proofs), and in 2020 characterized $kt^2$ congruent-triangle tilings of an equilateral triangle via elliptic curves, ruling out primes $p \\equiv 7 \\pmod{24}$.",
+    "summary_zh": "1990 年在化圆为方问题中建立的等分解与偏差方法为 2026 年的非构造性匹配证明奠定技术基础. 2020 年利用椭圆曲线刻画了正三角形分割为 $kt^2$ 个全等三角形的条件, 排除了所有模 24 余 7 的素数.",
+    "links": [
+      {
+        "label_en": "Crelle 1990 (DOI)",
+        "label_zh": "Crelle 1990 (DOI)",
+        "url": "https://doi.org/10.1515/crll.1990.404.77"
+      },
+      {
+        "label_en": "DCG 2020 (DOI)",
+        "label_zh": "DCG 2020 (DOI)",
+        "url": "https://doi.org/10.1007/s00454-019-00143-5"
+      }
+    ],
+    "short_en": "Miklós Laczkovich",
+    "short_zh": "Miklós Laczkovich"
+  },
+  {
+    "id": "maltby",
+    "name_en": "Samuel J. Maltby",
+    "name_zh": "Samuel J. Maltby",
+    "handle": null,
+    "period": "1994",
+    "roles": [
+      "restricted_theory"
+    ],
+    "summary_en": "Proved in 1994 that any dissection of a rectangle (and in particular a square) into 3 congruent parts homeomorphic to a closed disc must consist of rectangles.",
+    "summary_zh": "1994 年证明将矩形特别是正方形分成 3 个同胚于闭圆盘的全等部分时, 每份必为矩形.",
+    "links": [
+      {
+        "label_en": "JCTA 1994 (DOI)",
+        "label_zh": "JCTA 1994 (DOI)",
+        "url": "https://doi.org/10.1016/0097-3165%2894%2990049-3"
+      }
+    ],
+    "short_en": "Samuel J. Maltby",
+    "short_zh": "Samuel J. Maltby"
+  },
+  {
+    "id": "yoshida",
+    "name_en": "Shin-ichi Yoshida",
+    "name_zh": "Shin-ichi Yoshida",
+    "handle": null,
+    "period": "2001",
+    "roles": [
+      "restricted_theory"
+    ],
+    "summary_en": "Studied variants of the congruent number problem for the elliptic curves $y^2 = x(x \\mp k)(x \\pm 3k)$ across the five residue classes $1, 2, 3, 7, 14 \\pmod{24}$ relevant to equilateral triangle tilings.",
+    "summary_zh": "2001 年研究了与正三角形全等三角形剖分相关的椭圆曲线族 $y^2 = x(x \\mp k)(x \\pm 3k)$ 在模 24 余 1, 2, 3, 7, 14 五个剩余类中的同余数变体.",
+    "links": [
+      {
+        "label_en": "Kyushu J. Math. 2001",
+        "label_zh": "Kyushu J. Math. 2001",
+        "url": "https://doi.org/10.2206/kyushujm.55.387"
+      }
+    ],
+    "short_en": "Shin-ichi Yoshida",
+    "short_zh": "Shin-ichi Yoshida"
+  },
+  {
+    "id": "yuan-zamfirescu",
+    "name_en": "Liping Yuan, Carol T. Zamfirescu & Tudor I. Zamfirescu",
+    "name_zh": "Liping Yuan, Carol T. Zamfirescu 与 Tudor I. Zamfirescu",
+    "handle": null,
+    "period": "2016",
+    "roles": [
+      "restricted_theory"
+    ],
+    "summary_en": "Proved in 2016 that any dissection of a square into 5 congruent convex polygons must consist of rectangles.",
+    "summary_zh": "2016 年证明将正方形分成 5 个全等凸多边形时, 每份必为矩形.",
+    "links": [
+      {
+        "label_en": "Discrete Math. 2016",
+        "label_zh": "Discrete Math. 2016",
+        "url": "https://doi.org/10.1016/j.disc.2015.08.009"
+      }
+    ],
+    "short_en": "Yuan–Zamfirescu–Zamfirescu",
+    "short_zh": "Yuan 等人"
+  },
+  {
+    "id": "patrakeev",
+    "name_en": "Mikhail A. Patrakeev",
+    "name_zh": "Mikhail A. Patrakeev",
+    "handle": null,
+    "period": "2016–2017",
+    "roles": [
+      "first_discovery"
+    ],
+    "summary_en": "Discovered the landmark dissection of an equilateral triangle into 5 congruent disconnected open sets (Kvantik 2016; Amer. Math. Monthly 2017), sparking the modern investigation of disconnected congruent dissections and posing the open questions for general $k$ and connected open parts.",
+    "summary_zh": "2016 年在 Kvantik 公布并于 2017 年在 Amer. Math. Monthly 正式发表正三角形的 5 等分不连通构造, 开启了允许不连通的全等分割研究, 并提出能否推广至任意正整数以及能否改用连通开集的公开问题.",
+    "links": [
+      {
+        "label_en": "Kvantik 2016-05 (PDF)",
+        "label_zh": "Kvantik 2016-05 (PDF)",
+        "url": "https://kvantik.com/issue/pdf/2016-05.pdf#page=9"
+      },
+      {
+        "label_en": "AMM 2017 (DOI)",
+        "label_zh": "AMM 2017 (DOI)",
+        "url": "https://doi.org/10.4169/amer.math.monthly.124.6.547"
+      }
+    ],
+    "short_en": "Mikhail A. Patrakeev",
+    "short_zh": "Mikhail A. Patrakeev"
+  },
+  {
+    "id": "beeson",
+    "name_en": "Michael Beeson",
+    "name_zh": "Michael Beeson",
+    "handle": null,
+    "period": "2018–2024",
+    "roles": [
+      "restricted_theory"
+    ],
+    "summary_en": "Proved that an equilateral triangle cannot be tiled by $p$ congruent triangles for any prime $p > 3$, and classified angle triples of triangular tiles of equilateral triangles.",
+    "summary_zh": "证明了当 $p > 3$ 为素数时正三角形不能被分割为 $p$ 个全等三角形, 并系统研究了正三角形的全等三角形剖分.",
+    "links": [
+      {
+        "label_en": "arXiv:1812.07014",
+        "label_zh": "arXiv:1812.07014",
+        "url": "https://arxiv.org/abs/1812.07014"
+      }
+    ],
+    "short_en": "Michael Beeson",
+    "short_zh": "Michael Beeson"
+  },
+  {
+    "id": "garkavy",
+    "name_en": "Andrey Garkavy",
+    "name_zh": "Andrey Garkavy",
+    "handle": null,
+    "period": "2020",
+    "roles": [
+      "first_discovery",
+      "generalization"
+    ],
+    "summary_en": "Bisected each part of Patrakeev's 5-part equilateral triangle dissection into two congruent pieces, yielding an explicit 10-part dissection and hence the $10t^2$ family (published in Kvantik 2020 No. 8).",
+    "summary_zh": "将 Patrakeev 的正三角形 5 等分每份一分为二, 得到显式 10 等分构造及 $10t^2$ 族, 刊载于 2020 年第 8 期 Kvantik.",
+    "links": [
+      {
+        "label_en": "Kvantik 2020-08 (PDF)",
+        "label_zh": "Kvantik 2020-08 (PDF)",
+        "url": "https://kvantik.com/issue/pdf/2020-08.pdf#page=30"
+      }
+    ],
+    "short_en": "Andrey Garkavy",
+    "short_zh": "Andrey Garkavy"
+  },
+  {
+    "id": "guzenko",
+    "name_en": "Pavel Guzenko",
+    "name_zh": "Pavel Guzenko",
+    "handle": null,
+    "period": "2020",
+    "roles": [
+      "first_discovery"
+    ],
+    "summary_en": "Constructed explicit 15-part and 30-part congruent dissections of the equilateral triangle on the $5 \\times 5$ median-subdivided lattice of 150 right ($30^\\circ$-$60^\\circ$-$90^\\circ$) triangles, extending known equilateral-triangle factors to $k t^2$ for all $k \\mid 30$ (Kvantik 2020 No. 8).",
+    "summary_zh": "在 $5 \\times 5$ 中线细分的 150 格 $30^\\circ$-$60^\\circ$-$90^\\circ$ 直角三角形网格上给出正三角形的 15 等分与 30 等分显式构造, 刊载于 2020 年第 8 期 Kvantik, 从而将正三角形已知可行份数扩展到所有 $k \\mid 30$ 的 $kt^2$.",
+    "links": [
+      {
+        "label_en": "Kvantik 2020-08 (PDF)",
+        "label_zh": "Kvantik 2020-08 (PDF)",
+        "url": "https://kvantik.com/issue/pdf/2020-08.pdf#page=30"
+      },
+      {
+        "label_en": "Kuyanov’s acknowledgment (Facebook)",
+        "label_zh": "Kuyanov 在 Facebook 中的致谢",
+        "url": "https://www.facebook.com/61567921075211/posts/something-truly-wonderful-happened-this-christmas-eve-some-new-geometric-constru/122205450134597369/?comment_id=2217069439203483"
+      }
+    ],
+    "short_en": "Pavel Guzenko",
+    "short_zh": "Pavel Guzenko"
+  },
+  {
+    "id": "maldonado-roldan",
+    "name_en": "G. L. Maldonado & E. Roldán-Pensado",
+    "name_zh": "G. L. Maldonado 与 E. Roldán-Pensado",
+    "handle": null,
+    "period": "2022",
+    "roles": [
+      "restricted_theory"
+    ],
+    "summary_en": "Extended Yuan–Zamfirescu–Zamfirescu by proving that any dissection of a square into 7 or 9 congruent convex polygons must consist of rectangles.",
+    "summary_zh": "将 Yuan–Zamfirescu–Zamfirescu 的正方形凸多边形刚性定理推进至 7 份与 9 份情形.",
+    "links": [
+      {
+        "label_en": "Discrete Math. 2022",
+        "label_zh": "Discrete Math. 2022",
+        "url": "https://doi.org/10.1016/j.disc.2022.112800"
+      }
+    ],
+    "short_en": "Maldonado–Roldán-Pensado",
+    "short_zh": "Maldonado 等人"
+  },
+  {
+    "id": "basit-langi",
+    "name_en": "Bushra Basit & Zsolt Lángi",
+    "name_zh": "Bushra Basit 与 Zsolt Lángi",
+    "handle": null,
+    "period": "2021–2024",
+    "roles": [
+      "restricted_theory"
+    ],
+    "summary_en": "Proved that for $n = 3$ or $n \\geqslant 5$, a regular $n$-gon admits a monohedral tiling by 3 topological discs if and only if $3 \\mid n$, with the three tiles cyclically permuted by a $120^\\circ$ rotation about the center.",
+    "summary_zh": "证明当 $n = 3$ 或 $n \\geqslant 5$ 时, 正 $n$ 边形能分成 3 个同胚于闭圆盘的全等区域当且仅当 $3 \\mid n$, 且三份必由绕中心旋转 $120^\\circ$ 彼此轮换.",
+    "links": [
+      {
+        "label_en": "Aequationes Math. 2024",
+        "label_zh": "Aequationes Math. 2024",
+        "url": "https://doi.org/10.1007/s00010-023-00973-y"
+      },
+      {
+        "label_en": "arXiv:2109.14264",
+        "label_zh": "arXiv:2109.14264",
+        "url": "https://arxiv.org/abs/2109.14264"
+      }
+    ],
+    "short_en": "Basit–Lángi",
+    "short_zh": "Basit–Lángi"
+  },
+  {
+    "id": "kuyanov",
+    "name_en": "Fedor Kuyanov",
+    "name_zh": "Fedor Kuyanov",
+    "handle": "kuyanov",
+    "period": "2024–2026",
+    "roles": [
+      "first_discovery",
+      "generalization"
+    ],
+    "summary_en": "Discovered 5-part and 7-part regular hexagon dissections via SAT (mathpuz-solver, 2024) and published them in Kvantik (2025) alongside an explicit $2m$-part hexagon family. In December 2026 on Facebook, shared odd-polygon glide-reflection dissections ($k = nm$ for odd $n, m$ with $3 \\leqslant m < \\cot^2(\\pi/(2n))$, illustrated by $(5, 15)$ and $(9, 27)$), an even-polygon family $k = mn/2$ with at most $2$ connected components per part (illustrated by $(12, 18)$ and $(10, 15)$), as well as four-part dissections of the regular pentagon and heptagon.",
+    "summary_zh": "2024 年利用 SAT 求解器 (mathpuz-solver) 发现正六边形的 5 等分与 7 等分, 2025 年发表于 Kvantik 并给出正六边形任意 $2m$ 等分构造族. 2026 年 12 月在 Facebook 分享了奇数正 $n$ 边形的滑移反射构造族 ($k = nm$, $3 \\leqslant m < \\cot^2(\\pi/(2n))$, 以正五边形 15 等分与正九边形 27 等分为例), 偶数边形每份至多两个连通分支的 $k = mn/2$ 族 (以正十二边形 18 等分与正十边形 15 等分为例), 以及正五边形和正七边形的四等分图样.",
+    "links": [
+      {
+        "label_en": "mathpuz-solver (GitHub)",
+        "label_zh": "mathpuz-solver (GitHub)",
+        "url": "https://github.com/kuyanov/mathpuz-solver/tree/main/shape-dividing"
+      },
+      {
+        "label_en": "Kvantik 2025-05 (PDF)",
+        "label_zh": "Kvantik 2025-05 (PDF)",
+        "url": "https://kvantik.com/issue/pdf/2025-05.pdf#page=10"
+      },
+      {
+        "label_en": "Facebook Post (Dec 2026)",
+        "label_zh": "Facebook 帖子 (2026 年 12 月)",
+        "url": "https://www.facebook.com/share/p/14yryF6RaSr/"
+      },
+      {
+        "label_en": "Kuyanov’s pentagon",
+        "label_zh": "Kuyanov 的正五边形原图",
+        "url": "https://www.facebook.com/photo/?fbid=122205450044597369&set=pcb.122205450134597369"
+      },
+      {
+        "label_en": "Kuyanov’s nonagon and bound",
+        "label_zh": "Kuyanov 的正九边形原图与倍数上界",
+        "url": "https://www.facebook.com/photo/?fbid=122205450038597369&set=pcb.122205450134597369"
+      },
+      {
+        "label_en": "Sources and credits",
+        "label_zh": "构造与坐标的来源",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/SOURCES.md"
+      },
+      {
+        "label_en": "Facebook Christmas post (2026-12)",
+        "label_zh": "Facebook 原帖 (2026 年 12 月)",
+        "url": "https://www.facebook.com/61567921075211/posts/something-truly-wonderful-happened-this-christmas-eve-some-new-geometric-constru/122205450134597369/"
+      },
+      {
+        "label_en": "Dodecagon in 18 parts & even k=mn/2",
+        "label_zh": "正十二边形 18 等分与偶数族 k=mn/2",
+        "url": "https://www.facebook.com/photo/?fbid=122205450062597369&set=pcb.122205450134597369"
+      },
+      {
+        "label_en": "Reply to Knop (<=2 components)",
+        "label_zh": "回复 Knop (每份至多 2 个分支)",
+        "url": "https://www.facebook.com/61567921075211/posts/something-truly-wonderful-happened-this-christmas-eve-some-new-geometric-constru/122205450134597369/?comment_id=2453027158836504&reply_comment_id=1189469630121756"
+      },
+      {
+        "label_en": "Decagon in 15 parts",
+        "label_zh": "正十边形 15 等分原图",
+        "url": "https://www.facebook.com/photo/?fbid=122205450074597369&set=pcb.122205450134597369"
+      },
+      {
+        "label_en": "Pentagon in 4 parts",
+        "label_zh": "正五边形四等分原图",
+        "url": "https://www.facebook.com/photo/?fbid=122205450050597369&set=pcb.122205450134597369"
+      },
+      {
+        "label_en": "Heptagon in 4 parts",
+        "label_zh": "正七边形四等分原图",
+        "url": "https://www.facebook.com/photo/?fbid=122205450068597369&set=pcb.122205450134597369"
+      }
+    ],
+    "short_en": "Fedor Kuyanov",
+    "short_zh": "Fedor Kuyanov"
+  },
+  {
+    "id": "sicherman-cain-knecht",
+    "name_en": "George Sicherman, Chris Cain & Craig Knecht",
+    "name_zh": "George Sicherman, Chris Cain 与 Craig Knecht",
+    "handle": null,
+    "period": "2000s–2026",
+    "roles": [
+      "first_discovery",
+      "generalization"
+    ],
+    "summary_en": "Curated and discovered connected polyiamond tilings of regular hexagons (Sicherman's mhexagons catalog, Knecht's crook-hexiamond spirals in OEIS A394447) and equilateral triangles (Chris Cain's November 2026 straight-heptiamond tilings giving $7t^2$ and $14t^2$ for all $t \\geqslant 36$, building on Mike Reid, Tom Sirgedas, and Carl & Johann Schwenke).",
+    "summary_zh": "整理并发现了正六边形与正三角形的连通多连三角拼块铺砌, 包括 Sicherman 的 mhexagons 与 mtriangle 汇编及 Knecht 在 OEIS A394447 中的六格拼块螺旋构造. 其中 Chris Cain 于 2026 年 11 月用直线七连三角给出 $t \\geqslant 36$ 时正三角形的全部 $7t^2$ 与 $14t^2$ 等分.",
+    "links": [
+      {
+        "label_en": "Sicherman mhexagons",
+        "label_zh": "Sicherman mhexagons",
+        "url": "https://sicherman.net/mhexagons/"
+      },
+      {
+        "label_en": "Sicherman mtriangle",
+        "label_zh": "Sicherman mtriangle",
+        "url": "https://sicherman.net/mtriangle/index.html"
+      },
+      {
+        "label_en": "OEIS A394447",
+        "label_zh": "OEIS A394447",
+        "url": "https://oeis.org/A394447"
+      }
+    ],
+    "short_en": "Sicherman–Cain–Knecht",
+    "short_zh": "Sicherman 等人"
+  },
+  {
+    "id": "zhang-yx",
+    "name_en": "Yan X. Zhang",
+    "name_zh": "Yan X. Zhang",
+    "handle": null,
+    "period": "2025–2026",
+    "roles": [
+      "first_discovery",
+      "generalization"
+    ],
+    "summary_en": "Constructed infinite families of tilings of triangles (including the equilateral triangle) into $pq t^2$ congruent triangles having a $2\\pi/3$ angle whenever $c^2 = p^2 \\pm pq + q^2$ with explicit lower bounds on $t$.",
+    "summary_zh": "针对含 $2\\pi/3$ 角的全等三角形拼块构造了无穷剖分族, 当互素正整数 $p < q$ 与 $c$ 满足 $c^2 = p^2 \\pm pq + q^2$ 且 $t$ 超过显式下界时, 给出正三角形的 $pqt^2$ 份全等三角形剖分.",
+    "links": [
+      {
+        "label_en": "arXiv:2512.22696v4",
+        "label_zh": "arXiv:2512.22696v4",
+        "url": "https://arxiv.org/abs/2512.22696"
+      }
+    ],
+    "short_en": "Yan X. Zhang",
+    "short_zh": "Yan X. Zhang"
+  },
+  {
+    "id": "kermanx",
+    "name_en": "kermanx",
+    "name_zh": "kermanx",
+    "handle": "kermanx",
+    "period": "Dec 2026",
+    "roles": [
+      "connected_upgrade",
+      "first_discovery",
+      "formalization",
+      "generalization"
+    ],
+    "summary_en": "Constructed and formally verified in Lean 4 (replayed across six independent proof kernels) path-connected congruent dissections for $(5, 4)$ (175 triangles), $(10, 8)$ (295 triangles), and $(12, 16)$ (151 triangles), compact disconnected meshes for $(10, 8)$ (31 triangles) and $(12, 16)$ (17 triangles), and parametric dodecagon-16 families realizing arbitrary prescribed component counts, arbitrary polygonal window patterns, and finite metric-space embeddings. The author credits GPT-6.3 Astra.",
+    "summary_zh": "利用 Lean 4 及六个独立内核复验, 构造并形式化证明了 $(5, 4)$ (175 个三角形), $(10, 8)$ (295 个三角形) 及 $(12, 16)$ (151 个三角形) 的道路连通 (允许单点相接) 全等分割, 同时给出 $(10, 8)$ (31 个三角形) 与 $(12, 16)$ (17 个三角形) 的紧凑网格, 以及可在正十二边形 16 等分中实现任意指定分支数, 任意窗口图案与有限度量空间嵌入的参数化构造族. 作者注明协作模型为 GPT-6.3 Astra.",
+    "links": [
+      {
+        "label_en": "regular-polygon-dissections (GitHub)",
+        "label_zh": "regular-polygon-dissections (GitHub)",
+        "url": "https://github.com/kermanx/regular-polygon-dissections"
+      }
+    ],
+    "short_en": "kermanx",
+    "short_zh": "kermanx"
+  },
+  {
+    "id": "4454aa",
+    "name_en": "4454aa (Chaoli: 爱吃鱼的小猪)",
+    "name_zh": "4454aa (超理署名: 爱吃鱼的小猪)",
+    "handle": "4454aa",
+    "period": "Dec 2026",
+    "roles": [
+      "first_discovery",
+      "independent_discovery",
+      "generalization"
+    ],
+    "summary_en": "Produced exact integer-verified constructions for $(10, 8)$ (34 convex cells, 21 edge-connected components) and $(8, 12)$ (108 triangles, 38 edge-connected components), two constructive three-cell board families giving $6m$-part dissections of regular $2m$-gons and $4m$-gons, and an AI-assisted existence manuscript for $4a$-part dissections whenever $a \\mid n$.",
+    "summary_zh": "给出 $(10, 8)$ (34 个凸胞腔, 21 个共边连通分支) 与 $(8, 12)$ (108 个三角形, 38 个共边连通分支) 的精确整数核验构造, 建立面向正 $2m$ 边形与正 $4m$ 边形的 $6m$ 等分三格棋盘构造族, 并公开了面向 $a \\mid n$ 的 $4a$ 等分 AI 辅助存在性证明稿.",
+    "links": [
+      {
+        "label_en": "even-sided-regular-polygons-in-eight (GitHub)",
+        "label_zh": "even-sided-regular-polygons-in-eight (GitHub)",
+        "url": "https://github.com/4454aa/even-sided-regular-polygons-in-eight"
+      }
+    ],
+    "short_en": "4454aa",
+    "short_zh": "4454aa"
+  },
+  {
+    "id": "yingqi-z20",
+    "name_en": "Libra (yingqi-z20)",
+    "name_zh": "Libra (yingqi-z20)",
+    "handle": "yingqi-z20",
+    "period": "Dec 2026",
+    "roles": [
+      "first_discovery",
+      "generalization",
+      "independent_discovery"
+    ],
+    "summary_en": "Contributed exact constructions for (10,14) and (12,14), 28 existence arguments, methods for families and asymptotic intervals, and a computer-assisted proof excluding (7,5). The $(7, 5)$ exclusion has been independently checked in parts; full formalization remains open.",
+    "summary_zh": "给出 (10,14) 和 (12,14) 的精确构造, 28 项存在性论证, 多个无穷族与渐近区间, 以及排除 (7,5) 的计算机辅助证明. 其中正七边形五等分的排除已获独立分段复核, 尚未完整形式化.",
+    "links": [
+      {
+        "label_en": "congruent-polygon-dissections (GitHub)",
+        "label_zh": "congruent-polygon-dissections (GitHub)",
+        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections"
+      }
+    ],
+    "short_en": "Libra (yingqi-z20)",
+    "short_zh": "Libra (yingqi-z20)"
+  },
+  {
+    "id": "wan0201",
+    "name_en": "wan0201 (Chaoli)",
+    "name_zh": "wan0201 (超理论坛)",
+    "handle": "wan0201",
+    "period": "Dec 2026",
+    "roles": [
+      "independent_discovery"
+    ],
+    "summary_en": "In Chaoli #12478 (post #5, Dec 2026), posted an explicit regular decagon dissection into $8$ parts together with a general argument for dividing a regular $ab$-gon into $4a$ parts ($a \\mid n$).",
+    "summary_zh": "2026 年 12 月在超理论坛 #12478 第 5 楼发布了正十边形八等分方案, 并给出当 $a \\mid n$ 时正 $n$ 边形可作 $4a$ 等分的一般论证 (未见独立归档的完整证明仓库).",
+    "links": [
+      {
+        "label_en": "Chaoli #12478 post #5",
+        "label_zh": "超理论坛 #12478 第 5 楼",
+        "url": "https://chaoli.club/index.php/12478/0#p104878"
+      }
+    ],
+    "short_en": "wan0201",
+    "short_zh": "wan0201"
+  },
+  {
+    "id": "analysis-chaoli",
+    "name_en": "Analysis (Chaoli)",
+    "name_zh": "Analysis (超理论坛)",
+    "handle": "Analysis",
+    "period": "Dec 2026",
+    "roles": [
+      "independent_discovery"
+    ],
+    "summary_en": "In Chaoli #12478 (post #9, Dec 2026), constructed triangle-and-hexagon dissections of regular $2b$-gons into $3b$ parts for odd $b$ (illustrated by $(10, 15)$ and $(14, 21)$) and reported two $16$-part constructions of the regular dodecagon.",
+    "summary_zh": "2026 年 12 月在超理论坛 #12478 第 9 楼给出了奇数 $b$ 时正 $2b$ 边形 $3b$ 等分的三角形与六边形两块方案 (如 $(10, 15)$ 与 $(14, 21)$), 同时报告了两种正十二边形 16 等分方案.",
+    "links": [
+      {
+        "label_en": "Chaoli #12478 post #9",
+        "label_zh": "超理论坛 #12478 第 9 楼",
+        "url": "https://chaoli.club/index.php/12478/0#p104923"
+      },
+      {
+        "label_en": "Original figure (Chaoli)",
+        "label_zh": "超理原图 (fig1 & fig3)",
+        "url": "https://chaoli.club/index.php/attachment/6b3126b71bdd0_fig1_and_fig3.png"
+      }
+    ],
+    "short_en": "Analysis",
+    "short_zh": "Analysis"
+  },
+  {
+    "id": "polygon-dissection-repo",
+    "name_en": "polygon-dissection (GitHub / Palomar)",
+    "name_zh": "polygon-dissection (GitHub / Palomar)",
+    "handle": null,
+    "period": "Dec 2026",
+    "roles": [
+      "formalization",
+      "generalization"
+    ],
+    "summary_en": "Project repository for the Lean proofs of trisection, four parts and six general sufficient conditions, exact coordinate certificates and illustrated families. The gallery distinguishes the origin of a construction from the source of its coordinates.",
+    "summary_zh": "仓库收录三等分判据, 四等分和六条一般充分条件的 Lean 证明, 以及精确坐标和系列图. 图库单列原始构造和坐标来源.",
+    "links": [
+      {
+        "label_en": "polygon-dissection (GitHub)",
+        "label_zh": "polygon-dissection (GitHub)",
+        "url": "https://github.com/dtq1997/polygon-dissection"
+      },
+      {
+        "label_en": "Palomar (3-part)",
+        "label_zh": "Palomar 登记 (三等分)",
+        "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000095&version=1"
+      },
+      {
+        "label_en": "Palomar (4-part)",
+        "label_zh": "Palomar 登记 (四等分)",
+        "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000102&version=1"
+      },
+      {
+        "label_en": "Lean 4 · Positive.lean",
+        "label_zh": "Lean 4 · Positive.lean",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/RegularPolygon/Positive.lean"
+      },
+      {
+        "label_en": "Sources and credits",
+        "label_zh": "构造与坐标的来源",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/SOURCES.md"
+      }
+    ],
+    "short_en": "polygon-dissection",
+    "short_zh": "polygon-dissection"
+  },
+  {
+    "id": "schoen",
+    "name_en": "Alan H. Schoen",
+    "name_zh": "Alan H. Schoen",
+    "handle": null,
+    "period": "Schoen Geometry",
+    "roles": [
+      "construction"
+    ],
+    "summary_en": "Described rhombic rosettes used as a basis for grouping tiles in even-sided polygons.",
+    "summary_zh": "介绍了偶数边正多边形的菱形拼法. 同一套菱形可以有不同分组.",
+    "links": [
+      {
+        "label_en": "Rhombic rosettes",
+        "label_zh": "菱形拼图",
+        "url": "https://www.schoengeometry.com/b-fintil-media/7-16rosettes.pdf"
+      }
+    ],
+    "short_en": "Alan H. Schoen",
+    "short_zh": "Alan H. Schoen"
+  },
+  {
+    "id": "clarke",
+    "name_en": "Andrew Clarke",
+    "name_zh": "Andrew Clarke",
+    "handle": null,
+    "period": "Poly Pages",
+    "roles": [
+      "first_discovery",
+      "construction"
+    ],
+    "summary_en": "Constructed the $(r, s)$-hook polyiamond annular tiling showing that the $(1, 2)$-hook hexiamond tiles every regular hexagon except side lengths $1$ and $4$, later recorded in Matthias Weber’s *Games, Graphs, and Groups*.",
+    "summary_zh": "构造了 $(r, s)$-hook 多三角形拼块的宽 $r + s$ 环带铺砌. 由此得到 $(1, 2)$-hook 凹六边形可铺满除边长 $1$ 与 $4$ 外的一切正六边形, 后被 Matthias Weber 收录于 *Games, Graphs, and Groups*.",
+    "links": [
+      {
+        "label_en": "Weber, Prop. 2.2.10 & Ex. 2.2.2",
+        "label_zh": "Weber 讲义命题 2.2.10 与例 2.2.2",
+        "url": "https://scholarworks.iu.edu/iuswrrest/api/core/bitstreams/90973f1a-e66f-4a94-9b1a-02bf140c13fc/content#page=65"
+      }
+    ],
+    "short_en": "Andrew Clarke",
+    "short_zh": "Andrew Clarke"
+  },
+  {
+    "id": "weber",
+    "name_en": "Matthias Weber",
+    "name_zh": "Matthias Weber",
+    "handle": null,
+    "period": "2025",
+    "roles": [
+      "construction"
+    ],
+    "summary_en": "Exposition of Andrew Clarke’s $(r, s)$-hook hexagonal annulus tiling in *Games, Graphs, and Groups* (Oct 2025, Proposition 2.2.10 and Example 2.2.2), which underlies both the Lean $ts^2$ hexagon proof and the alternating-strip decagon constructions.",
+    "summary_zh": "在 2025 年 10 月讲义 *Games, Graphs, and Groups* 的命题 2.2.10 与例 2.2.2 中系统阐述了 Andrew Clarke 的 $(r, s)$-hook 正六边形环带铺砌, 既支撑了正六边形 $ts^2$ 等分的 Lean 证明, 也启发了正十边形的交错条带构造.",
+    "links": [
+      {
+        "label_en": "Games, Graphs, and Groups",
+        "label_zh": "Games, Graphs, and Groups",
+        "url": "https://scholarworks.iu.edu/iuswrrest/api/core/bitstreams/90973f1a-e66f-4a94-9b1a-02bf140c13fc/content#page=65"
+      }
+    ],
+    "short_en": "Matthias Weber",
+    "short_zh": "Matthias Weber"
+  },
+  {
+    "id": "knop",
+    "name_en": "Konstantin Knop",
+    "name_zh": "Konstantin Knop",
+    "handle": null,
+    "period": "Dec 2026",
+    "roles": [
+      "construction"
+    ],
+    "summary_en": "Contributed exact coordinates for a regular decagon in $8$ congruent parts with $54$ interior components per part (GitHub Issue #1), and shared a variation on Kuyanov’s pentagon-in-4 dissection together with an independent octagon-in-12 construction in the December 2026 Facebook discussion.",
+    "summary_zh": "提交了正十边形八等分的精确坐标 (每份 54 个内部分支, GitHub Issue #1), 并在 2026 年 12 月的 Facebook 讨论中分享了正五边形四等分的变体构造以及独立的正八边形十二等分方案.",
+    "links": [
+      {
+        "label_en": "Knop’s exact data",
+        "label_zh": "Knop 提交的精确数据",
+        "url": "https://github.com/dtq1997/polygon-dissection/issues/1"
+      },
+      {
+        "label_en": "Pentagon in four",
+        "label_zh": "正五边形四等分原帖",
+        "url": "https://www.facebook.com/61567921075211/posts/something-truly-wonderful-happened-this-christmas-eve-some-new-geometric-constru/122205450134597369/?comment_id=1192595649983189"
+      },
+      {
+        "label_en": "Octagon in 12 parts (Facebook)",
+        "label_zh": "正八边形十二等分原帖",
+        "url": "https://www.facebook.com/61567921075211/posts/something-truly-wonderful-happened-this-christmas-eve-some-new-geometric-constru/122205450134597369/?comment_id=2453027158836504"
+      },
+      {
+        "label_en": "Method note on octagon-12",
+        "label_zh": "正八边形十二等分方法说明",
+        "url": "https://www.facebook.com/61567921075211/posts/something-truly-wonderful-happened-this-christmas-eve-some-new-geometric-constru/122205450134597369/?comment_id=2453027158836504&reply_comment_id=1522258593120280"
+      }
+    ],
+    "short_en": "Konstantin Knop",
+    "short_zh": "Konstantin Knop"
+  }
+]

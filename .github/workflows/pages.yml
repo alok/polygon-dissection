@@ -1,9 +1,9 @@
-name: Publish the demo
+name: Publish the site
 
 on:
   push:
     branches: [main]
-    paths: [demo.html, table/**, .github/workflows/pages.yml]
+    paths: [site/**, demo.html, table/**, .github/workflows/pages.yml]
   workflow_dispatch:
 
 permissions:
@@ -27,7 +27,11 @@ jobs:
         with:
           persist-credentials: false
       - run: |
-          install -Dm644 demo.html _site/index.html
+          mkdir -p _site
+          cp site/index.html _site/index.html
+          cp -r site/css site/js site/data site/assets site/vendor _site/
+          touch _site/.nojekyll
+          install -Dm644 demo.html _site/demo.html
           install -Dm644 table/table.zh-CN.png _site/table/table.zh-CN.png
           install -Dm644 table/table.zh-CN.svg _site/table/table.zh-CN.svg
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1

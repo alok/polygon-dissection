@@ -1,0 +1,742 @@
+[
+  {
+    "id": "ex-lean-positive",
+    "track": "ai_ladder",
+    "level": "Lv.2",
+    "constructivity": "existence",
+    "covers_full_statement": true,
+    "predicate": {
+      "type": "lean_positive"
+    },
+    "contributors": [
+      "polygon-dissection-repo"
+    ],
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "label_en": "Lean 4 · Positive.lean",
+        "label_zh": "Lean 4 · Positive.lean",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/RegularPolygon/Positive.lean"
+      },
+      {
+        "label_en": "Sources and credits",
+        "label_zh": "构造与坐标的来源",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/SOURCES.md"
+      },
+      {
+        "label_en": "4454aa proof.pdf",
+        "label_zh": "4454aa 证明稿 (proof.pdf)",
+        "url": "https://github.com/4454aa/even-sided-regular-polygons-in-eight/blob/main/proof/proof.pdf"
+      },
+      {
+        "label_en": "yingqi-z20 (octagon/sector/README.md)",
+        "label_zh": "yingqi-z20 五格棋盘说明",
+        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/main/octagon/sector/README.md"
+      },
+      {
+        "label_en": "yingqi-z20 (hexagon/squares.zh.md)",
+        "label_zh": "yingqi-z20 (hexagon/squares.zh.md)",
+        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/main/hexagon/squares.zh.md"
+      }
+    ],
+    "title_en": "Six Formalized Sufficient Conditions · Lean 4",
+    "title_zh": "六条已形式化的充分可分条件 · Lean 4",
+    "scope_en": "$n\\geqslant3,\\ k\\geqslant2$",
+    "scope_zh": "$n\\geqslant3,\\ k\\geqslant2$",
+    "statement_en": "A dissection exists if $k\\mid4n$ or $n\\mid2k$, for $(6t,10t)$ and $(6t,16t)$ with $t\\geqslant1$, for a square with any number of parts, and for a regular hexagon when $2\\mid k$, $3\\mid k$, $k$ is 5 or 7, or $d^2\\mid k$ for some $d\\geqslant2$.",
+    "statement_zh": "正 $n$ 边形在 $k\\mid4n$ 或 $n\\mid2k$ 时可分. 此外, $(6t,10t)$ 与 $(6t,16t)$ 对所有正整数 $t$ 均可分. 正方形可任意等分. 正六边形在 $k$ 是 2 或 3 的倍数, 等于 5 或 7, 或含有大于 1 的平方因子时可分.",
+    "method_en": "This entry provides corresponding Lean proofs. Among the related independent constructions, the $4a$-part cases ($a \\mid n$) are due to wan0201 and 4454aa, the general even-$n$ family together with even, $5$-part, and $7$-part dissections of the regular hexagon appear in Kuyanov, and the $(6t, 10t)$ five-tile construction and arbitrary multiples of $3$ for the equilateral triangle are due to Libra. The Lean proof for regular hexagons with a square factor in $k$ uses Andrew Clarke's hook tiling, while Libra gave another proof for the same part-count family. Not all of these independent constructions have been verified in Lean.",
+    "method_zh": "本组条目提供了对应的 Lean 证明. 相关独立构造中, $4a$ 份 ($a \\mid n$) 见于 wan0201 与 4454aa, 偶边一般族及正六边形的偶数份与 $5, 7$ 份见于 Kuyanov, $(6t, 10t)$ 的五格构造与正三角形任意 $3$ 的倍数见于 Libra. 正六边形份数含平方因子时的 Lean 证明采用 Andrew Clarke 的钩形铺砌, Libra 对同一份数族另有证明. 上述独立构造并非全部经过 Lean 验证.",
+    "formalization_note_en": "Positive.lean states the results for the polygons themselves and proves equivalence with the underlying dissection definition. The separate construction records preserve the original credits.",
+    "formalization_note_zh": "Positive.lean 给出原始几何命题及其与底层分割定义的等价证明. 具体构造沿用各自的来源署名.",
+    "credit_en": "Lean formalization completed by polygon-dissection",
+    "credit_zh": "Lean 形式化由 polygon-dissection 完成"
+  },
+  {
+    "id": "ex-universal-four-dtq",
+    "title_en": "Every Regular Polygon Admits a Four-Part Congruent Dissection",
+    "title_zh": "任意正多边形均可四等分",
+    "statement_en": "For every integer $n \\geqslant 3$, a regular $n$-gon can be divided into $4$ congruent parts (finite unions of closed polygons, disconnected allowed, reflections allowed).",
+    "statement_zh": "对任意整数 $n \\geqslant 3$, 正 $n$ 边形均可分割为 4 个全等部分, 每份为有限个闭多边形的并, 允许不连通与反射.",
+    "track": "ai_ladder",
+    "level": "Lv.2",
+    "constructivity": "non_constructive",
+    "covers_full_statement": true,
+    "formalization_note_en": "Complete Lean 4 formalization (`RegularPolygon/Four.lean`, `sorry_count = 0`, axioms: `propext`, `Classical.choice`, `Quot.sound`) covering the exact planar geometric statement for arbitrary positive circumradius and rigid placement. Registered in Palomar (`PALOMAR-2026-12-24-000102`). An accompanying Chinese exposition note is linked from Chaoli #12478; no human peer review is claimed.",
+    "formalization_note_zh": "已完成覆盖原始平面几何命题的完整 Lean 4 形式化 (`RegularPolygon/Four.lean`, 无 `sorry`, 仅依赖 `propext`, `Classical.choice`, `Quot.sound`), 已登记于 Palomar (`PALOMAR-2026-12-24-000102`). 另在超理 #12478 附有中文说明文稿, 未主张同行评审.",
+    "scope_en": "$n \\geqslant 3,\\; k = 4$",
+    "scope_zh": "$n \\geqslant 3,\\; k = 4$",
+    "predicate": {
+      "type": "k_eq_4"
+    },
+    "contributors": [
+      "polygon-dissection-repo"
+    ],
+    "date": "2026-12-23",
+    "method_en": "Adapts Laczkovich's 1990 circle-squaring and Grabowski–Máthé–Pikhurko matching frameworks: after fixing four rigid motions, existence reduces to a 1-factor (perfect matching) in a Cayley-type graph, proved via Steinitz rearrangement bounds, edge-isoperimetry, and Tutte's theorem.",
+    "method_zh": "沿用 Laczkovich 化圆为方与 Grabowski–Máthé–Pikhurko 的匹配思想. 固定四个等距变换后, 问题归约为某类 Cayley 无穷图的完美匹配存在性, 再结合 Steinitz 界与边等周估计及 Tutte 定理得证.",
+    "sources": [
+      {
+        "label_en": "RegularPolygon/Four.lean",
+        "label_zh": "Lean 源码 (Four.lean)",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/RegularPolygon/Four.lean"
+      },
+      {
+        "label_en": "Palomar PALOMAR-2026-12-24-000102",
+        "label_zh": "Palomar 登记",
+        "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000102&version=1"
+      }
+    ]
+  },
+  {
+    "id": "ex-four-a-4454aa",
+    "title_en": "Regular $n$-Gons in $4a$ Parts for $a \\mid n$",
+    "title_zh": "当 $a \\mid n$ 时正 $n$ 边形的 $4a$ 等分",
+    "statement_en": "For every positive divisor $a$ of $n$, a regular $n$-gon admits a dissection into $4a$ congruent parts.",
+    "statement_zh": "对 $n$ 的任意正因数 $a$, 正 $n$ 边形均可分割为 $4a$ 个全等部分.",
+    "track": "ai_ladder",
+    "level": "Lv.1",
+    "constructivity": "non_constructive",
+    "covers_full_statement": false,
+    "formalization_note_en": "Public AI-assisted proof manuscript (`proof/proof.pdf`, `proof/proof.tex`) with a Python auxiliary checker (`proof/check8.py`) for local flows and integer bounds in the $k = 8$ appendix. Not formally verified in a proof assistant; explicitly marked by the author for independent mathematical review. Independently reported (without public proof) by wan0201 in Chaoli #12478 post #5. A separate Lean 4 proof in Positive.lean covers existence for this range. It does not certify this particular construction.",
+    "formalization_note_zh": "已公开 AI 辅助证明稿 (`proof/proof.pdf`) 及检验 $k = 8$ 附录局部流与整数界的 Python 辅助脚本 (`proof/check8.py`), 该稿所用方法尚未形式化. 作者在仓库中明确标注待独立数学审阅. 另由 wan0201 在超理 #12478 第 5 楼独立报告 (未附公开证明). Positive.lean 另有覆盖此范围的存在性证明. 这份形式化只说明存在性.",
+    "scope_en": "$n \\geqslant 3,\\; k = 4a \\text{ with } a \\mid n$",
+    "scope_zh": "$n \\geqslant 3,\\; k = 4a$ 且 $a \\mid n$",
+    "predicate": {
+      "type": "k_eq_4a"
+    },
+    "contributors": [
+      "4454aa",
+      "wan0201"
+    ],
+    "date": "2026-12-24",
+    "method_en": "Combines index-$a$ dihedral subgroups with orbit-matching constructions, generalizing the $a = 1$ four-part matching framework to every positive divisor $a \\mid n$.",
+    "method_zh": "利用指数为 $a$ 的二面体子群与轨道匹配构造, 将 $a = 1$ 的四等分匹配框架推广至 $n$ 的任意正因数 $a$.",
+    "sources": [
+      {
+        "label_en": "4454aa proof.pdf",
+        "label_zh": "4454aa 证明稿 (proof.pdf)",
+        "url": "https://github.com/4454aa/even-sided-regular-polygons-in-eight/blob/main/proof/proof.pdf"
+      },
+      {
+        "label_en": "Chaoli Thread #12478 (#5, #6)",
+        "label_zh": "超理论坛 #12478 (第 5, 6 楼)",
+        "url": "https://chaoli.club/index.php/12478"
+      },
+      {
+        "label_en": "Lean 4 · Positive.lean",
+        "label_zh": "Lean 4 · Positive.lean",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/RegularPolygon/Positive.lean"
+      }
+    ]
+  },
+  {
+    "id": "ex-yingqi-28-flows",
+    "title_en": "28 Concrete Existence Manuscripts via Rational Flows and Window Rounding",
+    "title_zh": "基于有理权重流与窗口整数化的 28 项具体存在性证明稿",
+    "statement_en": "Existence arguments for 28 pairs $(n, k)$: $(9,21)$, $(9,24)$, $(9,30)$, $(10,24)$, $(14,18)$, $(15,21)$, $(15,25)$, $(15,27)$, $(15,40)$, $(16,20)$, $(18,15)^*$, $(18,21)$, $(18,22)$, $(20,18)$, $(20,25)^*$, $(20,28)$, $(21,56)$, $(24,18)$, $(24,20)^*$, $(24,22)$, $(24,28)$, $(24,30)^*$, $(30,16)^*$, $(30,18)$, $(30,21)^*$, $(30,22)$, $(30,25)^*$, and $(30,27)$, where starred pairs use orientation-preserving motions alone.",
+    "statement_zh": "涵盖 28 组 $(n, k)$ 的存在性证明稿: (9, 21), (9, 24), (9, 30), (10, 24), (14, 18), (15, 21), (15, 25), (15, 27), (15, 40), (16, 20), (18, 15)*, (18, 21), (18, 22), (20, 18), (20, 25)*, (20, 28), (21, 56), (24, 18), (24, 20)*, (24, 22), (24, 28), (24, 30)*, (30, 16)*, (30, 18), (30, 21)*, (30, 22), (30, 25)*, (30, 27). 其中标星号的 7 组仅使用保向刚体运动.",
+    "track": "ai_ladder",
+    "level": "Lv.1",
+    "constructivity": "high_complexity_constructive",
+    "covers_full_statement": false,
+    "formalization_note_en": "All 54 finite weight and route scripts pass in Python (5,343,603 source rows; 31,397,706 strictly fractional rational weights), but no explicit polygon coordinates are emitted for these 28 cases. The jump from fractional flows to finite-polygon 0–1 dissections relies on unformalized infinite-graph arguments (torus averaging and rounding Lemma E), which remain unreviewed.",
+    "formalization_note_zh": "全部 54 个有限权重与路径核验脚本均在 Python 中通过 (共 5,343,603 个源胞腔行, 31,397,706 个严格分数权重), 但未输出最终多边形坐标. 从分数流过渡到有限多边形零一分割依赖尚未形式化的无穷图论证 (环面平均与整数化引理 E), 整体未经独立同行评审.",
+    "scope_en": "28 explicit pairs $(n, k)$ (26 inside $30 \\times 30$, plus $(15, 40)$ and $(21, 56)$)",
+    "scope_zh": "28 组具体 $(n, k)$ (30×30 表内 26 组, 表外 $(15, 40)$ 与 $(21, 56)$ 2 组)",
+    "predicate": {
+      "type": "explicit_pairs",
+      "pairs": [
+        [
+          9,
+          21
+        ],
+        [
+          9,
+          24
+        ],
+        [
+          9,
+          30
+        ],
+        [
+          10,
+          24
+        ],
+        [
+          14,
+          18
+        ],
+        [
+          15,
+          21
+        ],
+        [
+          15,
+          25
+        ],
+        [
+          15,
+          27
+        ],
+        [
+          15,
+          40
+        ],
+        [
+          16,
+          20
+        ],
+        [
+          18,
+          15
+        ],
+        [
+          18,
+          21
+        ],
+        [
+          18,
+          22
+        ],
+        [
+          20,
+          18
+        ],
+        [
+          20,
+          25
+        ],
+        [
+          20,
+          28
+        ],
+        [
+          21,
+          56
+        ],
+        [
+          24,
+          18
+        ],
+        [
+          24,
+          20
+        ],
+        [
+          24,
+          22
+        ],
+        [
+          24,
+          28
+        ],
+        [
+          24,
+          30
+        ],
+        [
+          30,
+          16
+        ],
+        [
+          30,
+          18
+        ],
+        [
+          30,
+          21
+        ],
+        [
+          30,
+          22
+        ],
+        [
+          30,
+          25
+        ],
+        [
+          30,
+          27
+        ]
+      ]
+    },
+    "orientation_preserving_pairs": [
+      [
+        18,
+        15
+      ],
+      [
+        20,
+        25
+      ],
+      [
+        24,
+        20
+      ],
+      [
+        24,
+        30
+      ],
+      [
+        30,
+        16
+      ],
+      [
+        30,
+        21
+      ],
+      [
+        30,
+        25
+      ]
+    ],
+    "contributors": [
+      "yingqi-z20"
+    ],
+    "date": "2026-12-27",
+    "method_en": "Splits placements into two concentric or nested groups (e.g., inner polygon / rings vs outer annulus), computes exact piecewise-constant rational fractional flows and bounded descent paths, averages discrepancies on a quotient torus, and applies finite-window rounding (Lemma E).",
+    "method_zh": "将所有位置按内外环带分为两组轨道, 先求分片常数精确有理分数流与有界下降路径, 在商环面上吸收偏差, 再通过有限窗口整数化引理 (引理 E) 转化为有限多边形零一匹配.",
+    "sources": [
+      {
+        "label_en": "yingqi-z20 Proof Manifest (证明目录.md)",
+        "label_zh": "yingqi-z20 逐题证明目录",
+        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/main/%E8%AF%81%E6%98%8E%E7%9B%AE%E5%BD%95.md"
+      },
+      {
+        "label_en": "Verification Report (VERIFICATION.md)",
+        "label_zh": "复核说明 (VERIFICATION.md)",
+        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/main/VERIFICATION.md"
+      }
+    ]
+  },
+  {
+    "id": "ex-yingqi-tri-3m",
+    "title_en": "Equilateral Triangle into Any Multiple of 3",
+    "title_zh": "正三角形的任意 $3m$ 等分",
+    "statement_en": "Every positive multiple of $3$ is a realizable part count for dissecting an equilateral triangle into congruent disconnected unions of closed triangles.",
+    "statement_zh": "对任意正整数 $m$, 正三角形均可分割为 $3m$ 个全等部分 (允许不连通).",
+    "track": "ai_ladder",
+    "level": "Lv.1",
+    "constructivity": "algorithmic_unrendered",
+    "covers_full_statement": false,
+    "formalization_note_en": "Constructive algorithm with compressed coordinate certificates verified in Python for all odd multiples $k \\in \\{9, 15, 21, \\dots, 63\\}$ and even multiples via a verified 48-order macro-puzzle ($6, 18, 30, 42, \\dots, 126$). General algebraic row-rewriting proof is an unreviewed AI-assisted manuscript (not Lean-formalized). A separate Lean 4 proof in Positive.lean covers existence for this range. It does not certify this particular construction.",
+    "formalization_note_zh": "具备显式算法, 已在 Python 中对 9 至 63 的全部奇数倍及 6 至 126 的多个偶数倍通过压缩坐标核验, 但展开后的三角形数量极大 (如 9 等分达 857,304 室) 未逐一绘制全图. 一般行改写群证明为未经评审的 AI 辅助稿, 该稿所用方法尚未形式化. Positive.lean 另有覆盖此范围的存在性证明. 这份形式化只说明存在性.",
+    "scope_en": "$n = 3,\\; 3 \\mid k$",
+    "scope_zh": "$n = 3,\\; 3 \\mid k$",
+    "predicate": {
+      "type": "tri_3m"
+    },
+    "contributors": [
+      "yingqi-z20"
+    ],
+    "date": "2026-12-27",
+    "method_en": "Tiles triangular boards $D_N$ and $D_{N-1}$ by $q$-bars and $60^\\circ$ bent arms using a finitely presented row-profile rewriting group, paired with a 48-order double puzzle and $4^a$ self-similar refinement.",
+    "method_zh": "借助行轮廓改写群铺砌三角棋盘 $D_N$ 与 $D_{N-1}$ 解决奇数倍 $3q$, 再配合 48 阶拼图与 $4^a$ 细分覆盖全部偶数倍 $3m$.",
+    "sources": [
+      {
+        "label_en": "yingqi-z20 (triangle_more/result/证明.md)",
+        "label_zh": "yingqi-z20 正三角形 3m 证明稿",
+        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/main/triangle_more/result/%E8%AF%81%E6%98%8E.md"
+      },
+      {
+        "label_en": "Lean 4 · Positive.lean",
+        "label_zh": "Lean 4 · Positive.lean",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/RegularPolygon/Positive.lean"
+      }
+    ]
+  },
+  {
+    "id": "ex-yingqi-asymptotic",
+    "title_en": "Asymptotic Rational-Ratio, Cubic-Interval, and Density-One Manuscripts",
+    "title_zh": "固定有理比, 立方区间与密度为一渐近存在性文稿",
+    "statement_en": "Claims that: (1) for fixed $N, K$, all sufficiently large $(Ns, Ks)$ admit orientation-preserving dissections; (2) for any fixed $0 < C < 4/\\pi^2$, all integers $k \\in [n+A, Cn^3]$ are realizable for large $n$ (with an explicit threshold $A = 2^{65536}, n \\geqslant A^2$ for $[n + \\max\\{A, \\lceil \\sqrt{n}/2 \\rceil\\}, n + 4n^2]$); and (3) a deterministic polynomial-time three-answer algorithm leaves at most $O(N/\\ln N)$ inputs with $n + k = N$ without a positive answer.",
+    "statement_zh": "研究稿主张: (1) 固定正整数 $N, K$, 一切充分大的 $(Ns, Ks)$ 均有保向分割. (2) 对任意 $0 < C < 4/\\pi^2$ 与充分大的 $n$, 区间 $[n+A, Cn^3]$ 内全部整数均可实现 (显式版取 $A = 2^{65536}, n \\geqslant A^2$ 覆盖 $[n + \\max\\{A, \\lceil \\sqrt{n}/2 \\rceil\\}, n + 4n^2]$). (3) 确定性多项式时间三值算法在每条对角线 $n+k=N$ 上未给出正解的输入至多 $O(N/\\ln N)$ 个.",
+    "track": "ai_ladder",
+    "level": "Lv.1",
+    "constructivity": "non_constructive",
+    "covers_full_statement": false,
+    "formalization_note_en": "AI-assisted manuscripts with arithmetic/combinatorial helper scripts only. The full geometric implications, torus-rounding Lemma E, and asymptotic density estimates are unformalized and unreviewed. Not applied to fill any cells of the small interactive table.",
+    "formalization_note_zh": "AI 辅助研究稿, 仅对算术判据与辅助步骤跑过脚本检查. 从算术条件推出几何分割, 引理 E 与密度估计均未形式化且未经评审, 不用于填充小参数题表.",
+    "scope_en": "Asymptotic $n \\gg 1$ (explicit variant requires $n \\geqslant 2^{131072}$)",
+    "scope_zh": "渐近大边数 $n \\gg 1$ (显式版门槛 $n \\geqslant 2^{131072}$)",
+    "predicate": {
+      "type": "asymptotic_only"
+    },
+    "contributors": [
+      "yingqi-z20"
+    ],
+    "date": "2026-12-27",
+    "method_en": "Combines two-orbit fractional matching, prime-factor divisibility filters, torus averaging, and finite-window integer rounding.",
+    "method_zh": "结合两轨道分数匹配, 素因子整除筛选, 环面平均与有限窗口整数化.",
+    "sources": [
+      {
+        "label_en": "yingqi-z20 (RESULTS.md §3 & §5)",
+        "label_zh": "yingqi-z20 进展总结第 3, 5 节",
+        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/main/RESULTS.md"
+      },
+      {
+        "label_en": "Libra Theorem 5 (prime powers)",
+        "label_zh": "Libra 定理 5 (含素数幂)",
+        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/6268c958b1847d7534e9d963d622cc59166c8469/families/任意有理比例的素数幂.md"
+      },
+      {
+        "label_en": "Libra (yingqi-z20), Theorem 13 (divisor lower bound)",
+        "label_zh": "Libra (yingqi-z20), 由边数因子定下端的定理 13",
+        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/6268c958b1847d7534e9d963d622cc59166c8469/families/无比例界的推论.md"
+      },
+      {
+        "label_en": "Libra (yingqi-z20), cubic interval",
+        "label_zh": "Libra (yingqi-z20), 立方区间",
+        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/6268c958b1847d7534e9d963d622cc59166c8469/octagon/flow/立方常数.md"
+      }
+    ]
+  },
+  {
+    "id": "ex-laczkovich-yoshida-2020",
+    "title_en": "Elliptic-Curve Characterization of $kt^2$ Congruent-Triangle Tilings",
+    "title_zh": "正三角形 $kt^2$ 全等三角形剖分的椭圆曲线刻画",
+    "statement_en": "For a square-free integer $k > 3$, there exists a positive integer $t$ such that an equilateral triangle can be tiled by $kt^2$ congruent triangles if and only if at least one of the elliptic curves $y^2 = x(x - k)(x + 3k)$ and $y^2 = x(x + k)(x - 3k)$ has positive rank over $\\mathbb{Q}$. Assuming the weak BSD conjecture, every square-free $k$ outside $1, 2, 3, 7, 14 \\pmod{24}$ satisfies this condition (with those five classes analyzed by Yoshida, 2001).",
+    "statement_zh": "对无平方因子正整数 $k > 3$, 存在正整数 $t$ 使正三角形可分成 $kt^2$ 个全等三角形, 当且仅当椭圆曲线 $y^2 = x(x - k)(x + 3k)$ 或 $y^2 = x(x + k)(x - 3k)$ 中至少一条在 $\\mathbb{Q}$ 上有正秩. 结合弱 BSD 猜想, 除模 24 余 1, 2, 3, 7, 14 这五类外所有无平方因子数均满足条件 (这五类参见 Yoshida, 2001).",
+    "track": "human_traditional",
+    "level": "peer_reviewed",
+    "constructivity": "explicit_bounds_only",
+    "covers_full_statement": true,
+    "formalization_note_en": "Traditional human peer-reviewed mathematics (Laczkovich, Discrete & Computational Geometry 2020; Yoshida, Kyushu J. Math. 2001). Applies to connected triangular tiles (a stronger restriction that automatically implies general congruent dissection for those $kt^2$, without specifying minimal $t$).",
+    "formalization_note_zh": "传统同行评审数学论文 (Laczkovich, DCG 2020. Yoshida, Kyushu J. Math. 2001). 针对连通全等三角形拼块, 其充分性直接蕴含一般全等分割, 但一般不直接给出最小 $t$.",
+    "scope_en": "$n = 3$, square-free $k > 3$, some $t \\geqslant 1$",
+    "scope_zh": "$n = 3$, 无平方因子 $k > 3$, 存在 $t \\geqslant 1$",
+    "brief_en": "Tiled by $kt^2$ congruent triangles for some $t$ iff $y^2 = x(x - k)(x + 3k)$ or $y^2 = x(x + k)(x - 3k)$ has positive rank over $\\mathbb{Q}$.",
+    "brief_zh": "正三角形可分成 $kt^2$ 个全等三角形当且仅当 $y^2 = x(x - k)(x + 3k)$ 或 $y^2 = x(x + k)(x - 3k)$ 在 $\\mathbb{Q}$ 上有正秩.",
+    "predicate": {
+      "type": "asymptotic_only"
+    },
+    "contributors": [
+      "laczkovich",
+      "yoshida"
+    ],
+    "date": "2001–2020",
+    "method_en": "Relates rational points of order $> 2$ on the two elliptic curves to side-length ratios of $2\\pi/3$-angle or $\\pi/3$-angle triangular tiles that assemble into an equilateral triangle.",
+    "method_zh": "将两条椭圆曲线上的非挠有理点与含 $2\\pi/3$ 或 $\\pi/3$ 角的全等三角形边长比相联系, 从而建立与正三角形剖分的等价关系.",
+    "sources": [
+      {
+        "label_en": "Laczkovich DCG 2020 (DOI)",
+        "label_zh": "Laczkovich DCG 2020 (DOI)",
+        "url": "https://doi.org/10.1007/s00454-019-00143-5"
+      },
+      {
+        "label_en": "Yoshida 2001 (DOI)",
+        "label_zh": "Yoshida 2001 (DOI)",
+        "url": "https://doi.org/10.2206/kyushujm.55.387"
+      }
+    ]
+  },
+  {
+    "id": "ex-wan0201-analysis-lv0",
+    "title_en": "Forum Reports on the $4a$ Family and Dodecagon-16",
+    "title_zh": "$4a$ 族与正十二边形十六等分报告",
+    "statement_en": "In Chaoli #12478, wan0201 (post #5) reported a $4a$-part family for $a \\mid n$, and Analysis (post #9) reported two 16-part constructions of a regular dodecagon while investigating a general family. Separately, George Sicherman's mtriangle page cites Timothy Chow's remark that every odd-length row of unit equilateral triangles tiles some equilateral triangle (which would imply $dt^2$ for every positive $d$ and some $t$), though the original proof has not been located.",
+    "statement_zh": "在超理论坛 #12478 中, wan0201 (第 5 楼) 报告了 $a \\mid n$ 时的 $4a$ 等分族, Analysis (第 9 楼) 报告了两种正十二边形 16 等分方案并正在探索系统构造. 此外 George Sicherman 的 mtriangle 页面转述了 Timothy Chow 关于任意奇数格直排连三角形皆可铺出某个正三角形的论断 (若成立则对任意正整数 $d$ 存在 $t$ 使 $dt^2$ 可行), 原证明尚未查得.",
+    "track": "ai_ladder",
+    "level": "Lv.0",
+    "constructivity": "non_constructive",
+    "covers_full_statement": false,
+    "formalization_note_en": "Recorded as reported without public proof because no independently checkable full proof manuscript or coordinate file is archived for these specific posts (note that $(12, 16)$ is independently Lean-verified by kermanx and $4a$ has an independent public proof draft by 4454aa).",
+    "formalization_note_zh": "因相应帖子尚未附可独立核查的完整证明稿或坐标文件, 记为未公开证明 (另注: $(12, 16)$ 已有 kermanx 的独立 Lean 形式化精确构造, 而 $4a$ 族已有 4454aa 的独立公开证明稿).",
+    "scope_en": "Forum reports / unlocated proof notes",
+    "scope_zh": "论坛口头报告与待溯源证明",
+    "predicate": {
+      "type": "asymptotic_only"
+    },
+    "contributors": [
+      "wan0201",
+      "analysis-chaoli",
+      "sicherman-cain-knecht"
+    ],
+    "date": "2026-12",
+    "method_en": "Announced results awaiting public full proof text or coordinate certificates.",
+    "method_zh": "已公开提及但仍待补全完整证明或坐标数据的结果.",
+    "sources": [
+      {
+        "label_en": "Chaoli Thread #12478",
+        "label_zh": "超理论坛 #12478",
+        "url": "https://chaoli.club/index.php/12478"
+      },
+      {
+        "label_en": "Sicherman mtriangle",
+        "label_zh": "Sicherman mtriangle",
+        "url": "https://sicherman.net/mtriangle/index.html"
+      }
+    ]
+  },
+  {
+    "id": "ex-totient",
+    "track": "ai_ladder",
+    "level": "Lv.0",
+    "constructivity": "existence",
+    "covers_full_statement": false,
+    "predicate": {
+      "type": "totient"
+    },
+    "contributors": [
+      "polygon-dissection-repo"
+    ],
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "label_en": "Published table",
+        "label_zh": "公开小表",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/table/table.zh-CN.svg"
+      }
+    ],
+    "title_en": "Euler-Totient Divisibility Criterion",
+    "title_zh": "欧拉函数条件下的可分性",
+    "scope_en": "$g = \\gcd(n, k) \\geqslant 3,\\; \\varphi(n) \\leqslant 2\\varphi(2g)$",
+    "scope_zh": "$g = \\gcd(n, k) \\geqslant 3,\\; \\varphi(n) \\leqslant 2\\varphi(2g)$",
+    "brief_en": "When $\\varphi(n) \\leqslant 2\\varphi(2g)$ and $4 \\nmid k/g$, dissectible whenever $g$ has an odd prime factor or $k/g$ is even.",
+    "brief_zh": "当 $\\varphi(n) \\leqslant 2\\varphi(2g)$ 且 $4 \\nmid k/g$ 时, 若 $g$ 含奇素因子或 $k/g$ 为偶数, 则正 $n$ 边形可 $k$ 等分.",
+    "statement_en": "Let $g=\\gcd(n,k)\\geqslant3$. Suppose $\\varphi(n)\\leqslant2\\varphi(2g)$ and $4\\nmid k/g$. If $g$ has an odd prime factor or $k/g$ is even, the dissection exists.",
+    "statement_zh": "设 $g=\\gcd(n,k)\\geqslant3$. 若 $\\varphi(n)\\leqslant2\\varphi(2g)$, $4\\nmid k/g$, 且 $g$ 有奇素因子或 $k/g$ 为偶数, 则可分.",
+    "method_en": "$\\varphi(a)$ counts integers from $1$ to $a$ coprime to $a$. The even quotient allows examples with $g$ a power of two, including $(20,56)$ and $(40,112)$.",
+    "method_zh": "$\\varphi(a)$ 数的是从 1 到 $a$ 中与 $a$ 互素的整数. 允许偶商后, 公因数可以是 2 的幂, 例如 $(20,56)$ 和 $(40,112)$.",
+    "formalization_note_en": "Partially reviewed; neither the full manuscript nor a complete Lean proof is public.",
+    "formalization_note_zh": "已有分段复核记录, 完整证明稿与 Lean 形式化尚未公开."
+  },
+  {
+    "id": "ex-six-bars",
+    "track": "ai_ladder",
+    "level": "Lv.0",
+    "constructivity": "existence",
+    "covers_full_statement": false,
+    "predicate": {
+      "type": "six_bars"
+    },
+    "contributors": [
+      "polygon-dissection-repo"
+    ],
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "label_en": "Published table",
+        "label_zh": "公开小表",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/table/table.zh-CN.svg"
+      }
+    ],
+    "title_en": "Regular $6t$-Gons in $2mt$ Parts",
+    "title_zh": "正 $6t$ 边形的 $2mt$ 等分",
+    "scope_en": "$n = 6t,\\; 3 \\nmid t,\\; k = 2mt$",
+    "scope_zh": "$n = 6t,\\; 3 \\nmid t,\\; k = 2mt$",
+    "brief_en": "For $3 \\nmid t$ and every integer $m \\geqslant 1$, the regular $6t$-gon admits $2mt$ parts, e.g. $(12, 28)$.",
+    "brief_zh": "当 $3 \\nmid t$ 时, 对任意正整数 $m$, 正 $6t$ 边形均可分成 $2mt$ 份, 例如 $(12, 28)$.",
+    "statement_en": "If $m,t\\geqslant1$ are integers and $3\\nmid t$, every regular $6t$-gon admits $2mt$ parts.",
+    "statement_zh": "正整数 $m,t$ 满足 $3\\nmid t$ 时, 正 $6t$ 边形可分为 $2mt$ 份.",
+    "method_en": "Repeated strips give all multipliers for these side counts, including $(12,28)$. The general case with $3\\mid t$ remains open.",
+    "method_zh": "用条带重复铺排得到这些边数下的全部倍数, 包括 $(12,28)$. $3\\mid t$ 时尚未解决所有倍数.",
+    "formalization_note_en": "Partially reviewed; neither the full manuscript nor a complete Lean proof is public.",
+    "formalization_note_zh": "已有分段复核记录, 完整证明稿与 Lean 形式化尚未公开."
+  },
+  {
+    "id": "ex-three-odd",
+    "track": "ai_ladder",
+    "level": "Lv.0",
+    "constructivity": "existence",
+    "covers_full_statement": false,
+    "predicate": {
+      "type": "odd_three_parts"
+    },
+    "contributors": [
+      "polygon-dissection-repo"
+    ],
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "label_en": "Published table",
+        "label_zh": "公开小表",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/table/table.zh-CN.svg"
+      }
+    ],
+    "title_en": "Regular $5a$- and $10a$-Gons in $3a$ Parts",
+    "title_zh": "正 $5a$ 与正 $10a$ 边形的 $3a$ 等分",
+    "scope_en": "$(5a, 3a)$ and $(10a, 3a)$, odd $a \\geqslant 3$",
+    "scope_zh": "$(5a, 3a)$ 与 $(10a, 3a)$, 奇数 $a \\geqslant 3$",
+    "brief_en": "Both polygons admit $3a$ parts for every odd $a \\geqslant 3$, including $(15, 9)$, $(25, 15)$, and $(30, 9)$.",
+    "brief_zh": "对任意奇数 $a \\geqslant 3$, 两种多边形均可分成 $3a$ 份, 如 $(15, 9), (25, 15), (30, 9)$.",
+    "statement_en": "For every odd $a\\geqslant3$, both the regular $5a$-gon and the regular $10a$-gon admit $3a$ congruent parts.",
+    "statement_zh": "对每个奇数 $a\\geqslant3$, 正 $5a$ 边形与正 $10a$ 边形都可以分成 $3a$ 份.",
+    "method_en": "The second polygon has twice as many sides with the same number of parts. Examples include $(15,9)$, $(25,15)$ and $(30,9)$.",
+    "method_zh": "边数加倍时保持份数不变. 例子包括 $(15,9)$, $(25,15)$ 和 $(30,9)$.",
+    "formalization_note_en": "Partially reviewed; neither the full manuscript nor a complete Lean proof is public.",
+    "formalization_note_zh": "已有分段复核记录, 完整证明稿与 Lean 形式化尚未公开."
+  },
+  {
+    "id": "ex-interval",
+    "track": "ai_ladder",
+    "level": "Lv.0",
+    "constructivity": "existence",
+    "covers_full_statement": false,
+    "predicate": {
+      "type": "asymptotic_only"
+    },
+    "contributors": [
+      "yingqi-z20",
+      "polygon-dissection-repo"
+    ],
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "label_en": "Libra (yingqi-z20), cubic interval",
+        "label_zh": "Libra (yingqi-z20), 立方区间",
+        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/6268c958b1847d7534e9d963d622cc59166c8469/octagon/flow/立方常数.md"
+      },
+      {
+        "label_en": "Libra (yingqi-z20), unconditional interval for large n",
+        "label_zh": "Libra (yingqi-z20), 大边数无条件区间",
+        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/6268c958b1847d7534e9d963d622cc59166c8469/decidability/大边数的无条件区间.md"
+      },
+      {
+        "label_en": "Integrality Lemma E of Libra",
+        "label_zh": "Libra 整数化引理 E",
+        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/6268c958b1847d7534e9d963d622cc59166c8469/families/整数化.md"
+      }
+    ],
+    "title_en": "Unconditional Explicit Cubic Interval",
+    "title_zh": "无公因数条件的显式立方区间",
+    "scope_en": "$n \\geqslant 2^{34},\\; n + 10^6 \\leqslant k \\leqslant 2n + \\lfloor n^3 / 3 \\rfloor$",
+    "scope_zh": "$n \\geqslant 2^{34},\\; n + 10^6 \\leqslant k \\leqslant 2n + \\lfloor n^3 / 3 \\rfloor$",
+    "brief_en": "Every integer $k$ in the interval is attainable with no assumption on $\\gcd(n, k)$.",
+    "brief_zh": "对区间内一切整数 $k$ 均可分, 不对 $\\gcd(n, k)$ 作额外限制.",
+    "statement_en": "For $n \\geqslant 2^{34}$, the regular $n$-gon admits a dissection into $k$ congruent parts for every integer $k$ with $n + 10^6 \\leqslant k \\leqslant 2n + \\lfloor n^3 / 3 \\rfloor$, with no condition on $\\gcd(n, k)$.",
+    "statement_zh": "当 $n \\geqslant 2^{34}$ 时, 对每个满足 $n + 10^6 \\leqslant k \\leqslant 2n + \\lfloor n^3 / 3 \\rfloor$ 的整数 $k$, 正 $n$ 边形均可分为 $k$ 个全等部分, 无需对 $\\gcd(n, k)$ 附加条件.",
+    "method_en": "Libra established the existence of a cubic-length interval of attainable part counts for sufficiently large $n$. This theorem gives explicit parameters for such an interval.",
+    "method_zh": "Libra 已证明当 $n$ 充分大时存在立方量级的连续可分区间. 此定理给出了该区间的显式参数.",
+    "formalization_note_en": "Only several supporting lemmas for this interval bound currently have Lean proofs, and the full theorem is not yet formalized.",
+    "formalization_note_zh": "此区间界目前仅有若干辅助引理完成了 Lean 证明, 整体定理尚未完整形式化."
+  },
+  {
+    "id": "ex-scale",
+    "track": "ai_ladder",
+    "level": "Lv.0",
+    "constructivity": "existence",
+    "covers_full_statement": false,
+    "predicate": {
+      "type": "asymptotic_only"
+    },
+    "contributors": [
+      "yingqi-z20",
+      "polygon-dissection-repo"
+    ],
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "label_en": "Libra (yingqi-z20), arbitrary rational ratios",
+        "label_zh": "Libra (yingqi-z20), 任意有理比例",
+        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/6268c958b1847d7534e9d963d622cc59166c8469/families/任意有理比例.md"
+      },
+      {
+        "label_en": "Libra Theorem 5 (prime powers)",
+        "label_zh": "Libra 定理 5 (含素数幂)",
+        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/6268c958b1847d7534e9d963d622cc59166c8469/families/任意有理比例的素数幂.md"
+      },
+      {
+        "label_en": "Integrality Lemma E of Libra",
+        "label_zh": "Libra 整数化引理 E",
+        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/6268c958b1847d7534e9d963d622cc59166c8469/families/整数化.md"
+      }
+    ],
+    "title_en": "Uniform Scaling Threshold $A(k)$ for $(nt, kt)$",
+    "title_zh": "按比例 $(nt, kt)$ 缩放的显式门槛 $A(k)$",
+    "scope_en": "$(nt, kt),\\; k \\geqslant 3,\\; nt \\geqslant 3,\\; t \\geqslant A(k)$",
+    "scope_zh": "$(nt, kt),\\; k \\geqslant 3,\\; nt \\geqslant 3,\\; t \\geqslant A(k)$",
+    "brief_en": "With $j = k / \\gcd(2, k)$, every $t \\geqslant A(k)$ works uniformly in $n$, where $A(k) \\leqslant \\min\\{10000(k - 1),\\, \\max\\{10^6, \\lceil (19600 j^2 / 243)^{1/3} \\rceil\\}\\}$.",
+    "brief_zh": "记 $j = k / \\gcd(2, k)$, 对一切 $t \\geqslant A(k)$ 均可分, 其中 $A(k) \\leqslant \\min\\{10000(k - 1),\\, \\max\\{10^6, \\lceil (19600 j^2 / 243)^{1/3} \\rceil\\}\\}$ 与 $n$ 无关.",
+    "statement_en": "For a positive integer $k$, let $A(k)$ be the least positive integer such that $(nt, kt)$ is dissectible for all positive integers $n, t$ satisfying $nt \\geqslant 3$ and $t \\geqslant A(k)$. For $k \\geqslant 3$ with $j = k / \\gcd(2, k)$, one has $A(k) \\leqslant 10000(k-1)$ and $A(k) \\leqslant \\max\\{10^6, \\lceil (19600 j^2 / 243)^{1/3} \\rceil\\}$.",
+    "statement_zh": "对正整数 $k$, 令 $A(k)$ 为使 $(nt, kt)$ 对一切满足 $nt \\geqslant 3$ 且 $t \\geqslant A(k)$ 的正整数 $n, t$ 均可分的最小正整数. 对 $k \\geqslant 3$, 记 $j = k / \\gcd(2, k)$, 则 $A(k) \\leqslant 10000(k-1)$, 且 $A(k) \\leqslant \\max\\{10^6, \\lceil (19600 j^2 / 243)^{1/3} \\rceil\\}$.",
+    "method_en": "Theorem 5 of Libra gives orientation-preserving dissections for fixed $n, k$ and sufficiently large $t$. Allowing reflections yields explicit thresholds independent of $n$. Defining $K(L)$ as the least positive integer such that all $(n, k)$ with $n \\geqslant 3$, $k \\mid Ln$, and $k \\geqslant K(L)$ are dissectible, one has $K(L) = 1 + \\max_{d \\mid L} d(A(d) - 1)$ and in particular $K(8) = 1 + 8(A(8) - 1)$. The exact values of $K(8)$ and $K(12)$ remain undetermined.",
+    "method_zh": "Libra 定理 5 对固定 $n, k$ 与充分大的 $t$ 给出保向分割. 此处允许反射, 所得显式门槛与 $n$ 无关. 记 $K(L)$ 为使所有满足 $n \\geqslant 3$, $k \\mid Ln$ 且 $k \\geqslant K(L)$ 的 $(n, k)$ 均可分的最小正整数, 则 $K(L) = 1 + \\max_{d \\mid L} d(A(d) - 1)$, 特别地 $K(8) = 1 + 8(A(8) - 1)$. 目前 $K(8)$ 与 $K(12)$ 的精确值尚未确定.",
+    "formalization_note_en": "Only several supporting lemmas for these bounds currently have Lean proofs, and the full theorem is not yet formalized.",
+    "formalization_note_zh": "此界目前仅有若干辅助引理完成了 Lean 证明, 整体定理尚未完整形式化."
+  },
+  {
+    "id": "ex-gcd-range",
+    "track": "ai_ladder",
+    "level": "Lv.0",
+    "constructivity": "existence",
+    "covers_full_statement": false,
+    "predicate": {
+      "type": "asymptotic_only"
+    },
+    "contributors": [
+      "yingqi-z20",
+      "polygon-dissection-repo"
+    ],
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "label_en": "Libra (yingqi-z20), unconditional interval for large n",
+        "label_zh": "Libra (yingqi-z20), 大边数无条件区间",
+        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/6268c958b1847d7534e9d963d622cc59166c8469/decidability/大边数的无条件区间.md"
+      },
+      {
+        "label_en": "Integrality Lemma E of Libra",
+        "label_zh": "Libra 整数化引理 E",
+        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/6268c958b1847d7534e9d963d622cc59166c8469/families/整数化.md"
+      }
+    ],
+    "title_zh": "大公因数与大边数上界内的可分范围",
+    "title_en": "Large-GCD and High-Ratio Explicit Range",
+    "scope_zh": "$\\gcd(n, k) \\geqslant 10^6$, 或 $n \\geqslant 3 \\times 10^6$ 且 $k \\geqslant 50n$",
+    "scope_en": "$\\gcd(n, k) \\geqslant 10^6$, or $n \\geqslant 3 \\times 10^6$ and $k \\geqslant 50n$",
+    "brief_zh": "上端条件为 $n < 2^{28}$ 时 $140k / \\gcd(2, k) \\leqslant n^{5/2}$, $n \\geqslant 2^{28}$ 时 $k \\leqslant 2n + \\lfloor n^3 / 3 \\rfloor$.",
+    "brief_en": "Under $140k / \\gcd(2, k) \\leqslant n^{5/2}$ for $n < 2^{28}$, and $k \\leqslant 2n + \\lfloor n^3 / 3 \\rfloor$ for $n \\geqslant 2^{28}$.",
+    "statement_zh": "设 $n \\geqslant 3$ 且 $k \\geqslant 2$. 当 $n < 2^{28}$ 时要求 $140k / \\gcd(2, k) \\leqslant n^{5/2}$, 当 $n \\geqslant 2^{28}$ 时要求 $k \\leqslant 2n + \\lfloor n^3 / 3 \\rfloor$. 在此上端条件下, 若 $\\gcd(n, k) \\geqslant 10^6$, 或同时满足 $n \\geqslant 3{,}000{,}000$ 与 $k \\geqslant 50n$, 则正 $n$ 边形可分为 $k$ 个全等部分.",
+    "statement_en": "Let $n \\geqslant 3$ and $k \\geqslant 2$. Assume $140k / \\gcd(2, k) \\leqslant n^{5/2}$ when $n < 2^{28}$, and $k \\leqslant 2n + \\lfloor n^3 / 3 \\rfloor$ when $n \\geqslant 2^{28}$. Under this upper bound, if $\\gcd(n, k) \\geqslant 10^6$, or if both $n \\geqslant 3{,}000{,}000$ and $k \\geqslant 50n$, then the regular $n$-gon admits a dissection into $k$ congruent parts.",
+    "method_zh": "证明采用 Libra 的有号方程与等变整数化方法, 并将有效范围化为显式数值门槛.",
+    "method_en": "The proof uses Libra's signed equation and equivariant integrality method, turning the effective range into explicit numerical thresholds.",
+    "formalization_note_zh": "此范围界目前仅有若干辅助引理完成了 Lean 证明, 整体定理尚未完整形式化.",
+    "formalization_note_en": "Only several supporting lemmas for this range bound currently have Lean proofs, and the full theorem is not yet formalized."
+  },
+  {
+    "id": "ex-divisor-range",
+    "track": "ai_ladder",
+    "level": "Lv.0",
+    "constructivity": "existence",
+    "covers_full_statement": false,
+    "predicate": {
+      "type": "asymptotic_only"
+    },
+    "contributors": [
+      "yingqi-z20",
+      "polygon-dissection-repo"
+    ],
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "label_en": "Libra (yingqi-z20), Theorem 13 (divisor lower bound)",
+        "label_zh": "Libra (yingqi-z20), 由边数因子定下端的定理 13",
+        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/6268c958b1847d7534e9d963d622cc59166c8469/families/无比例界的推论.md"
+      },
+      {
+        "label_en": "Libra (yingqi-z20), unconditional interval for large n",
+        "label_zh": "Libra (yingqi-z20), 大边数无条件区间",
+        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/6268c958b1847d7534e9d963d622cc59166c8469/decidability/大边数的无条件区间.md"
+      },
+      {
+        "label_en": "Integrality Lemma E of Libra",
+        "label_zh": "Libra 整数化引理 E",
+        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/6268c958b1847d7534e9d963d622cc59166c8469/families/整数化.md"
+      }
+    ],
+    "title_zh": "由边数合因数 $d$ 确定下端的显式区间",
+    "title_en": "Explicit Interval from a Composite Divisor $d \\mid n$",
+    "scope_zh": "$n \\geqslant 4{,}500{,}000$, $d \\mid n$ 含至少两个不同素因子",
+    "scope_en": "$n \\geqslant 4{,}500{,}000$, $d \\mid n$ with $\\geqslant 2$ prime factors",
+    "brief_zh": "当 $d \\geqslant 1{,}500{,}000$ 且 $2d \\leqslant k \\leqslant n^2$, 或 $d \\geqslant 1{,}000{,}000$ 且 $25d \\leqslant k \\leqslant n^2$ 时均可分, 不要求 $d \\mid k$.",
+    "brief_en": "Dissectible for $2d \\leqslant k \\leqslant n^2$ when $d \\geqslant 1{,}500{,}000$, or $25d \\leqslant k \\leqslant n^2$ when $d \\geqslant 1{,}000{,}000$, without requiring $d \\mid k$.",
+    "statement_zh": "设 $n \\geqslant 4{,}500{,}000$, 且 $d \\mid n$ 至少有两个不同素因子. 若 $d \\geqslant 1{,}500{,}000$ 且 $2d \\leqslant k \\leqslant n^2$, 或 $d \\geqslant 1{,}000{,}000$ 且 $25d \\leqslant k \\leqslant n^2$, 则正 $n$ 边形可分成 $k$ 个全等部分, 其中不要求 $d \\mid k$.",
+    "statement_en": "Let $n \\geqslant 4{,}500{,}000$, and let $d \\mid n$ have at least two distinct prime factors. If $d \\geqslant 1{,}500{,}000$ with $2d \\leqslant k \\leqslant n^2$, or $d \\geqslant 1{,}000{,}000$ with $25d \\leqslant k \\leqslant n^2$, then the regular $n$-gon can be dissected into $k$ congruent pieces, without requiring $d \\mid k$.",
+    "method_zh": "下端 $2d$ 来自 Libra 定理 13, 该定理在 $n$ 与 $d$ 充分大时将上端推至 $n + n^3/16$. 此处给出与上端 $n^2$ 相配的显式门槛.",
+    "method_en": "The lower endpoint $2d$ comes from Theorem 13 of Libra, which reaches $n + n^3/16$ for sufficiently large $n$ and $d$. Here the explicit thresholds are calibrated for the upper endpoint $n^2$.",
+    "formalization_note_zh": "此区间界目前仅有若干辅助引理完成了 Lean 证明, 整体定理尚未完整形式化.",
+    "formalization_note_en": "Only several supporting lemmas for this interval bound currently have Lean proofs, and the full theorem is not yet formalized."
+  }
+]

@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "cutoff_date": "2026-12-28",
+  "default_lang": "en",
+  "repository_url": "https://github.com/dtq1997/polygon-dissection",
+  "site_title": {
+    "en": "Congruent Dissections of Regular Polygons",
+    "zh": "正多边形的全等分割"
+  },
+  "site_subtitle": {
+    "en": "Constructions, Infinite Families, Existence Proofs, and Obstructions",
+    "zh": "具体构造, 无穷族, 存在性证明与不可能性结果"
+  },
+  "problem_statement": {
+    "zh": "正 $n$ 边形能否分成 $k$ 个全等部分? 每份可以不连通, 也可以有孔, 但所有分支必须一起移动, 允许整体翻面.",
+    "en": "Can a regular $n$-gon be cut into $k$ congruent parts? A part may be disconnected or have holes. All its components must move together, and the whole part may be reflected."
+  },
+  "scope_notice": {
+    "zh": "未公开的本地证明单列. 只有局部排除时, 总表仍保留问号.",
+    "en": "Unpublished arguments are marked separately. Restricted obstructions leave the general case open."
+  },
+  "existence_levels": [
+    {
+      "level": "Lv.0",
+      "name_en": "Reported",
+      "name_zh": "未公开证明",
+      "desc_en": "A result has been reported without a public complete proof. This includes local manuscripts, whose review status is given individually.",
+      "desc_zh": "尚无公开的完整证明. 含本地研究稿, 各条注明已复核到哪一步."
+    },
+    {
+      "level": "Lv.1",
+      "name_en": "AI proof draft",
+      "name_zh": "公开证明稿",
+      "desc_en": "A complete AI-generated or AI-assisted proof manuscript (possibly with finite computational checks) is publicly posted, but lacks a complete formalization of the full geometric theorem.",
+      "desc_zh": "已公开由 AI 直接生成或主导撰写的完整证明稿 (可附带有限计算核验数据), 但尚未完成覆盖原始几何命题的完整形式化证明."
+    },
+    {
+      "level": "Lv.2",
+      "name_en": "Formalized proof",
+      "name_zh": "形式化证明",
+      "desc_en": "A complete machine-checked formalization (e.g., Lean 4 with standard axioms only) covering the original geometric statement itself, not merely arithmetic corollaries or partial lemmas.",
+      "desc_zh": "已完成覆盖原始几何命题本身的完整形式化证明 (例如仅使用标准公理的 Lean 4 证明), 不接受仅形式化算术推论, 局部引理或留有未证假设的版本."
+    },
+    {
+      "level": "Lv.3",
+      "name_en": "Formalized & expository",
+      "name_zh": "形式化与可读证明",
+      "desc_en": "Combines a complete formalization of the geometric theorem with a natural, self-contained, human-readable mathematical exposition suitable for independent reading and publication.",
+      "desc_zh": "在完整形式化证明的基础上, 进一步整理出自然, 清晰, 独立可读的人类数学证明."
+    }
+  ],
+  "traditional_tracks": [
+    {
+      "id": "elementary",
+      "name_en": "Elementary / Classical Construction",
+      "name_zh": "常规构造与直接细分",
+      "desc_en": "Standard geometric decompositions (radial sectors, rhombus tilings, parallel strips, and self-similar subdivisions).",
+      "desc_zh": "径向扇区合并, 菱形剖分, 平行条带与自相似细分等经典初等构造."
+    },
+    {
+      "id": "peer_reviewed",
+      "name_en": "Peer-Reviewed Publication",
+      "name_zh": "同行评审学术发表",
+      "desc_en": "Traditional human-authored results published in refereed mathematical journals or established periodicals.",
+      "desc_zh": "发表于同行评审数学期刊或正式数学刊物的传统人类独立成果."
+    },
+    {
+      "id": "human_preprint",
+      "name_en": "Human Preprint / Public Note",
+      "name_zh": "人类作者预印本或公开手稿",
+      "desc_en": "Human-authored preprints (e.g., arXiv) or curated recreational mathematics collections awaiting or independent of formal journal refereeing.",
+      "desc_zh": "由人类数学家或研究者撰写的预印本 (如 arXiv) 与公开研究汇编."
+    }
+  ],
+  "problem_definition": {
+    "zh": "取整数 $n\\geqslant3,\\ k\\geqslant1$. 每份是有限个有内部的闭多边形的并. 各份内部两两不交, 并集恰为整个正多边形. 存在同一原型, 对每份只施行一次平面保距变换就能得到它.",
+    "en": "For integers $n\\geqslant3,\\ k\\geqslant1$, each part is a finite union of closed polygons with nonempty interior. The parts have pairwise disjoint interiors and cover the regular polygon exactly. Each part is the image of one prototype by one plane isometry."
+  }
+}

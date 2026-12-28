@@ -1,0 +1,388 @@
+{
+  "general_problems": [
+    {
+      "id": "op-characterization",
+      "title_en": "Noncoprime Conjecture and Complete Characterization",
+      "title_zh": "不互素猜想与可分配对的完整刻画",
+      "statement_en": "Which pairs $(n, k)$ admit a congruent dissection? Does $\\gcd(n, k) > 1$ always suffice?",
+      "statement_zh": "哪些正整数对 $(n, k)$ 可分? 条件 $\\gcd(n, k) > 1$ 是否已经充分?",
+      "known_en": "Every pair $(n, k)$ with $k \\mid 4n$ or $n \\mid 2k$ is attainable, and asymptotic density-one results cover fixed ratio intervals $c \\leqslant k/n \\leqslant C$ on a set of rows $n$ of natural density $1$. Exceptional rows still contain open pairs.",
+      "known_zh": "满足 $k \\mid 4n$ 或 $n \\mid 2k$ 的配对均已解决, 渐近结果在自然密度为 $1$ 的边数集合上覆盖任意固定比值区间 $c \\leqslant k/n \\leqslant C$, 但例外行中仍有未决配对.",
+      "related_cells": [
+        [
+          3,
+          7
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          10,
+          9
+        ]
+      ]
+    },
+    {
+      "id": "op-scale",
+      "title_en": "Uniform Scaling Thresholds",
+      "title_zh": "同时缩放的统一门槛",
+      "statement_en": "Denote by $A(k)$ the least positive integer such that $(nt, kt)$ is attainable for all integers $n \\geqslant 1$ and $t \\geqslant A(k)$ with $nt \\geqslant 3$. Does $A(3) = 2$ hold? The noncoprime conjecture is equivalent to $A(k) \\leqslant 2$ for every $k$.",
+      "statement_zh": "记 $A(k)$ 为最小正整数, 使得对任意满足 $t \\geqslant A(k)$ 与 $nt \\geqslant 3$ 的正整数 $n, t$, 正 $nt$ 边形均可 $kt$ 等分. 是否 $A(3) = 2$? 不互素猜想等价于对一切 $k$ 有 $A(k) \\leqslant 2$.",
+      "known_en": "Currently $A(1) = A(2) = A(4) = 1$ and $2 \\leqslant A(3) \\leqslant 20000$. Explicit upper bounds for general $k \\geqslant 3$ follow from the uniform scaling theorem.",
+      "known_zh": "目前已知 $A(1) = A(2) = A(4) = 1$ 且 $2 \\leqslant A(3) \\leqslant 20000$, 一般 $k \\geqslant 3$ 的显式上界见统一缩放定理.",
+      "related_cells": [
+        [
+          6,
+          9
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          10,
+          6
+        ],
+        [
+          15,
+          9
+        ]
+      ]
+    },
+    {
+      "id": "op-decidability",
+      "title_en": "Decidability",
+      "title_zh": "一般可判定性",
+      "statement_en": "Is there an algorithm that decides, given integers $n \\geqslant 3$ and $k \\geqslant 1$, whether a regular $n$-gon can be dissected into $k$ congruent polygonal parts? Equivalently, does there exist a computable upper bound $T(n, k)$ on the minimum number of triangles per part whenever a dissection exists?",
+      "statement_zh": "是否存在算法判定任意给定的整数 $n \\geqslant 3$ 与 $k \\geqslant 1$ 能否实现全等分割? 这等价于问, 每当分割存在时, 每份所需最少三角形数是否存在可计算上界 $T(n, k)$?",
+      "known_en": "Open in general. Even for small pairs such as $(3, 7)$ and $(5, 6)$, no general finiteness bound on the number of pieces or rotation angles is known.",
+      "known_zh": "一般情形仍未解决. 即便对 $(3, 7)$ 与 $(5, 6)$ 等小参数, 仍无关于块数或转角的先验有限界.",
+      "related_cells": [
+        [
+          3,
+          7
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          7,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "op-connectivity",
+      "title_en": "Connected and Simply Connected Dissections",
+      "title_zh": "连通与单连通分割",
+      "statement_en": "For which $(n, k)$ does a non-elementary dissection exist in which every part is path-connected, interior-connected, or simply connected? In particular, Patrakeev's 2017 question remains open: can an equilateral triangle be dissected into $5$ congruent connected open sets?",
+      "statement_zh": "对哪些 $(n, k)$ 存在每份道路连通, 内部连通或单连通的非平凡分割? 特别地, Patrakeev 在 2017 年提出的问题仍未解决: 正三角形能否划分为 5 个全等的连通开集?",
+      "known_en": "Path-connected constructions are known for $(5, 4)$, $(10, 8)$, and $(12, 16)$, and simply connected non-elementary tilings exist for $(6, ts^2)$ and Kuyanov's odd-glide families. No connected interior-disjoint dissection of the triangle into $5$ parts is known.",
+      "known_zh": "已知 $(5, 4), (10, 8), (12, 16)$ 存在道路连通构造, $(6, ts^2)$ 与 Kuyanov 奇数滑移反射族存在单连通非平凡铺砌, 但正三角形的 5 个连通开集分割仍未知.",
+      "related_cells": [
+        [
+          3,
+          5
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          25
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          12,
+          16
+        ]
+      ]
+    },
+    {
+      "id": "op-small-k",
+      "title_en": "Small Values of $k$",
+      "title_zh": "小份数的分类",
+      "statement_en": "Which regular $n$-gons admit dissections into $k = 5$, $6$, or $7$ congruent parts? Beyond $n = 3$, can any odd $n$ not divisible by $5$ be dissected into $5$ parts? Can a regular pentagon be divided into $6$ parts, or an equilateral triangle into $7$?",
+      "statement_zh": "哪些正 $n$ 边形能作 5 等分, 6 等分或 7 等分? 除 $n = 3$ 外, 是否存在不被 5 整除的奇数边正多边形能五等分? 正五边形能否六等分, 正三角形能否七等分?",
+      "known_en": "Trisection ($k = 3$) is completely classified, and $k = 4$ is possible for all $n \\geqslant 3$. For $k = 5$, $(3, 5)$ and $(6, 5)$ are known while $(7, 5)$ has an unformalized impossibility manuscript.",
+      "known_zh": "三等分已完全分类, 四等分对一切 $n \\geqslant 3$ 均成立. 五等分已知 $(3, 5)$ 与 $(6, 5)$, 正七边形五等分已有未形式化的不可分论证稿.",
+      "related_cells": [
+        [
+          3,
+          7
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          9,
+          5
+        ],
+        [
+          11,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "op-complexity-explicit",
+      "title_en": "Minimal Complexity and Explicit Constructions",
+      "title_zh": "最小复杂度与显式构造",
+      "statement_en": "When a dissection exists, what are the minimum numbers of closed components or simple polygons per part for benchmark pairs such as $(5, 4)$, $(7, 4)$, $(8, 6)$, $(10, 8)$, and $(12, 9)$? Can the non-constructive four-part proof for odd $n \\geqslant 11$ be made explicit with low complexity?",
+      "statement_zh": "当分割存在时, $(5, 4), (7, 4), (8, 6), (10, 8), (12, 9)$ 等情形每份最少需要多少个闭连通分支或简单多边形? 奇数 $n \\geqslant 11$ 的非构造四等分证明能否显式化并降低复杂度?",
+      "known_en": "For $(9, 27)$ tiled by simple equilateral polygons, seven vertices is the exact minimum, attained by the equilateral heptagon construction. For $(10, 8)$, explicit constructions trade off piece count against vertex-connectedness.",
+      "known_zh": "在正九边形 27 等分的简单等边多边形铺砌中, 七个角是精确下界并由等边七边形方案达到. 正十边形八等分则在块数极简与顶点连通之间呈现不同方案.",
+      "related_cells": [
+        [
+          5,
+          4
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          11,
+          4
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          12,
+          9
+        ]
+      ]
+    }
+  ],
+  "landmark_open_cases": [
+    {
+      "n": 3,
+      "k": 7,
+      "status_en": "Flagship open problem since Patrakeev (2016) & Kvantik (2020)",
+      "status_zh": "正三角形最小未决份数",
+      "progress_en": "Beeson (2018) and Laczkovich (2020) rule out 7 congruent triangles. Unreviewed proof drafts (yingqi-z20) rule out orientation-preserving placements (any real angle) and side-direction-preserving relative motions, and show any prototype must have trivial self-isometry group. The triangle can be divided into 21 parts. Direct analysis rules out grouping triples in two particular 21-part constructions.",
+      "progress_zh": "Beeson 与 Laczkovich 排除了 7 个全等三角形的剖分. yingqi-z20 的公开证明稿在保向任意实角及保持三边无向方向集合两类限制下给出排除论证, 并指出原型必无非平凡自等距. 正三角形可以分成 21 份. 已有分析排除了把两种特定的 21 等分直接三三合并成七份.",
+      "missing_en": "Arbitrary reflections with tilted mirror axes (including 3 remaining types in order-6 groups and general orientation groups).",
+      "missing_zh": "允许任意角度镜轴的反射放置尚未排除.",
+      "sources": [
+        {
+          "label_en": "Kvantik 2020-08",
+          "label_zh": "Kvantik 2020-08",
+          "url": "https://kvantik.com/issue/pdf/2020-08.pdf#page=30"
+        },
+        {
+          "label_en": "yingqi-z20 (triangle7/)",
+          "label_zh": "yingqi-z20 (triangle7/)",
+          "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/main/triangle7/%E4%BA%A4%E6%8E%A5.md"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "k": 6,
+      "status_en": "Smallest open case for the regular pentagon (Alexandersson MO 2016 asked connected version)",
+      "status_zh": "正五边形最小未决份数, Alexandersson 于 2016 年在 MathOverflow 提出其连通版本",
+      "progress_en": "Known angle bounds restrict relative rotations of like-oriented copies use at most one independent angle modulo rational turns.",
+      "progress_zh": "相对转角界将同向放置之间的相对转角限制到至多一个独立角度, 其中忽略整圈的有理倍数.",
+      "missing_en": "Neither finite rotation groups nor the remaining single-angle case have been fully excluded.",
+      "missing_zh": "有限转角群与仍含一个独立角度的情形都未排尽.",
+      "sources": [
+        {
+          "label_en": "MathOverflow #253494",
+          "label_zh": "MathOverflow #253494",
+          "url": "https://mathoverflow.net/questions/253494"
+        },
+        {
+          "label_en": "yingqi-z20 (pent6/)",
+          "label_zh": "yingqi-z20 (pent6/)",
+          "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/main/pent6/README.md"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "k": 11,
+      "status_en": "Smallest open case for the regular hexagon (Kvantik 2025 No. 5)",
+      "status_zh": "正六边形最小未决份数 (Kvantik 2025 年第 5 期公开提问)",
+      "progress_en": "Excluded in 3-parallelogram, restricted triangular-lattice, and bent-strip models (yingqi-z20, public draft). Note $(6, 121) = (6, 11^2)$ is realized by connected concave hexagons.",
+      "progress_zh": "yingqi-z20 的公开证明稿排除了三平行四边形模型及若干三角格与折带模型. 注: $(6, 121) = (6, 11^2)$ 已有单连通凹六边形铺砌.",
+      "missing_en": "General disconnected polygonal unions under arbitrary planar isometries (beyond lattice grids).",
+      "missing_zh": "超出三角格的一般多边形并与任意实平移旋转放置.",
+      "sources": [
+        {
+          "label_en": "Kvantik 2025-05",
+          "label_zh": "Kvantik 2025-05",
+          "url": "https://kvantik.com/issue/pdf/2025-05.pdf#page=11"
+        },
+        {
+          "label_en": "yingqi-z20 (hexagon/)",
+          "label_zh": "yingqi-z20 (hexagon/)",
+          "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/main/hexagon/README.md"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "k": 13,
+      "status_en": "Second smallest open case for the regular hexagon (Kvantik 2025 No. 5)",
+      "status_zh": "正六边形次小未决份数 (Kvantik 2025 年第 5 期公开提问)",
+      "progress_en": "Same restricted model exclusions as $(6, 11)$; $(6, 169) = (6, 13^2)$ is realized by connected concave hexagons.",
+      "progress_zh": "与 $(6, 11)$ 同样排除了若干受限模型, 而 $(6, 169) = (6, 13^2)$ 已有凹六边形铺砌.",
+      "missing_en": "General disconnected polygonal unions under arbitrary planar isometries.",
+      "missing_zh": "一般多边形并与任意平面等距变换放置.",
+      "sources": [
+        {
+          "label_en": "Kvantik 2025-05",
+          "label_zh": "Kvantik 2025-05",
+          "url": "https://kvantik.com/issue/pdf/2025-05.pdf#page=11"
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "k": 5,
+      "status_en": "Smallest even-sided polygon open at $k = 5$",
+      "status_zh": "偶数边形在 $k = 5$ 处的最小未决情形",
+      "progress_en": "No published construction or impossibility proof yet (unlike $(6, 5)$ solved by Kuyanov on the triangular lattice).",
+      "progress_zh": "尚无公开构造或不可能证明 (不同于正六边形可借助三角格求得 $(6, 5)$).",
+      "missing_en": "Both general construction methods and obstruction analysis for $k = 5, n = 8$.",
+      "missing_zh": "针对 $(8, 5)$ 的一般构造路线或障碍分析.",
+      "sources": []
+    },
+    {
+      "n": 8,
+      "k": 10,
+      "status_en": "Smallest open even $k$ for the regular octagon",
+      "status_zh": "正八边形最小未决偶数份数",
+      "progress_en": "yingqi-z20 (public draft) found signed integer relations and lattice matching criteria for shifted-mirror and $6+4$ rotation models.",
+      "progress_zh": "yingqi-z20 (公开稿) 在错位镜像与六转四像模型中求得带符号整数解与格上匹配判据.",
+      "missing_en": "Simultaneous 0–1 polygonal regions satisfying all cells or a general obstruction.",
+      "missing_zh": "同时满足全部胞腔的零一多边形区域, 或一般朝向群上的不可能性证明.",
+      "sources": [
+        {
+          "label_en": "yingqi-z20 (octagon/)",
+          "label_zh": "yingqi-z20 (octagon/)",
+          "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/main/octagon/README.md"
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "k": 5,
+      "status_en": "Next prime polygon at $k = 5$ after $(7, 5)$",
+      "status_zh": "$(7, 5)$ 之后的下一个素数边形五等分",
+      "progress_en": "Libra reduces the remaining placements to a reflected pair with one part touching four or five consecutive vertices.",
+      "progress_zh": "Libra 已把剩余摆法归约到一对镜像, 其中一份接触四个或五个连续顶点.",
+      "missing_en": "Resolve the two remaining mixed-orientation cases.",
+      "missing_zh": "仍需处理这两类混合取向的摆法.",
+      "sources": [
+        {
+          "label_en": "yingqi-z20 (five/)",
+          "label_zh": "yingqi-z20 (five/)",
+          "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/main/five/README.md"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "k": 16,
+      "status_en": "Open even-part case for the regular decagon",
+      "status_zh": "正十边形未决偶数份数",
+      "progress_en": "Ruled out inside a specific sector model (yingqi-z20, public draft).",
+      "progress_zh": "yingqi-z20 (公开稿) 在特定扇区模型内排除.",
+      "missing_en": "General placements outside the sector ansatz.",
+      "missing_zh": "该扇区模型以外的一般放置.",
+      "sources": [
+        {
+          "label_en": "yingqi-z20 (even6/sector16/)",
+          "label_zh": "yingqi-z20 (even6/sector16/)",
+          "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/main/even6/sector16/README.md"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "k": 6,
+      "status_en": "Open $k = 6$ case for the regular heptagon",
+      "status_zh": "正七边形六等分未决情形",
+      "progress_en": "Several concentric angles excluded; diameter shortening and mixed orientations required (yingqi-z20, public draft).",
+      "progress_zh": "已排除一批共心角度, 需缩短直径并混用定向 (yingqi-z20, 公开稿).",
+      "missing_en": "General non-concentric angles and translations.",
+      "missing_zh": "一般非共心转角与平移.",
+      "sources": [
+        {
+          "label_en": "yingqi-z20 (pent6/)",
+          "label_zh": "yingqi-z20 (pent6/)",
+          "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/main/pent6/README.md"
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "k": 6,
+      "status_en": "First open even-sided case for six parts",
+      "status_zh": "偶数边形六等分的首个未决例子",
+      "progress_en": "Straight-edge local building blocks and restricted motion obstructions analyzed (yingqi-z20, public draft).",
+      "progress_zh": "已分析直边局部构件与特定运动限制 (yingqi-z20, 公开稿).",
+      "missing_en": "A construction for every even polygon would settle the scale-two case of $A(3)$.",
+      "missing_zh": "所有偶数边形的六等分对应 $A(3)$ 中 $t=2$ 这一层, 其余尺度还需另证.",
+      "sources": [
+        {
+          "label_en": "yingqi-z20 (even6/strip.md)",
+          "label_zh": "yingqi-z20 (even6/strip.md)",
+          "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/main/even6/strip.md"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "k": 37,
+      "status_en": "Off-table hexagon prime candidate",
+      "status_zh": "表外正六边形素数候选",
+      "progress_en": "Reduced to strict positive real flow on a specific candidate graph (yingqi-z20, public draft).",
+      "progress_zh": "已归约至一张指定候选图上的严格正实流条件 (yingqi-z20, 公开稿).",
+      "missing_en": "Existence of a strictly positive real flow certificate.",
+      "missing_zh": "仍缺严格正实流数据.",
+      "sources": [
+        {
+          "label_en": "yingqi-z20 (hexagon/ring37.zh.md)",
+          "label_zh": "yingqi-z20 (hexagon/ring37.zh.md)",
+          "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/main/hexagon/ring37.zh.md"
+        }
+      ]
+    }
+  ]
+}

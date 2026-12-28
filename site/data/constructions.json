@@ -1,0 +1,2756 @@
+[
+  {
+    "id": "triangle-5-patrakeev",
+    "n": 3,
+    "k": 5,
+    "featured": true,
+    "title_en": "Equilateral Triangle in 5 Congruent Parts",
+    "title_zh": "正三角形五等分",
+    "contributors": [
+      "patrakeev"
+    ],
+    "contribution_type": "first_discovery",
+    "date": "2016-05",
+    "sources": [
+      {
+        "label_en": "Kvantik 2016 No. 5, p. 7",
+        "label_zh": "Kvantik 2016 年第 5 期第 7 页",
+        "url": "https://kvantik.com/issue/pdf/2016-05.pdf#page=9"
+      },
+      {
+        "label_en": "Amer. Math. Monthly 124 (2017), 547",
+        "label_zh": "Amer. Math. Monthly 124 (2017), 547",
+        "url": "https://doi.org/10.4169/amer.math.monthly.124.6.547"
+      }
+    ],
+    "license_note_en": "Local interactive redrawing of Patrakeev's published Kvantik 2016 dissection in its original five-color print palette.",
+    "license_note_zh": "依据 Patrakeev 在 Kvantik 2016 发表的构造重绘, 保留原刊五色配色.",
+    "topology": {
+      "closed_components": 2,
+      "edge_components": 6,
+      "raw_cells": 30,
+      "vertices": 21,
+      "connected": false,
+      "path_connected": false,
+      "simply_connected": false,
+      "orientation_preserving": false
+    },
+    "verification": {
+      "status": "published",
+      "badge_en": "Peer-Reviewed · Exact Lattice",
+      "badge_zh": "同行评审 · 精确三角格",
+      "details_en": "Published in The American Mathematical Monthly (2017). Each part is a union of 30 right triangles ($30^\\circ$-$60^\\circ$-$90^\\circ$) on the $5 \\times 5$ median-subdivided equilateral triangle lattice, merging into 6 edge-connected polygons and 2 closed components.",
+      "details_zh": "正式发表于 The American Mathematical Monthly (2017). 每份由 $5 \\times 5$ 中线细分的正三角形网格上的 30 个 $30^\\circ$-$60^\\circ$-$90^\\circ$ 直角三角形拼成, 归并后为 6 个共边多边形与 2 个闭连通分支.",
+      "algebraic_field": "$\\mathbb{Q}(\\sqrt{3})$"
+    },
+    "principle_en": "Subdivide an equilateral triangle of side $5$ into $25$ unit triangles and bisect each unit triangle by its medians into $6$ congruent $30^\\circ$-$60^\\circ$-$90^\\circ$ triangles ($150$ cells total). Five congruent 30-cell parts cover the triangle via one reflection, one translation, and two $120^\\circ$/$240^\\circ$ rotations with shifts.",
+    "principle_zh": "将边长为 5 的正三角形细分为 25 个单位正三角形, 再沿中线将每个单位正三角形分成 6 个 $30^\\circ$-$60^\\circ$-$90^\\circ$ 直角三角形, 共 150 块. 取每份 30 块, 经 1 次轴反射, 1 次平移与 2 次带平移的 $120^\\circ$/$240^\\circ$ 旋转即可恰好覆盖整个正三角形.",
+    "motions_latex": "\\{z,\\; -\\bar{z},\\; z+v_1,\\; \\omega z+v_2,\\; \\omega^2 z+v_3\\},\\quad \\omega = \\mathrm{e}^{2\\pi\\mathrm{i}/3}",
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/triangle-5-patrakeev.json"
+    }
+  },
+  {
+    "id": "pentagon-4-kermanx",
+    "n": 5,
+    "k": 4,
+    "featured": true,
+    "title_en": "Regular Pentagon in 4 Parts · Path-Connected, 175 Triangles",
+    "title_zh": "正五边形四等分 · 道路连通, 175 个三角形",
+    "contributors": [
+      "kermanx"
+    ],
+    "contribution_type": "connected_upgrade",
+    "date": "2026-12-23",
+    "sources": [
+      {
+        "label_en": "kermanx/regular-polygon-dissections",
+        "label_zh": "kermanx/regular-polygon-dissections",
+        "url": "https://github.com/kermanx/regular-polygon-dissections"
+      },
+      {
+        "label_en": "Verification & Metrics (VALIDATION.md)",
+        "label_zh": "核验与指标说明 (VALIDATION.md)",
+        "url": "https://github.com/kermanx/regular-polygon-dissections/blob/main/VALIDATION.md"
+      },
+      {
+        "label_en": "Original SVG Figure",
+        "label_zh": "作者原始矢量图",
+        "url": "https://github.com/kermanx/regular-polygon-dissections/blob/main/figures/Pentagon.svg"
+      }
+    ],
+    "license_note_en": "Local interactive redrawing from kermanx's published exact coordinates; original repository and SVG linked above.",
+    "license_note_zh": "依据 kermanx 公开的精确坐标重绘, 原图与原始数据见来源链接.",
+    "topology": {
+      "closed_components": 1,
+      "edge_components": 91,
+      "raw_cells": 175,
+      "vertices": 403,
+      "connected": true,
+      "path_connected": true,
+      "simply_connected": false,
+      "orientation_preserving": false
+    },
+    "verification": {
+      "status": "lean_verified",
+      "badge_en": "Lean 4 + 6 Kernels · Path-Connected",
+      "badge_zh": "Lean 4 与六内核复验 · 道路连通",
+      "details_en": "Formally proved in Lean 4.36.0 (`pentagon_connected`) using only standard axioms and independently replayed by six kernels (`con-leche`, `con-ron`, `nanoda_bin`, `leanchecker`, `leanchecker-paranoid`, `lean4lean`). Every pair of points in a part is joined by a polygonal path of at most 44 segments (paths may cross shared vertices).",
+      "details_zh": "在 Lean 4.36.0 中以标准公理形式化证明 (`pentagon_connected`), 并经六个独立内核复验. 同份内任意两点间存在不超过 44 段的折线路径, 允许经顶点接触通过.",
+      "algebraic_field": "$\\mathbb{Q}(\\sqrt{5})$"
+    },
+    "principle_en": "Starts from the four rigid motions and coordinate baseline of the (5, 4) cyclotomic construction, then reroutes triangle chains through shared vertices to fuse all 91 interior components into a single path-connected closed part of 175 triangles.",
+    "principle_zh": "沿用 (5, 4) 分圆坐标网格与四个等距变换, 通过三角形链在顶点处逐段接通, 将 91 个内部连通块融合为 1 个由 175 个三角形组成的道路连通闭区域.",
+    "motions_latex": "\\text{4-motion group: } \\{P,\\, G(P),\\, S(P),\\, S(G(P))\\}",
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/pentagon-4-kermanx.json"
+    }
+  },
+  {
+    "id": "pentagon-4-dtq",
+    "n": 5,
+    "k": 4,
+    "featured": true,
+    "title_en": "Regular Pentagon in 4 Parts · Lean-Verified",
+    "title_zh": "正五边形四等分 · Lean 形式化",
+    "contributors": [
+      "polygon-dissection-repo"
+    ],
+    "contribution_type": "construction",
+    "date": "2026-12-22",
+    "sources": [
+      {
+        "label_en": "Pentagon.lean (GitHub)",
+        "label_zh": "Pentagon.lean (GitHub)",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/Pentagon.lean"
+      },
+      {
+        "label_en": "Chaoli Thread #12478",
+        "label_zh": "超理论坛 #12478",
+        "url": "https://chaoli.club/index.php/12478"
+      }
+    ],
+    "license_note_en": "Apache-2.0 (open repository).",
+    "license_note_zh": "Apache-2.0 许可.",
+    "topology": {
+      "closed_components": 14,
+      "edge_components": 27,
+      "raw_cells": 62,
+      "vertices": 151,
+      "connected": false,
+      "path_connected": false,
+      "simply_connected": false,
+      "orientation_preserving": false
+    },
+    "verification": {
+      "status": "lean_verified",
+      "badge_en": "Lean 4 Verified · Exact Q(τ)",
+      "badge_zh": "Lean 4 形式化核验 · 精确坐标",
+      "details_en": "Kernel-checked in Lean 4 via a unified triangle-leaf BSP certificate (`Pentagon/Data.lean`, `sorry`-free) and independently verified in Python using exact integer arithmetic over $\\mathbb{Q}(\\tau)$ with denominator $8$.",
+      "details_zh": "在 Lean 4 内核中以三角叶 BSP 完整形式化验证 (`Pentagon/Data.lean`, 无 `sorry`), 并附 $\\mathbb{Q}(\\tau)$ 分母 8 网格上的精确整数核验脚本.",
+      "algebraic_field": "$\\mathbb{Q}(\\tau),\\; \\tau = \\frac{\\sqrt{5}-1}{2}$"
+    },
+    "principle_en": "Fixes four rigid motions generated by a $144^\\circ$ rotation about $A = (1+\\zeta^2)/4$ and reflection across the vertical symmetry axis. Sixty-two convex cells in the $1/8$ cyclotomic grid merge into 27 edge-connected polygons (14 closed components) forming a prototype whose four images partition the regular pentagon.",
+    "principle_zh": "固定由绕点 $A = (1+\\zeta^2)/4$ 旋转 $144^\\circ$ 与沿竖直对称轴反射生成的四个等距变换, 在分母为 8 的分圆整数网格上取 62 个凸多边形, 共边归并为 27 个简单多边形与 14 个闭连通分支, 其四个刚体像无缝覆盖正五边形.",
+    "motions_latex": "G(z) = \\zeta^2 z + \\frac{1-\\zeta^4}{4},\\quad S(z)=\\bar{z},\\quad \\{P,\\, G(P),\\, S(P),\\, S(G(P))\\}",
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/pentagon-4-dtq.json"
+    }
+  },
+  {
+    "id": "hexagon-7-kuyanov",
+    "n": 6,
+    "k": 7,
+    "featured": true,
+    "title_en": "Regular Hexagon in 7 Congruent Parts",
+    "title_zh": "正六边形七等分",
+    "contributors": [
+      "kuyanov"
+    ],
+    "contribution_type": "first_discovery",
+    "date": "2024",
+    "sources": [
+      {
+        "label_en": "mathpuz-solver (GitHub, 2024)",
+        "label_zh": "mathpuz-solver (GitHub, 2024)",
+        "url": "https://github.com/kuyanov/mathpuz-solver/tree/main/shape-dividing"
+      },
+      {
+        "label_en": "Kvantik 2025 No. 5, pp. 8–9",
+        "label_zh": "Kvantik 2025 年第 5 期第 8–9 页",
+        "url": "https://kvantik.com/issue/pdf/2025-05.pdf#page=11"
+      }
+    ],
+    "license_note_en": "Apache-2.0 vector redrawing of Kuyanov's published Kvantik figure.",
+    "license_note_zh": "Apache-2.0 矢量重绘, 依据 Kvantik 已发表图样的重绘.",
+    "topology": {
+      "closed_components": 20,
+      "edge_components": 31,
+      "raw_cells": 42,
+      "vertices": 105,
+      "connected": false,
+      "path_connected": false,
+      "simply_connected": false,
+      "orientation_preserving": false
+    },
+    "verification": {
+      "status": "published",
+      "badge_en": "Published · SAT Exact Lattice",
+      "badge_zh": "公开发表 · SAT 精确格点",
+      "details_en": "Discovered via SAT solving on the $7 \\times 7$ triangular hexagon lattice (294 unit equilateral triangles total, 42 per part) and published in Kvantik (2025 No. 5). Merged into 31 edge-connected polygons and 20 closed components.",
+      "details_zh": "由 SAT 求解器在边长为 7 的正六边形三角格上求得, 共 294 个单位正三角形, 每份 42 个, 归并为 31 个共边多边形与 20 个闭集分支, 2025 年发表于 Kvantik.",
+      "algebraic_field": "$\\mathbb{Q}(\\sqrt{3})$"
+    },
+    "principle_en": "Encodes tile membership and rigid lattice symmetries on the $7 \\times 7$ triangular hexagon grid into a Boolean satisfiability instance. The seven congruent 42-triangle parts consist of three central $120^\\circ$-rotation images together with two translated/half-turned images and two shifted reflections.",
+    "principle_zh": "将边长为 7 的正六边形三角格上的归属与格点刚体变换编码为 SAT 问题求解. 7 个全等的 42 格区域由 3 个绕中心旋转 $120^\\circ$ 的像, 2 个带平移的恒等与半转像, 以及 2 个带平移的反射像组成.",
+    "motions_latex": "\\{z,\\, \\omega z,\\, \\omega^2 z,\\, z-u_2,\\, -z+u_2,\\, \\bar{z}-u_1,\\, -\\bar{z}+u_1\\}",
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/hexagon-7-kuyanov.json"
+    }
+  },
+  {
+    "id": "dodecagon-9-dtq",
+    "n": 12,
+    "k": 9,
+    "featured": true,
+    "title_en": "Regular Dodecagon in 9 Parts · 3 pieces per part",
+    "title_zh": "正十二边形九等分 · 每份 3 块",
+    "contributors": [
+      "polygon-dissection-repo"
+    ],
+    "contribution_type": "construction",
+    "date": "2026-12-24",
+    "sources": [
+      {
+        "label_en": "dodecagon/ (GitHub)",
+        "label_zh": "dodecagon/ (GitHub)",
+        "url": "https://github.com/dtq1997/polygon-dissection/tree/main/dodecagon"
+      }
+    ],
+    "license_note_en": "Apache-2.0 (open repository).",
+    "license_note_zh": "Apache-2.0 许可.",
+    "topology": {
+      "closed_components": 3,
+      "edge_components": 3,
+      "raw_cells": 3,
+      "vertices": 24,
+      "connected": false,
+      "path_connected": false,
+      "simply_connected": false,
+      "orientation_preserving": false
+    },
+    "verification": {
+      "status": "exact_symbolic",
+      "badge_en": "Exact Q(√3) · Endpoint Cancellation",
+      "badge_zh": "精确 Q(√3) · 端点抵消核验",
+      "details_en": "Verified by `dodecagon/verify.py` (Python standard library only) using exact $\\mathbb{Z}[\\sqrt{3}]$ arithmetic via oriented boundary endpoint cancellation and winding-number multiplicity.",
+      "details_zh": "由 `dodecagon/verify.py` 在 $\\mathbb{Z}[\\sqrt{3}]$ 中以有向边界端点抵消与绕数判据精确核验.",
+      "algebraic_field": "$\\mathbb{Q}(\\sqrt{3})$"
+    },
+    "principle_en": "Inside a regular dodecagon of inradius $6$, each part consists of 3 disjoint simple polygons, two nonagons and one hexagon, with 24 vertices in total. With $r = \\mathrm{e}^{\\mathrm{i}\\pi/6}$, rotating $Q$, $r^2\\bar{Q}$, and $r(Q+4)$ by $0^\\circ$, $120^\\circ$, and $240^\\circ$ yields all 9 congruent parts.",
+    "principle_zh": "在内切圆半径为 6 的正十二边形中, 每份由两个九边形和一个六边形共 3 个互不相交的简单多边形组成, 总计 24 个顶点. 记 $r = \\mathrm{e}^{\\mathrm{i}\\pi/6}$, 取基准三份 $Q, r^2\\bar{Q}$ 与 $r(Q+4)$, 再绕中心旋转 $0^\\circ, 120^\\circ, 240^\\circ$ 即得全部 9 份.",
+    "motions_latex": "r^{4t} Q,\\quad r^{4t+2}\\bar{Q},\\quad r^{4t+1}(Q+4),\\qquad t \\in \\{0, 1, 2\\},\\; r = \\mathrm{e}^{\\mathrm{i}\\pi/6}",
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/dodecagon-9-dtq.json"
+    }
+  },
+  {
+    "id": "pentagon-15-dtq",
+    "n": 5,
+    "k": 15,
+    "featured": true,
+    "title_en": "Regular Pentagon in 15 Parts · 4 pieces per part",
+    "title_zh": "正五边形 15 等分 · 每份 4 块",
+    "contributors": [
+      "polygon-dissection-repo"
+    ],
+    "contribution_type": "construction",
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "label_en": "pentagon-15/ & triple-sides/ (GitHub)",
+        "label_zh": "pentagon-15/ 与 triple-sides/ (GitHub)",
+        "url": "https://github.com/dtq1997/polygon-dissection/tree/main/triple-sides"
+      }
+    ],
+    "license_note_en": "Apache-2.0 (open repository).",
+    "license_note_zh": "Apache-2.0 许可.",
+    "topology": {
+      "closed_components": 4,
+      "edge_components": 4,
+      "raw_cells": 8,
+      "vertices": 21,
+      "connected": false,
+      "path_connected": false,
+      "simply_connected": false,
+      "orientation_preserving": false
+    },
+    "verification": {
+      "status": "exact_symbolic",
+      "badge_en": "Symbolic Laurent Ring + Exact Checker",
+      "badge_zh": "符号 Laurent 环 + 精确整数核验",
+      "details_en": "Both checked specifically by `pentagon-15/certificate.py` in $\\mathbb{Z}[\\mathrm{e}^{\\mathrm{i}\\pi/5}]$ and proved uniformly for all odd $n \\geqslant 5$ in `triple-sides/verify.py` via symbolic boundary jump cancellation.",
+      "details_zh": "除 `pentagon-15/certificate.py` 在 $\\mathbb{Z}[\\mathrm{e}^{\\mathrm{i}\\pi/5}]$ 中单独核验外, 还由 `triple-sides/verify.py` 在整数 Laurent 多项式环中对所有奇数 $n \\geqslant 5$ 统一符号证明.",
+      "algebraic_field": "$\\mathbb{Q}(\\mathrm{e}^{\\mathrm{i}\\pi/5})$"
+    },
+    "principle_en": "Lead representative of the odd $3n$-part family. A concentric regular decagon splits the pentagon into 20 leg-length-3 isosceles triangles and trapezoids; trisecting and sliding opposite halves along even-indexed radii merges 8 convex cells across 4 shared seams into 4 pairwise disjoint simple polygons (6, 4, 5, and 6 vertices).",
+    "principle_zh": "奇数 $3n$ 等分族的首个代表. 借助同心正十边形将正五边形分解为 20 个腰长为 3 的等腰三角形与等腰梯形, 将腰三等分并沿偶数号半径方向滑动拼合, 8 个凸单元合并为 4 个互不相交的简单多边形, 顶点数依次为 6, 4, 5, 6.",
+    "motions_latex": "r^{2j} Q,\\quad r^{2j}(Q+r^2),\\quad r^{2j-1}\\bar{Q},\\qquad 0 \\leqslant j < 5,\\; r = \\mathrm{e}^{\\mathrm{i}\\pi/5}",
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/pentagon-15-dtq.json"
+    }
+  },
+  {
+    "id": "octagon-6-dtq",
+    "n": 8,
+    "k": 6,
+    "featured": true,
+    "title_en": "Regular Octagon in 6 Congruent Parts",
+    "title_zh": "正八边形六等分",
+    "contributors": [
+      "polygon-dissection-repo"
+    ],
+    "contribution_type": "construction",
+    "date": "2026-12-25",
+    "sources": [
+      {
+        "label_en": "octagon/ (GitHub)",
+        "label_zh": "octagon/ (GitHub)",
+        "url": "https://github.com/dtq1997/polygon-dissection/tree/main/octagon"
+      }
+    ],
+    "license_note_en": "Apache-2.0 (open repository).",
+    "license_note_zh": "Apache-2.0 许可.",
+    "topology": {
+      "closed_components": 40,
+      "edge_components": 72,
+      "raw_cells": 74,
+      "vertices": 401,
+      "connected": false,
+      "path_connected": false,
+      "simply_connected": false,
+      "orientation_preserving": false
+    },
+    "verification": {
+      "status": "exact_symbolic",
+      "badge_en": "Exact Q(√2) · Endpoint Cancellation",
+      "badge_zh": "精确 Q(√2) · 端点抵消核验",
+      "details_en": "Verified by `octagon/verify.py` in exact $\\mathbb{Z}[\\sqrt{2}]$ integer arithmetic via oriented boundary cancellation and winding numbers.",
+      "details_zh": "由 `octagon/verify.py` 在 $\\mathbb{Z}[\\sqrt{2}]$ 中经有向边界端点抵消与绕数判据精确核验.",
+      "algebraic_field": "$\\mathbb{Q}(\\sqrt{2})$"
+    },
+    "principle_en": "Inside a regular octagon of inradius $6$, the prototype $Q$ consists of 74 simple polygons (72 interior connected components, 40 closed components). Together with $-Q$, $\\bar{Q}$, $-\\bar{Q}$, and two $45^\\circ$-rotated shifted copies $\\pm r(Q+2+2\\mathrm{i})$, the six copies tile the octagon exactly. This three-orbit design inspired 4454aa's general sector-board family.",
+    "principle_zh": "在内切圆半径为 6 的正八边形中, 原型 $Q$ 由 74 个简单多边形构成, 含 72 个内部分支与 40 个闭集分支. 取 $Q, -Q, \\bar{Q}, -\\bar{Q}$ 及旋转平移像 $\\pm r(Q+2+2\\mathrm{i})$ 共六份恰好铺满正八边形.",
+    "motions_latex": "\\pm Q,\\quad \\pm\\bar{Q},\\quad \\pm r(Q + 2 + 2\\mathrm{i}),\\qquad r = \\mathrm{e}^{\\mathrm{i}\\pi/4}",
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/octagon-6-dtq.json"
+    }
+  },
+  {
+    "id": "octagon-12-4454aa",
+    "n": 8,
+    "k": 12,
+    "featured": false,
+    "title_en": "Regular Octagon in 12 Parts · 38 pieces per part",
+    "title_zh": "正八边形 12 等分 · 每份 38 块",
+    "contributors": [
+      "4454aa"
+    ],
+    "contribution_type": "independent_discovery",
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "label_en": "4454aa/even-sided-regular-polygons-in-eight (octagon/)",
+        "label_zh": "4454aa 仓库 (octagon/)",
+        "url": "https://github.com/4454aa/even-sided-regular-polygons-in-eight/tree/main/octagon"
+      },
+      {
+        "label_en": "Original SVG Figure",
+        "label_zh": "作者原始矢量图",
+        "url": "https://github.com/4454aa/even-sided-regular-polygons-in-eight/blob/main/octagon/octagon12.svg"
+      }
+    ],
+    "license_note_en": "Local interactive redrawing from 4454aa's published exact coordinates; original repository and SVG linked above.",
+    "license_note_zh": "依据 4454aa 公开的精确坐标重绘, 原图与原始数据见来源链接.",
+    "topology": {
+      "closed_components": 29,
+      "edge_components": 38,
+      "raw_cells": 108,
+      "vertices": 140,
+      "connected": false,
+      "path_connected": false,
+      "simply_connected": false,
+      "orientation_preserving": true
+    },
+    "verification": {
+      "status": "exact_symbolic",
+      "badge_en": "Exact Integer Coordinate Checker",
+      "badge_zh": "精确整数坐标核验",
+      "details_en": "Verified by `octagon/verify.py` in the author's repository: all 1,296 elementary triangles ($12 \\times 108$) cover the octagon exactly once. Note that $(8, 12)$ is also covered by elementary rhombus decomposition ($12 = 3 \\times 4$), making this a distinct non-elementary board construction.",
+      "details_zh": "经 `octagon/verify.py` 精确核验, 1,296 个基本三角形恰覆盖正八边形一次.",
+      "algebraic_field": "$\\mathbb{Q}(\\sqrt{2})$"
+    },
+    "principle_en": "Explicit realization of 4454aa's $6m$-part construction for regular $4m$-gons ($m = 2$). Uses two triangular integer boards $D_9$ and $D_8$ tiled by 15 and 12 three-cell units respectively, assembling 108 elementary triangles (merging into 38 edge-connected components) moved by rotations, a reflection, and a uniform translation $z \\mapsto z + 1/9$. Because the prototype is mirror-symmetric, all 12 placements can also be realized by orientation-preserving rigid motions.",
+    "principle_zh": "正 $4m$ 边形 $6m$ 等分族在 $m = 2$ 时的显式实现. 基于整数三角棋盘 $D_9$ 与 $D_8$ 分别用 15 组和 12 组三格拼块铺砌, 每份含 108 个基本三角形, 共边归并为 38 个内部分支, 经旋转, 反射与平移 $z \\mapsto z + 1/9$ 铺满母图. 因原型轴对称, 全部 12 份亦可仅用保向等距映射实现.",
+    "motions_latex": "hP,\\; hSP,\\; hTP,\\quad h \\in \\langle r^2\\rangle,\\; S(z)=r\\bar{z},\\; T(z)=z+\\tfrac{1}{9}",
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/octagon-12-4454aa.json"
+    }
+  },
+  {
+    "id": "heptagon-4-dtq",
+    "n": 7,
+    "k": 4,
+    "featured": false,
+    "title_en": "Regular Heptagon in 4 Congruent Parts",
+    "title_zh": "正七边形四等分",
+    "contributors": [
+      "polygon-dissection-repo"
+    ],
+    "contribution_type": "construction",
+    "date": "2026-12-23",
+    "sources": [
+      {
+        "label_en": "heptagon/ (GitHub)",
+        "label_zh": "heptagon/ (GitHub)",
+        "url": "https://github.com/dtq1997/polygon-dissection/tree/main/heptagon"
+      }
+    ],
+    "license_note_en": "Apache-2.0 (open repository).",
+    "license_note_zh": "Apache-2.0 许可.",
+    "topology": {
+      "closed_components": null,
+      "edge_components": null,
+      "raw_cells": 16976,
+      "vertices": null,
+      "connected": false,
+      "path_connected": false,
+      "simply_connected": false,
+      "orientation_preserving": false
+    },
+    "verification": {
+      "status": "exact_symbolic",
+      "badge_en": "Exact Q(cos 2π/7) · Integer Checker",
+      "badge_zh": "精确分圆域整数核验",
+      "details_en": "Verified by `heptagon/verify.py` (Python standard library only, zero floating-point operations) in the cyclotomic ring $\\mathbb{Z}[\\mathrm{e}^{2\\pi\\mathrm{i}/7}]/8$ using oriented boundary cancellation and exact area equality.",
+      "details_zh": "由 `heptagon/verify.py` 在分圆环 $\\mathbb{Z}[\\mathrm{e}^{2\\pi\\mathrm{i}/7}]/8$ 中以无浮点精确整数运算完成有向边界抵消与面积核验.",
+      "algebraic_field": "$\\mathbb{Q}(\\mathrm{e}^{2\\pi\\mathrm{i}/7})$"
+    },
+    "principle_en": "Explicit realization of the universal four-part scheme for $n = 7$ using 16,976 strictly convex cells in the $1/8$ cyclotomic grid, mapped by $G(w) = \\zeta^3 w + (1 - \\zeta^6)/4$ and complex conjugation $S(w) = \\bar{w}$.",
+    "principle_zh": "普遍四等分方案在 $n = 7$ 处的显式实现, 在分母为 8 的分圆整数网格上给出 16,976 个严格凸胞腔, 经旋转平移 $G(w) = \\zeta^3 w + (1 - \\zeta^6)/4$ 与复共轭 $S(w) = \\bar{w}$ 生成全部 4 份.",
+    "motions_latex": "G(w) = \\zeta^3 w + \\frac{1-\\zeta^6}{4},\\quad S(w)=\\bar{w},\\qquad \\zeta = \\mathrm{e}^{2\\pi\\mathrm{i}/7}",
+    "viewer": {
+      "type": "svg",
+      "file": "assets/heptagon-4.svg"
+    }
+  },
+  {
+    "id": "nonagon-4-dtq",
+    "n": 9,
+    "k": 4,
+    "featured": false,
+    "title_en": "Regular Nonagon in 4 Congruent Parts",
+    "title_zh": "正九边形四等分",
+    "contributors": [
+      "polygon-dissection-repo"
+    ],
+    "contribution_type": "construction",
+    "date": "2026-12-23",
+    "sources": [
+      {
+        "label_en": "nonagon/ (GitHub)",
+        "label_zh": "nonagon/ (GitHub)",
+        "url": "https://github.com/dtq1997/polygon-dissection/tree/main/nonagon"
+      },
+      {
+        "label_en": "High-Res SVG (2.6 MB on GitHub)",
+        "label_zh": "高清矢量图 (GitHub, 2.6 MB)",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/nonagon/nonagon.en.svg"
+      }
+    ],
+    "license_note_en": "Apache-2.0 (open repository). High-resolution raster preview of all 131,637 cells; full 2.6 MB SVG and 9.8 MB coordinate table linked above.",
+    "license_note_zh": "Apache-2.0 许可. 完整矢量图与坐标表见来源链接.",
+    "topology": {
+      "closed_components": null,
+      "edge_components": null,
+      "raw_cells": 131637,
+      "vertices": null,
+      "connected": false,
+      "path_connected": false,
+      "simply_connected": false,
+      "orientation_preserving": false
+    },
+    "verification": {
+      "status": "exact_symbolic",
+      "badge_en": "Exact Q(cos 2π/9) · C++17 Integer Checker",
+      "badge_zh": "精确分圆域 · C++17 整数核验",
+      "details_en": "Verified by `nonagon/verify.cpp` using 128-bit exact integer arithmetic over $\\mathbb{Z}[\\mathrm{e}^{2\\pi\\mathrm{i}/9}]/24$ with oriented boundary cancellation and exact area matching across 131,637 strictly convex cells.",
+      "details_zh": "由 `nonagon/verify.cpp` 在 $\\mathbb{Z}[\\mathrm{e}^{2\\pi\\mathrm{i}/9}]/24$ 中采用 128 位精确整数运算, 对 131,637 个严格凸胞腔完成有向边界抵消与精确面积核验.",
+      "algebraic_field": "$\\mathbb{Q}(\\mathrm{e}^{2\\pi\\mathrm{i}/9})$"
+    },
+    "principle_en": "Explicit realization of the four-part scheme for $n = 9$ with motions generated by $G(w) = \\zeta^4 w + (1-\\zeta^8)/4$ and $S(w) = \\bar{w}$, illustrating the rapid combinatorial growth of explicit coordinates as the odd polygon order rises.",
+    "principle_zh": "普遍四等分方案在 $n = 9$ 处的显式实现, 由 $G(w) = \\zeta^4 w + (1-\\zeta^8)/4$ 与 $S(w) = \\bar{w}$ 生成四份, 直观展示了奇数边数增大时显式多边形胞腔数的急剧增长.",
+    "motions_latex": "G(w) = \\zeta^4 w + \\frac{1-\\zeta^8}{4},\\quad S(w)=\\bar{w},\\qquad \\zeta = \\mathrm{e}^{2\\pi\\mathrm{i}/9}",
+    "viewer": {
+      "type": "image",
+      "file": "assets/nonagon-4.webp",
+      "original_url": "https://github.com/dtq1997/polygon-dissection/blob/main/nonagon/nonagon.en.svg"
+    }
+  },
+  {
+    "id": "decagon-6-dtq",
+    "n": 10,
+    "k": 6,
+    "featured": false,
+    "title_en": "Regular Decagon in 6 Congruent Parts",
+    "title_zh": "正十边形六等分",
+    "contributors": [
+      "polygon-dissection-repo"
+    ],
+    "contribution_type": "construction",
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "label_en": "decagon-6/ (GitHub)",
+        "label_zh": "decagon-6/ (GitHub)",
+        "url": "https://github.com/dtq1997/polygon-dissection/tree/main/decagon-6"
+      }
+    ],
+    "license_note_en": "Apache-2.0 (open repository).",
+    "license_note_zh": "Apache-2.0 许可.",
+    "topology": {
+      "closed_components": 202,
+      "edge_components": 444,
+      "raw_cells": 742,
+      "vertices": 2544,
+      "connected": false,
+      "path_connected": false,
+      "simply_connected": false,
+      "orientation_preserving": false
+    },
+    "verification": {
+      "status": "exact_symbolic",
+      "badge_en": "Exact Q(e^{iπ/5}) · Endpoint Checker",
+      "badge_zh": "精确分圆坐标 · 端点核验",
+      "details_en": "Verified by `decagon-6/certificate.py` using exact integer arithmetic in $\\mathbb{Z}[\\phi, r]$ ($r = \\mathrm{e}^{\\mathrm{i}\\pi/5}$) via oriented boundary endpoint cancellation.",
+      "details_zh": "记 $r = \\mathrm{e}^{\\mathrm{i}\\pi/5}$, 由 `decagon-6/certificate.py` 在 $\\mathbb{Z}[\\phi, r]$ 中以精确整数端点抵消核验.",
+      "algebraic_field": "$\\mathbb{Q}(\\mathrm{e}^{\\mathrm{i}\\pi/5})$"
+    },
+    "principle_en": "First explicit construction along the ratio $k/n = 3/5$. A prototype of 742 convex cells (444 interior components, 202 closed components) is moved by 6 rigid motions (rotations, reflections, and translations) to tile the regular decagon.",
+    "principle_zh": "比例 $k/n = 3/5$ 方向上的首个精确构造. 原型含 742 个凸单元, 共 444 个内部分支与 202 个闭集分支, 经 6 个刚体变换精确覆盖正十边形.",
+    "motions_latex": "z \\mapsto r^j z + t_i \\text{ or } r^j \\bar{z} + t_i,\\quad r = \\mathrm{e}^{\\mathrm{i}\\pi/5}\\; (6\\text{ placements})",
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/decagon-6-dtq.json"
+    }
+  },
+  {
+    "id": "decagon-8-4454aa",
+    "n": 10,
+    "k": 8,
+    "featured": true,
+    "title_en": "Regular Decagon in 8 Parts · 21 pieces per part",
+    "title_zh": "正十边形八等分 · 每份 21 块",
+    "contributors": [
+      "4454aa"
+    ],
+    "contribution_type": "first_discovery",
+    "date": "2026-12-24",
+    "sources": [
+      {
+        "label_en": "4454aa/even-sided-regular-polygons-in-eight (decagon/)",
+        "label_zh": "4454aa 仓库 (decagon/)",
+        "url": "https://github.com/4454aa/even-sided-regular-polygons-in-eight/tree/main/decagon"
+      },
+      {
+        "label_en": "Original SVG Figure",
+        "label_zh": "作者原始矢量图",
+        "url": "https://github.com/4454aa/even-sided-regular-polygons-in-eight/blob/main/decagon/decagon8.svg"
+      }
+    ],
+    "license_note_en": "Local interactive redrawing from 4454aa's published exact coordinates; original repository and SVG linked above.",
+    "license_note_zh": "依据 4454aa 公开的精确坐标重绘, 原图与原始数据见来源链接.",
+    "topology": {
+      "closed_components": 11,
+      "edge_components": 21,
+      "raw_cells": 34,
+      "vertices": 97,
+      "connected": false,
+      "path_connected": false,
+      "simply_connected": false,
+      "orientation_preserving": false
+    },
+    "verification": {
+      "status": "exact_symbolic",
+      "badge_en": "Exact Integer Containment + Disjointness",
+      "badge_zh": "精确整数包含与互斥核验",
+      "details_en": "Verified by `decagon/verify.py` (Python standard library only): checks exact containment, disjoint interiors across all 272 convex cells (36,856 pairs), and exact total area equality.",
+      "details_zh": "由 `decagon/verify.py` 精确整数核验全部 272 个凸单元的内部互斥, 包含关系与面积和.",
+      "algebraic_field": "$\\mathbb{Q}(\\mathrm{e}^{2\\pi\\mathrm{i}/5})$"
+    },
+    "principle_en": "Takes $G(z) = A + \\zeta(z - A)$ with $\\zeta = \\mathrm{e}^{2\\pi\\mathrm{i}/5}$, $A = \\zeta^2/2$, and $H = \\{\\mathrm{id}, \\text{conj}, -\\mathrm{id}, -\\text{conj}\\}$, generating eight copies $h(P)$ and $h(G(P))$ for $h \\in H$ from a 34-cell prototype with 21 interior components.",
+    "principle_zh": "记 $\\zeta = \\mathrm{e}^{2\\pi\\mathrm{i}/5}$, $A = \\zeta^2/2$, $G(z) = A + \\zeta(z - A)$ 及 $H = \\{\\mathrm{id}, \\text{conj}, -\\mathrm{id}, -\\text{conj}\\}$. 原型由 34 个凸单元归并为 21 个内部分支, 对每个 $h \\in H$ 取 $h(P)$ 与 $h(G(P))$ 得全部 8 份.",
+    "motions_latex": "h(P),\\; h(G(P)),\\quad h \\in \\{\\pm z, \\pm\\bar{z}\\},\\; G(z)=\\tfrac{\\zeta^2}{2}+\\zeta\\bigl(z-\\tfrac{\\zeta^2}{2}\\bigr)",
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/decagon-8-4454aa.json"
+    }
+  },
+  {
+    "id": "decagon-8-kermanx-compact",
+    "n": 10,
+    "k": 8,
+    "featured": false,
+    "title_en": "Regular Decagon in 8 Parts · 31 triangles per part",
+    "title_zh": "正十边形八等分 · 每份 31 个三角形",
+    "contributors": [
+      "kermanx"
+    ],
+    "contribution_type": "simplification",
+    "date": "2026-12-23",
+    "sources": [
+      {
+        "label_en": "kermanx/regular-polygon-dissections (VALIDATION.md)",
+        "label_zh": "kermanx 仓库 (VALIDATION.md)",
+        "url": "https://github.com/kermanx/regular-polygon-dissections/blob/main/VALIDATION.md"
+      },
+      {
+        "label_en": "Original SVG Figure",
+        "label_zh": "作者原始矢量图",
+        "url": "https://github.com/kermanx/regular-polygon-dissections/blob/main/figures/Decagon.svg"
+      }
+    ],
+    "license_note_en": "Local interactive redrawing from kermanx's published exact coordinates; original repository and SVG linked above.",
+    "license_note_zh": "依据 kermanx 公开的精确坐标重绘, 原图与原始数据见来源链接.",
+    "topology": {
+      "closed_components": 9,
+      "edge_components": 24,
+      "raw_cells": 31,
+      "vertices": 79,
+      "connected": false,
+      "path_connected": false,
+      "simply_connected": false,
+      "orientation_preserving": false
+    },
+    "verification": {
+      "status": "lean_verified",
+      "badge_en": "Lean 4 + 6 Kernels · 31 Triangles",
+      "badge_zh": "Lean 4 与六内核复验 · 31 个三角形",
+      "details_en": "Formally proved in Lean 4.36.0 (`decagon_in_eight`) and verified across six independent kernels. Uses only 31 triangles per part, 9 closed components, and 24 interior components.",
+      "details_zh": "在 Lean 4.36.0 中形式化证明 (`decagon_in_eight`) 并通过六个独立内核复验. 每份仅需 31 个三角形, 含 9 个闭连通分支与 24 个内部连通分支.",
+      "algebraic_field": "$\\mathbb{Q}(\\sqrt{5})$"
+    },
+    "principle_en": "Lean-verified triangulated dissection of the regular decagon into 8 congruent parts using 31 triangles and 9 closed components per part.",
+    "principle_zh": "经 Lean 形式化核验的紧凑正十边形八等分三角剖分, 每份含 31 个三角形与 9 个闭集分支.",
+    "motions_latex": "8 \\text{ rigid placements in } \\text{Decagon.json}",
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/decagon-8-kermanx-compact.json"
+    }
+  },
+  {
+    "id": "decagon-8-kermanx-connected",
+    "n": 10,
+    "k": 8,
+    "featured": false,
+    "title_en": "Regular Decagon in 8 Parts · Path-Connected, 295 Triangles",
+    "title_zh": "正十边形八等分 · 道路连通, 295 个三角形",
+    "contributors": [
+      "kermanx"
+    ],
+    "contribution_type": "connected_upgrade",
+    "date": "2026-12-23",
+    "sources": [
+      {
+        "label_en": "kermanx/regular-polygon-dissections (VALIDATION.md)",
+        "label_zh": "kermanx 仓库 (VALIDATION.md)",
+        "url": "https://github.com/kermanx/regular-polygon-dissections/blob/main/VALIDATION.md"
+      },
+      {
+        "label_en": "Original SVG Figure",
+        "label_zh": "作者原始矢量图",
+        "url": "https://github.com/kermanx/regular-polygon-dissections/blob/main/figures/DecagonPath.svg"
+      }
+    ],
+    "license_note_en": "Local interactive redrawing from kermanx's published exact coordinates; original repository and SVG linked above.",
+    "license_note_zh": "依据 kermanx 公开的精确坐标重绘, 原图与原始数据见来源链接.",
+    "topology": {
+      "closed_components": 1,
+      "edge_components": 165,
+      "raw_cells": 295,
+      "vertices": 672,
+      "connected": true,
+      "path_connected": true,
+      "simply_connected": false,
+      "orientation_preserving": false
+    },
+    "verification": {
+      "status": "lean_verified",
+      "badge_en": "Lean 4 + 6 Kernels · Path-Connected",
+      "badge_zh": "Lean 4 与六内核复验 · 道路连通",
+      "details_en": "Formally proved in Lean 4.36.0 (`decagon_connected`) and replayed by six independent kernels. Any two points in a part are joined by a polygonal route of at most 56 segments (passing through shared vertices).",
+      "details_zh": "在 Lean 4.36.0 中形式化证明 (`decagon_connected`) 并经六个独立内核复验. 同份内任意两点可用不超过 56 段折线经顶点连通.",
+      "algebraic_field": "$\\mathbb{Q}(\\sqrt{5})$"
+    },
+    "principle_en": "Upgrades the 8-part decagon dissection to a single path-connected closed part (295 triangles, 165 interior components) with an explicit constructive route finder verified across all triangle pairs.",
+    "principle_zh": "将正十边形八等分提升为单一道路连通闭区域, 含 295 个三角形与 165 个内部分支.",
+    "motions_latex": "8 \\text{ rigid placements in } \\text{DecagonPath.json}",
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/decagon-8-kermanx-connected.json"
+    }
+  },
+  {
+    "id": "decagon-8-dtq",
+    "n": 10,
+    "k": 8,
+    "featured": false,
+    "title_en": "Regular Decagon in 8 Parts · 242 pieces per part",
+    "title_zh": "正十边形八等分 · 每份 242 块",
+    "contributors": [
+      "kermanx",
+      "polygon-dissection-repo"
+    ],
+    "contribution_type": "construction",
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "label_en": "decagon-8/ (GitHub)",
+        "label_zh": "decagon-8/ (GitHub)",
+        "url": "https://github.com/dtq1997/polygon-dissection/tree/main/decagon-8"
+      },
+      {
+        "label_en": "Construction source and coordinates",
+        "label_zh": "构造出处与坐标",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/SOURCES.md"
+      },
+      {
+        "label_en": "kermanx/regular-polygon-dissections (VALIDATION.md)",
+        "label_zh": "kermanx 仓库 (VALIDATION.md)",
+        "url": "https://github.com/kermanx/regular-polygon-dissections/blob/main/VALIDATION.md"
+      },
+      {
+        "label_en": "4454aa/even-sided-regular-polygons-in-eight (decagon/)",
+        "label_zh": "4454aa 仓库 (decagon/)",
+        "url": "https://github.com/4454aa/even-sided-regular-polygons-in-eight/tree/main/decagon"
+      },
+      {
+        "label_en": "Chaoli Thread #12478 (#5, #6)",
+        "label_zh": "超理论坛 #12478 (第 5, 6 楼)",
+        "url": "https://chaoli.club/index.php/12478"
+      }
+    ],
+    "license_note_en": "Apache-2.0 (open repository).",
+    "license_note_zh": "Apache-2.0 许可.",
+    "topology": {
+      "closed_components": 135,
+      "edge_components": 242,
+      "raw_cells": 410,
+      "vertices": 1517,
+      "connected": false,
+      "path_connected": false,
+      "simply_connected": false,
+      "orientation_preserving": false
+    },
+    "verification": {
+      "status": "exact_symbolic",
+      "badge_en": "Exact Q(e^{iπ/5}) · Endpoint Checker",
+      "badge_zh": "精确分圆坐标 · 端点核验",
+      "details_en": "Verified by `decagon-8/certificate.py` in $\\mathbb{Z}[\\phi, r]/8$ via exact oriented boundary cancellation.",
+      "details_zh": "由 `decagon-8/certificate.py` 在 $\\mathbb{Z}[\\phi, r]/8$ 中以精确有向边界抵消核验.",
+      "algebraic_field": "$\\mathbb{Q}(\\mathrm{e}^{\\mathrm{i}\\pi/5})$"
+    },
+    "principle_en": "Earlier eight-part dissections of the regular decagon were given by kermanx, wan0201, and 4454aa. This construction retains the rotation angle and translation direction from kermanx's small example while changing the translation distance. Each piece consists of $410$ convex cells, with $242$ connected components in its interior and $135$ connected components in its closure.",
+    "principle_zh": "正十边形八等分早先已有 kermanx, wan0201 与 4454aa 的方案. 此图沿用 kermanx 小例中的旋转角和平移方向, 调整了平移距离. 每份由 $410$ 个凸单元构成, 内部含 $242$ 个连通分支, 闭集含 $135$ 个连通分支.",
+    "motions_latex": "8 \\text{ rigid placements in } \\mathbb{Z}[\\phi, \\mathrm{e}^{\\mathrm{i}\\pi/5}]/8",
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/decagon-8-dtq.json"
+    }
+  },
+  {
+    "id": "decagon-12-dtq",
+    "n": 10,
+    "k": 12,
+    "featured": false,
+    "title_en": "Regular Decagon in 12 Congruent Parts",
+    "title_zh": "正十边形十二等分",
+    "contributors": [
+      "polygon-dissection-repo"
+    ],
+    "contribution_type": "construction",
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "label_en": "decagon-12/ (GitHub)",
+        "label_zh": "decagon-12/ (GitHub)",
+        "url": "https://github.com/dtq1997/polygon-dissection/tree/main/decagon-12"
+      }
+    ],
+    "license_note_en": "Apache-2.0 (open repository).",
+    "license_note_zh": "Apache-2.0 许可.",
+    "topology": {
+      "closed_components": 274,
+      "edge_components": 437,
+      "raw_cells": 564,
+      "vertices": 1807,
+      "connected": false,
+      "path_connected": false,
+      "simply_connected": false,
+      "orientation_preserving": false
+    },
+    "verification": {
+      "status": "exact_symbolic",
+      "badge_en": "Exact Q(e^{iπ/5}) · Endpoint Checker",
+      "badge_zh": "精确分圆坐标 · 端点核验",
+      "details_en": "Verified by `decagon-12/certificate.py` in exact $\\mathbb{Z}[\\phi, r]$ arithmetic via oriented boundary cancellation.",
+      "details_zh": "由 `decagon-12/certificate.py` 在 $\\mathbb{Z}[\\phi, r]$ 中以精确有向边界抵消核验.",
+      "algebraic_field": "$\\mathbb{Q}(\\mathrm{e}^{\\mathrm{i}\\pi/5})$"
+    },
+    "principle_en": "Exact cyclotomic construction at ratio $k/n = 6/5$. The 564 convex cells merge into 437 edge-connected polygons (274 closed components) tiled across 12 rigid placements.",
+    "principle_zh": "比例 $k/n = 6/5$ 处的精确分圆构造. 原型由 564 个凸单元归并为 437 个共边多边形与 274 个闭集分支, 经 12 个刚体位置铺满正十边形.",
+    "motions_latex": "12 \\text{ rigid placements in } \\mathbb{Z}[\\phi, \\mathrm{e}^{\\mathrm{i}\\pi/5}]",
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/decagon-12-dtq.json"
+    }
+  },
+  {
+    "id": "decagon-14-yingqi",
+    "n": 10,
+    "k": 14,
+    "featured": false,
+    "title_en": "Regular Decagon in 14 Congruent Parts",
+    "title_zh": "正十边形十四等分",
+    "contributors": [
+      "yingqi-z20"
+    ],
+    "contribution_type": "first_discovery",
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "label_en": "yingqi-z20 (concrete/10-14/)",
+        "label_zh": "yingqi-z20 仓库 (concrete/10-14/)",
+        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/tree/main/concrete/10-14"
+      }
+    ],
+    "license_note_en": "Local interactive redrawing from yingqi-z20's published exact coordinates; original repository linked above.",
+    "license_note_zh": "依据 yingqi-z20 公开的精确坐标重绘, 原始数据见来源链接.",
+    "topology": {
+      "closed_components": 465,
+      "edge_components": 795,
+      "raw_cells": 795,
+      "vertices": 2629,
+      "connected": false,
+      "path_connected": false,
+      "simply_connected": false,
+      "orientation_preserving": false
+    },
+    "verification": {
+      "status": "exact_symbolic",
+      "badge_en": "Dual Independent Exact Checkers",
+      "badge_zh": "双独立精确核验",
+      "details_en": "Verified both by oriented boundary endpoint cancellation (`check.py`) and by an independent triangulation + separating-axis + area checker (`crosscheck.py`, 14,546 triangles, 29,732 tested pairs) over $\\mathbb{Q}(\\sqrt{5})$.",
+      "details_zh": "通过有向边界抵消与独立三角剖分分离轴检验双重精确核验.",
+      "algebraic_field": "$\\mathbb{Q}(\\mathrm{e}^{\\mathrm{i}\\pi/5})$"
+    },
+    "principle_en": "Combines 10 central rotational copies $r^j Q$ ($0 \\leqslant j < 10$) with 4 shifted copies $r^{5j}(Q+2)$ and $r^{5j+2}\\overline{(Q+2)}$ ($j = 0, 1$), covering the regular decagon of circumradius $14(\\phi-1)$ using 795 simple polygons (2,629 vertex occurrences) per part.",
+    "principle_zh": "组合 $0 \\leqslant j < 10$ 的 10 个中心旋转像 $r^j Q$ 与 $j = 0, 1$ 的 4 个平移像 $r^{5j}(Q+2)$ 及 $r^{5j+2}\\overline{(Q+2)}$, 原型含 795 个简单多边形.",
+    "motions_latex": "r^j Q\\; (0 \\leqslant j < 10),\\quad r^{5j}(Q+2),\\; r^{5j+2}\\overline{(Q+2)}\\; (j=0,1),\\quad r=\\mathrm{e}^{\\mathrm{i}\\pi/5}",
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/decagon-14-yingqi.json"
+    }
+  },
+  {
+    "id": "dodecagon-10-dtq",
+    "n": 12,
+    "k": 10,
+    "featured": false,
+    "title_en": "Regular Dodecagon in 10 Congruent Parts",
+    "title_zh": "正十二边形十等分",
+    "contributors": [
+      "polygon-dissection-repo"
+    ],
+    "contribution_type": "construction",
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "label_en": "dodecagon-10/ (GitHub)",
+        "label_zh": "dodecagon-10/ (GitHub)",
+        "url": "https://github.com/dtq1997/polygon-dissection/tree/main/dodecagon-10"
+      }
+    ],
+    "license_note_en": "Apache-2.0 (open repository).",
+    "license_note_zh": "Apache-2.0 许可.",
+    "topology": {
+      "closed_components": 2863,
+      "edge_components": 5275,
+      "raw_cells": 7473,
+      "vertices": null,
+      "connected": false,
+      "path_connected": false,
+      "simply_connected": false,
+      "orientation_preserving": false
+    },
+    "verification": {
+      "status": "exact_symbolic",
+      "badge_en": "Exact Q(e^{iπ/6}) · Endpoint Checker",
+      "badge_zh": "精确分圆坐标 · 端点核验",
+      "details_en": "Verified by `dodecagon-10/certificate.py` in exact $\\mathbb{Z}[\\sqrt{3}, r]/3$ arithmetic. Simplified through two rounds from 27,090 to 11,290 and then to 5,275 interior components (7,473 cells).",
+      "details_zh": "由 `dodecagon-10/certificate.py` 在 $\\mathbb{Z}[\\sqrt{3}, r]/3$ 中精确核验, 化简后含 7,473 个凸单元与 5,275 个内部分支.",
+      "algebraic_field": "$\\mathbb{Q}(\\mathrm{e}^{\\mathrm{i}\\pi/6})$"
+    },
+    "principle_en": "Explicit cyclotomic construction at ratio $k/n = 5/6$ (matching Kuyanov's $(6, 5)$ ratio at double the polygon order), realized via 10 rigid placements in $\\mathbb{Z}[\\sqrt{3}, \\mathrm{e}^{\\mathrm{i}\\pi/6}]/3$.",
+    "principle_zh": "比例 $k/n = 5/6$ 处的精确构造, 在 $\\mathbb{Z}[\\sqrt{3}, \\mathrm{e}^{\\mathrm{i}\\pi/6}]/3$ 中由 10 个刚体位置精确铺满正十二边形.",
+    "motions_latex": "10 \\text{ rigid placements in } \\mathbb{Z}[\\sqrt{3}, \\mathrm{e}^{\\mathrm{i}\\pi/6}]/3",
+    "viewer": {
+      "type": "svg",
+      "file": "assets/dodecagon-10.svg"
+    }
+  },
+  {
+    "id": "dodecagon-14-yingqi",
+    "n": 12,
+    "k": 14,
+    "featured": false,
+    "title_en": "Regular Dodecagon in 14 Congruent Parts",
+    "title_zh": "正十二边形十四等分",
+    "contributors": [
+      "yingqi-z20"
+    ],
+    "contribution_type": "first_discovery",
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "label_en": "yingqi-z20 (concrete/12-14/)",
+        "label_zh": "yingqi-z20 仓库 (concrete/12-14/)",
+        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/tree/main/concrete/12-14"
+      }
+    ],
+    "license_note_en": "Local interactive redrawing from yingqi-z20's published exact coordinates; original repository linked above.",
+    "license_note_zh": "依据 yingqi-z20 公开的精确坐标重绘, 原始数据见来源链接.",
+    "topology": {
+      "closed_components": 417,
+      "edge_components": 627,
+      "raw_cells": 627,
+      "vertices": 2274,
+      "connected": false,
+      "path_connected": false,
+      "simply_connected": false,
+      "orientation_preserving": false
+    },
+    "verification": {
+      "status": "exact_symbolic",
+      "badge_en": "Dual Independent Exact Checkers",
+      "badge_zh": "双独立精确核验",
+      "details_en": "Verified both by oriented boundary cancellation (`check.py`) and by independent triangulation + separating-axis checking (`crosscheck.py`, 14,280 triangles, 32,974 tested pairs) over $\\mathbb{Q}(\\sqrt{3})$.",
+      "details_zh": "通过有向边界抵消与独立三角剖分分离轴检验双重精确核验.",
+      "algebraic_field": "$\\mathbb{Q}(\\sqrt{3})$"
+    },
+    "principle_en": "Inside a regular dodecagon of inradius $42$, combines 8 central copies $r^{3j} Q, r^{3j} \\bar{Q}$ ($0 \\leqslant j < 4$) with 6 shifted copies $r^{4j}(rQ+12)$ and $r^{4j+2}\\overline{(rQ+12)}$ ($0 \\leqslant j < 3$), where $r = \\mathrm{e}^{\\mathrm{i}\\pi/6}$.",
+    "principle_zh": "在内切圆半径为 42 的正十二边形中, 令 $r = \\mathrm{e}^{\\mathrm{i}\\pi/6}$, 组合 $0 \\leqslant j < 4$ 的 8 个中心像 $r^{3j}Q, r^{3j}\\bar{Q}$ 与 $0 \\leqslant j < 3$ 的 6 个平移像 $r^{4j}(rQ+12), r^{4j+2}\\overline{(rQ+12)}$ 覆盖母图.",
+    "motions_latex": "r^{3j} Q,\\; r^{3j}\\bar{Q}\\; (0 \\leqslant j < 4),\\quad r^{4j}(rQ+12),\\; r^{4j+2}\\overline{(rQ+12)}\\; (0 \\leqslant j < 3)",
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/dodecagon-14-yingqi.json"
+    }
+  },
+  {
+    "id": "dodecagon-16-kermanx-compact",
+    "n": 12,
+    "k": 16,
+    "featured": false,
+    "title_en": "Regular Dodecagon in 16 Parts · 17 triangles per part",
+    "title_zh": "正十二边形 16 等分 · 每份 17 个三角形",
+    "contributors": [
+      "kermanx"
+    ],
+    "contribution_type": "first_discovery",
+    "date": "2026-12-23",
+    "sources": [
+      {
+        "label_en": "kermanx/regular-polygon-dissections (VALIDATION.md)",
+        "label_zh": "kermanx 仓库 (VALIDATION.md)",
+        "url": "https://github.com/kermanx/regular-polygon-dissections/blob/main/VALIDATION.md"
+      },
+      {
+        "label_en": "Original SVG Figure",
+        "label_zh": "作者原始矢量图",
+        "url": "https://github.com/kermanx/regular-polygon-dissections/blob/main/figures/Dodecagon.svg"
+      }
+    ],
+    "license_note_en": "Local interactive redrawing from kermanx's published exact coordinates; original repository and SVG linked above.",
+    "license_note_zh": "依据 kermanx 公开的精确坐标重绘, 原图与原始数据见来源链接.",
+    "topology": {
+      "closed_components": 10,
+      "edge_components": 10,
+      "raw_cells": 17,
+      "vertices": 37,
+      "connected": false,
+      "path_connected": false,
+      "simply_connected": false,
+      "orientation_preserving": false
+    },
+    "verification": {
+      "status": "lean_verified",
+      "badge_en": "Lean 4 + 6 Kernels · 17 Triangles",
+      "badge_zh": "Lean 4 与六内核复验 · 17 个三角形",
+      "details_en": "Formally proved in Lean 4.36.0 (`dodecagon_in_sixteen`) and verified across six independent proof kernels. Each part uses only 17 triangles grouped into 10 disjoint components.",
+      "details_zh": "在 Lean 4.36.0 中形式化证明 (`dodecagon_in_sixteen`) 并通过六个独立内核复验. 每份仅需 17 个三角形与 10 个互不相交分支.",
+      "algebraic_field": "$\\mathbb{Q}(\\sqrt{3})$"
+    },
+    "principle_en": "Compact Lean-verified construction for $(12, 16)$ using 17 triangles and 10 components per part, also serving as the base placement for kermanx's structural families.",
+    "principle_zh": "正十二边形十六等分紧凑方案, 每份含 17 个三角形与 10 个分支, 同时构成 kermanx 参数化结构族的放置基础.",
+    "motions_latex": "16 \\text{ rigid placements in } \\text{Dodecagon.json}",
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/dodecagon-16-kermanx-compact.json"
+    }
+  },
+  {
+    "id": "dodecagon-16-kermanx-connected",
+    "n": 12,
+    "k": 16,
+    "featured": false,
+    "title_en": "Regular Dodecagon in 16 Parts · Path-Connected, 151 Triangles",
+    "title_zh": "正十二边形 16 等分 · 道路连通, 151 个三角形",
+    "contributors": [
+      "kermanx"
+    ],
+    "contribution_type": "connected_upgrade",
+    "date": "2026-12-23",
+    "sources": [
+      {
+        "label_en": "kermanx/regular-polygon-dissections (VALIDATION.md)",
+        "label_zh": "kermanx 仓库 (VALIDATION.md)",
+        "url": "https://github.com/kermanx/regular-polygon-dissections/blob/main/VALIDATION.md"
+      },
+      {
+        "label_en": "Original SVG Figure",
+        "label_zh": "作者原始矢量图",
+        "url": "https://github.com/kermanx/regular-polygon-dissections/blob/main/figures/DodecagonPath.svg"
+      }
+    ],
+    "license_note_en": "Local interactive redrawing from kermanx's published exact coordinates; original repository and SVG linked above.",
+    "license_note_zh": "依据 kermanx 公开的精确坐标重绘, 原图与原始数据见来源链接.",
+    "topology": {
+      "closed_components": 1,
+      "edge_components": 91,
+      "raw_cells": 151,
+      "vertices": 343,
+      "connected": true,
+      "path_connected": true,
+      "simply_connected": false,
+      "orientation_preserving": false
+    },
+    "verification": {
+      "status": "lean_verified",
+      "badge_en": "Lean 4 + 6 Kernels · Path-Connected",
+      "badge_zh": "Lean 4 与六内核复验 · 道路连通",
+      "details_en": "Formally proved in Lean 4.36.0 (`dodecagon_connected`) and replayed across six independent kernels. Any two points within a part are connected by a polygonal path of at most 45 segments.",
+      "details_zh": "在 Lean 4.36.0 中形式化证明 (`dodecagon_connected`) 并通过六个独立内核复验. 同份内任意两点间存在不超过 45 段的折线路径.",
+      "algebraic_field": "$\\mathbb{Q}(\\sqrt{3})$"
+    },
+    "principle_en": "Links 151 triangles (91 interior components) across shared vertices into a single path-connected closed prototype under the same 16 rigid placements.",
+    "principle_zh": "在相同的 16 个刚体放置下, 将 151 个三角形与 91 个内部分支经共享顶点连接为单一道路连通闭原型.",
+    "motions_latex": "16 \\text{ rigid placements in } \\text{DodecagonPath.json}",
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/dodecagon-16-kermanx-connected.json"
+    }
+  },
+  {
+    "id": "hexagon-5-kuyanov",
+    "n": 6,
+    "k": 5,
+    "featured": false,
+    "title_en": "Regular Hexagon in 5 Congruent Parts",
+    "title_zh": "正六边形五等分",
+    "contributors": [
+      "kuyanov"
+    ],
+    "contribution_type": "first_discovery",
+    "date": "2024",
+    "sources": [
+      {
+        "label_en": "mathpuz-solver (GitHub, 2024)",
+        "label_zh": "mathpuz-solver (GitHub, 2024)",
+        "url": "https://github.com/kuyanov/mathpuz-solver/tree/main/shape-dividing"
+      },
+      {
+        "label_en": "Kvantik 2025 No. 5, p. 9 (Fig. 6)",
+        "label_zh": "Kvantik 2025 年第 5 期第 9 页 (图 6)",
+        "url": "https://kvantik.com/issue/pdf/2025-05.pdf#page=11"
+      }
+    ],
+    "license_note_en": "Local interactive redrawing of Kuyanov's published SAT lattice solution (mathpuz-solver / Kvantik 2025 No. 5).",
+    "license_note_zh": "依据 Kuyanov 在 mathpuz-solver 与 Kvantik 2025 年第 5 期公开的格点方案重绘.",
+    "topology": {
+      "closed_components": 13,
+      "edge_components": 22,
+      "raw_cells": 30,
+      "vertices": 73,
+      "connected": false,
+      "path_connected": false,
+      "simply_connected": false,
+      "orientation_preserving": false
+    },
+    "verification": {
+      "status": "published",
+      "badge_en": "Published · SAT Exact Lattice",
+      "badge_zh": "公开发表 · SAT 精确格点",
+      "details_en": "Discovered via SAT solving on the $5 \\times 5$ regular hexagon triangular lattice (150 unit equilateral triangles total, 30 per part, merging into 22 edge-connected polygons and 13 closed components) and published as Figure 6 in Kvantik (2025 No. 5).",
+      "details_zh": "由 SAT 求解器在边长为 5 的正六边形三角格上求得, 共 150 个单位正三角形, 每份 30 个, 归并为 22 个共边多边形与 13 个闭集分支, 发表于 2025 年第 5 期 Kvantik 图 6.",
+      "algebraic_field": "$\\mathbb{Q}(\\sqrt{3})$"
+    },
+    "principle_en": "Partitions the 150 unit equilateral triangles of a side-5 regular hexagon into 5 congruent disconnected unions of 30 unit triangles under triangular-lattice isometries.",
+    "principle_zh": "将边长为 5 的正六边形所含 150 个单位正三角形划分为 5 份全等的不连通集合, 每份含 30 个单位正三角形.",
+    "motions_latex": "5 \\text{ triangular-lattice isometries on } H_5",
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/hexagon-5-kuyanov.json"
+    }
+  },
+  {
+    "id": "triangle-10-garkavy",
+    "n": 3,
+    "k": 10,
+    "featured": false,
+    "title_en": "Equilateral Triangle in 10 Congruent Parts",
+    "title_zh": "正三角形十等分",
+    "contributors": [
+      "garkavy"
+    ],
+    "contribution_type": "first_discovery",
+    "date": "2020-08",
+    "sources": [
+      {
+        "label_en": "Kvantik 2020 No. 8, p. 28",
+        "label_zh": "Kvantik 2020 年第 8 期第 28 页",
+        "url": "https://kvantik.com/issue/pdf/2020-08.pdf#page=30"
+      }
+    ],
+    "license_note_en": "Local interactive redrawing of Garkavy's published Kvantik 2020 No. 8 lattice dissection.",
+    "license_note_zh": "依据 Garkavy 在 Kvantik 2020 年第 8 期发表的格点构造重绘.",
+    "topology": {
+      "closed_components": 2,
+      "edge_components": 4,
+      "raw_cells": 15,
+      "vertices": 13,
+      "connected": false,
+      "path_connected": false,
+      "simply_connected": false,
+      "orientation_preserving": false
+    },
+    "verification": {
+      "status": "published",
+      "badge_en": "Published · Exact Lattice",
+      "badge_zh": "公开发表 · 精确格点",
+      "details_en": "Published in Kvantik (2020 No. 8). Splits each part of Patrakeev's 5-part equilateral triangle into two congruent pieces: one 2-triangle rhombus plus a 3-blade pinwheel of three $30^\\circ$-$60^\\circ$-$90^\\circ$ triangles (total area $2.5$ unit triangles).",
+      "details_zh": "发表于 Kvantik 2020 年第 8 期. 将 Patrakeev 五等分的每一份平分为两份全等图形, 每份由 1 个两格菱形与 3 个共顶点的 $30^\\circ$-$60^\\circ$-$90^\\circ$ 直角三角形风车组成.",
+      "algebraic_field": "$\\mathbb{Q}(\\sqrt{3})$"
+    },
+    "principle_en": "Exploits the internal twofold symmetry of Patrakeev's 5-part prototype on the $5 \\times 5$ median-subdivided lattice to bisect every part into two congruent copies, yielding 10 parts and hence all $10t^2$.",
+    "principle_zh": "利用 Patrakeev 五等分原型在 $5 \\times 5$ 中线细网格上的内部对称性将每份一分为二, 得到正三角形 10 等分并随之推出任意 $10t^2$ 等分.",
+    "motions_latex": "10 \\text{ triangular-lattice isometries on } T_5",
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/triangle-10-garkavy.json"
+    }
+  },
+  {
+    "id": "triangle-15-guzenko",
+    "n": 3,
+    "k": 15,
+    "featured": false,
+    "title_en": "Equilateral Triangle in 15 Congruent Parts · Bisectable to 30",
+    "title_zh": "正三角形十五等分 · 可平分为三十等分",
+    "contributors": [
+      "guzenko"
+    ],
+    "contribution_type": "first_discovery",
+    "date": "2020-08",
+    "sources": [
+      {
+        "label_en": "Kvantik 2020 No. 8, p. 28",
+        "label_zh": "Kvantik 2020 年第 8 期第 28 页",
+        "url": "https://kvantik.com/issue/pdf/2020-08.pdf#page=30"
+      }
+    ],
+    "license_note_en": "Local interactive redrawing of Guzenko's published Kvantik 2020 No. 8 lattice dissection.",
+    "license_note_zh": "依据 Guzenko 在 Kvantik 2020 年第 8 期发表的格点构造重绘.",
+    "topology": {
+      "closed_components": 1,
+      "edge_components": 10,
+      "raw_cells": 10,
+      "vertices": 30,
+      "connected": true,
+      "path_connected": true,
+      "simply_connected": false,
+      "orientation_preserving": false
+    },
+    "verification": {
+      "status": "published",
+      "badge_en": "Published · Exact 150-Cell Lattice",
+      "badge_zh": "公开发表 · 精确 150 格三角网",
+      "details_en": "Published in Kvantik (2020 No. 8). Lives on the same $5 \\times 5$ median-subdivided lattice of 150 right ($30^\\circ$-$60^\\circ$-$90^\\circ$) triangles as Patrakeev (3, 5) and Garkavy (3, 10). Each of the 15 parts uses 10 right triangles joined strictly at vertices into one mirror-symmetric path-connected figure.",
+      "details_zh": "发表于 Kvantik 2020 年第 8 期. 与 Patrakeev 五等分和 Garkavy 十等分共用同一个 $5 \\times 5$ 中线细分的 150 格 $30^\\circ$-$60^\\circ$-$90^\\circ$ 直角三角形网格. 15 份中每份由 10 个直角三角形仅在顶点处相连成单个轴对称道路连通图形.",
+      "algebraic_field": "$\\mathbb{Q}(\\sqrt{3})$"
+    },
+    "principle_en": "Partitions the 150 right triangles of the $5 \\times 5$ median-subdivided equilateral triangle into 15 congruent mirror-symmetric chains of 10 right triangles (vertex-connected, no shared edges). Bisecting each chain along its symmetry axis immediately yields Guzenko's 30-part dissection (5 right triangles per part).",
+    "principle_zh": "将 $5 \\times 5$ 中线细分正三角形中的 150 个直角三角形划分为 15 份轴对称的 10 格全等拼块, 各小三角形仅在顶点处相接. 沿每份的对称轴一分为二即得每份 5 个直角三角形的 30 等分构造.",
+    "motions_latex": "15 \\text{ lattice isometries on the } 150\\text{-cell } T_5 \\text{ median grid}",
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/triangle-15-guzenko.json"
+    }
+  },
+  {
+    "id": "decagon-30-dtq",
+    "n": 10,
+    "k": 30,
+    "featured": false,
+    "title_en": "Regular Decagon in 30 Parts · 2 convex polygons per part",
+    "title_zh": "正十边形 30 等分 · 每份 2 个凸多边形",
+    "contributors": [
+      "4454aa",
+      "polygon-dissection-repo"
+    ],
+    "contribution_type": "simplification",
+    "date": "2026-12-26",
+    "sources": [
+      {
+        "label_en": "triple-sides/ (GitHub)",
+        "label_zh": "triple-sides/ (GitHub)",
+        "url": "https://github.com/dtq1997/polygon-dissection/tree/main/triple-sides"
+      },
+      {
+        "label_en": "4454aa sector3.md",
+        "label_zh": "4454aa 三格棋盘说明 (sector3.md)",
+        "url": "https://github.com/4454aa/even-sided-regular-polygons-in-eight/blob/main/proof/sector3.md"
+      },
+      {
+        "label_en": "Construction source and coordinates",
+        "label_zh": "构造出处与坐标",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/SOURCES.md"
+      }
+    ],
+    "license_note_en": "Apache-2.0 (open repository).",
+    "license_note_zh": "Apache-2.0 许可.",
+    "topology": {
+      "closed_components": 2,
+      "edge_components": 2,
+      "raw_cells": 2,
+      "vertices": 7,
+      "connected": false,
+      "path_connected": false,
+      "simply_connected": false,
+      "orientation_preserving": false
+    },
+    "verification": {
+      "status": "exact_symbolic",
+      "badge_en": "Symbolic Laurent Ring · 7 Vertices",
+      "badge_zh": "符号 Laurent 环核验 · 仅 7 顶点",
+      "details_en": "Representative of the even $3n$-part radial-layer family (`triple-sides/verify.py`): reduces each part from 54 triangles (in 4454aa's three-cell board) to just 1 right triangle and 1 right trapezoid (7 vertices total). Note $(10, 30)$ also admits elementary rhombus strips.",
+      "details_zh": "偶数 $3n$ 等分径向分层族的代表, 由 `triple-sides/verify.py` 符号验证, 每份由 1 个直角三角形与 1 个直角梯形组成, 共 7 个顶点.",
+      "algebraic_field": "$\\mathbb{Q}(\\mathrm{e}^{\\mathrm{i}\\pi/5})$"
+    },
+    "principle_en": "This construction adopts the rotational grouping of 4454aa and changes the translation length from $1/9$ to $1/3$ of the circumradius. Each piece consists of one right triangle and one right trapezoid.",
+    "principle_zh": "沿用 4454aa 的旋转分组, 将平移长度由外接圆半径的 $1/9$ 改为 $1/3$. 所得每份由一个直角三角形与一个直角梯形组成.",
+    "motions_latex": "r^j P,\\; r^j\\bar{P},\\; r^j(P+1),\\qquad 0 \\leqslant j < 10,\\; r = \\mathrm{e}^{\\mathrm{i}\\pi/5}",
+    "viewer": {
+      "type": "parametric",
+      "param_preset": {
+        "generator": "triple_even",
+        "n": 10
+      }
+    }
+  },
+  {
+    "id": "hexagon-25-yingqi",
+    "n": 6,
+    "k": 25,
+    "featured": false,
+    "title_en": "Regular Hexagon in 25 Parts · single concave hexagon",
+    "title_zh": "正六边形 25 等分 · 单块凹六边形",
+    "contributors": [
+      "clarke",
+      "weber",
+      "yingqi-z20",
+      "sicherman-cain-knecht"
+    ],
+    "contribution_type": "generalization",
+    "date": "2025–2026",
+    "sources": [
+      {
+        "label_en": "yingqi-z20 (hexagon/squares.zh.md)",
+        "label_zh": "yingqi-z20 (hexagon/squares.zh.md)",
+        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/main/hexagon/squares.zh.md"
+      },
+      {
+        "label_en": "Sicherman mhexagons",
+        "label_zh": "Sicherman mhexagons",
+        "url": "https://sicherman.net/mhexagons/"
+      },
+      {
+        "label_en": "OEIS A394447 (Knecht)",
+        "label_zh": "OEIS A394447 (Knecht)",
+        "url": "https://oeis.org/A394447"
+      }
+    ],
+    "license_note_en": "Rendered live from the published mathematical 6-vertex concave-hexagon shell formula (prior polyiamond examples credited to Sicherman and Knecht).",
+    "license_note_zh": "根据公开数学公式实时生成 6 顶点凹六边形环带构造, 并标注 Sicherman 与 Knecht 的既有拼块汇编.",
+    "topology": {
+      "closed_components": 1,
+      "edge_components": 1,
+      "raw_cells": 6,
+      "vertices": 6,
+      "connected": true,
+      "path_connected": true,
+      "simply_connected": true,
+      "orientation_preserving": false
+    },
+    "verification": {
+      "status": "exact_symbolic",
+      "badge_en": "Connected & Simply Connected · Exact Lattice",
+      "badge_zh": "连通且单连通 · 精确整数格",
+      "details_en": "Each of the 25 parts is a single simply connected concave 6-gon (a 6-triangle polyiamond, the crook hexiamond). Verified by exact triangular-lattice barycenter counting.",
+      "details_zh": "每份为单个单连通 6 格凹六边形, 经精确三角格重心计数核验.",
+      "algebraic_field": "$\\mathbb{Q}(\\sqrt{3})$"
+    },
+    "principle_en": "Wraps a 21-tile width-3 concentric shell around the 4-tile base hexagon $H_2$, tiling $H_5$ with 25 congruent simply connected concave hexagons. Recursively extends to all $H_s$ ($s \\geqslant 2$) and, via parallel slicing, to every $ts^2$.",
+    "principle_zh": "在 4 块基础正六边形 $H_2$ 外围包覆一圈 21 块的宽 3 环带, 得到 25 个全等单连通凹六边形对 $H_5$ 的铺砌, 并可递归推广至任意 $s \\geqslant 2$ 的 $H_s$ 与任意 $ts^2$ 等分.",
+    "motions_latex": "H_5 = H_2 \\cup \\text{shell}_{2 \\to 5}\\; (4 + 21 = 25\\text{ tiles})",
+    "viewer": {
+      "type": "parametric",
+      "param_preset": {
+        "generator": "hex_ts2",
+        "s": 5,
+        "t": 1
+      }
+    }
+  },
+  {
+    "id": "pentagon-30-dtq",
+    "n": 5,
+    "k": 30,
+    "featured": false,
+    "contributors": [
+      "polygon-dissection-repo"
+    ],
+    "contribution_type": "construction",
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "label_en": "Coordinates",
+        "label_zh": "精确坐标",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/pentagon-30/cells.json"
+      },
+      {
+        "label_en": "Proof and drawing",
+        "label_zh": "证明与图示",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/pentagon-30/README.md"
+      },
+      {
+        "label_en": "Sources and credits",
+        "label_zh": "构造与坐标的来源",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/SOURCES.md"
+      }
+    ],
+    "topology": {
+      "closed_components": 24,
+      "edge_components": 45,
+      "raw_cells": 65,
+      "vertices": 236,
+      "connected": false,
+      "path_connected": false,
+      "simply_connected": false,
+      "orientation_preserving": false
+    },
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/pentagon-30-dtq.json"
+    },
+    "motions_latex": null,
+    "title_en": "Regular Pentagon in 30 Parts · 45 pieces per part",
+    "title_zh": "正五边形 30 等分 · 每份 45 块",
+    "license_note_en": "Project coordinates and rendering under Apache-2.0. Construction credits are listed separately.",
+    "license_note_zh": "坐标与绘图按 Apache-2.0 许可公开.",
+    "principle_en": "Take three translates of one part. Apply five rotations and five reflected motions to each. Every part has 45 interior components. The multiplier 6 is even, outside Kuyanov’s odd-multiplier family.",
+    "principle_zh": "将原型平移到三个位置, 对每个位置各取五个旋转像和五个反射像. 每份有 45 个内部分支. 这里的倍数 6 是偶数, 超出 Kuyanov 的奇倍数族.",
+    "verification": {
+      "status": "exact_symbolic",
+      "badge_en": "Exact coordinates",
+      "badge_zh": "精确坐标",
+      "details_en": "Exact cyclotomic coordinates verified by directed boundary cancellation.",
+      "details_zh": "分圆整数坐标已通过有向边界抵消精确核验."
+    }
+  },
+  {
+    "id": "gallery-5-25-glide",
+    "n": 5,
+    "k": 25,
+    "featured": false,
+    "contributors": [
+      "kuyanov",
+      "polygon-dissection-repo"
+    ],
+    "contribution_type": "construction",
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "label_en": "Coordinates",
+        "label_zh": "精确坐标",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/5-25/glide.json"
+      },
+      {
+        "label_en": "One part",
+        "label_zh": "单份图",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/5-25/glide-focus.svg"
+      },
+      {
+        "label_en": "Sources and credits",
+        "label_zh": "构造与坐标的来源",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/SOURCES.md"
+      }
+    ],
+    "topology": {
+      "closed_components": 1,
+      "edge_components": 1,
+      "raw_cells": 1,
+      "vertices": 5,
+      "connected": true,
+      "path_connected": true,
+      "simply_connected": true,
+      "orientation_preserving": false
+    },
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/gallery-5-25-glide.json"
+    },
+    "motions_latex": null,
+    "title_en": "Regular Pentagon in 25 Parts · single 5-gon",
+    "title_zh": "正五边形 25 等分 · 单块 5 边形",
+    "license_note_en": "Project coordinates and rendering under Apache-2.0. Construction credits are listed separately.",
+    "license_note_zh": "坐标与绘图按 Apache-2.0 许可公开.",
+    "principle_en": "Explicit cyclotomic coordinates for Fedor Kuyanov's glide-reflection construction.",
+    "principle_zh": "沿用 Fedor Kuyanov 的滑移反射构造, 给出显式分圆坐标.",
+    "verification": {
+      "status": "exact_symbolic",
+      "badge_en": "Exact coordinates",
+      "badge_zh": "精确坐标",
+      "details_en": "Exact cyclotomic coordinates verified by directed boundary cancellation.",
+      "details_zh": "分圆整数坐标已通过有向边界抵消精确核验."
+    }
+  },
+  {
+    "id": "gallery-7-35-glide",
+    "n": 7,
+    "k": 35,
+    "featured": false,
+    "contributors": [
+      "kuyanov",
+      "polygon-dissection-repo"
+    ],
+    "contribution_type": "construction",
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "label_en": "Coordinates",
+        "label_zh": "精确坐标",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/7-35/glide.json"
+      },
+      {
+        "label_en": "One part",
+        "label_zh": "单份图",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/7-35/glide-focus.svg"
+      },
+      {
+        "label_en": "Sources and credits",
+        "label_zh": "构造与坐标的来源",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/SOURCES.md"
+      }
+    ],
+    "topology": {
+      "closed_components": 1,
+      "edge_components": 1,
+      "raw_cells": 1,
+      "vertices": 7,
+      "connected": true,
+      "path_connected": true,
+      "simply_connected": true,
+      "orientation_preserving": false
+    },
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/gallery-7-35-glide.json"
+    },
+    "motions_latex": null,
+    "title_en": "Regular Heptagon in 35 Parts · single 7-gon",
+    "title_zh": "正七边形 35 等分 · 单块 7 边形",
+    "license_note_en": "Project coordinates and rendering under Apache-2.0. Construction credits are listed separately.",
+    "license_note_zh": "坐标与绘图按 Apache-2.0 许可公开.",
+    "principle_en": "Explicit cyclotomic coordinates for Fedor Kuyanov's glide-reflection construction.",
+    "principle_zh": "沿用 Fedor Kuyanov 的滑移反射构造, 给出显式分圆坐标.",
+    "verification": {
+      "status": "exact_symbolic",
+      "badge_en": "Exact coordinates",
+      "badge_zh": "精确坐标",
+      "details_en": "Exact cyclotomic coordinates verified by directed boundary cancellation.",
+      "details_zh": "分圆整数坐标已通过有向边界抵消精确核验."
+    }
+  },
+  {
+    "id": "gallery-7-49-glide",
+    "n": 7,
+    "k": 49,
+    "featured": false,
+    "contributors": [
+      "kuyanov",
+      "polygon-dissection-repo"
+    ],
+    "contribution_type": "construction",
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "label_en": "Coordinates",
+        "label_zh": "精确坐标",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/7-49/glide.json"
+      },
+      {
+        "label_en": "One part",
+        "label_zh": "单份图",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/7-49/glide-focus.svg"
+      },
+      {
+        "label_en": "Sources and credits",
+        "label_zh": "构造与坐标的来源",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/SOURCES.md"
+      }
+    ],
+    "topology": {
+      "closed_components": 1,
+      "edge_components": 1,
+      "raw_cells": 1,
+      "vertices": 9,
+      "connected": true,
+      "path_connected": true,
+      "simply_connected": true,
+      "orientation_preserving": false
+    },
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/gallery-7-49-glide.json"
+    },
+    "motions_latex": null,
+    "title_en": "Regular Heptagon in 49 Parts · single 9-gon",
+    "title_zh": "正七边形 49 等分 · 单块 9 边形",
+    "license_note_en": "Project coordinates and rendering under Apache-2.0. Construction credits are listed separately.",
+    "license_note_zh": "坐标与绘图按 Apache-2.0 许可公开.",
+    "principle_en": "Explicit cyclotomic coordinates for Fedor Kuyanov's glide-reflection construction.",
+    "principle_zh": "沿用 Fedor Kuyanov 的滑移反射构造, 给出显式分圆坐标.",
+    "verification": {
+      "status": "exact_symbolic",
+      "badge_en": "Exact coordinates",
+      "badge_zh": "精确坐标",
+      "details_en": "Exact cyclotomic coordinates verified by directed boundary cancellation.",
+      "details_zh": "分圆整数坐标已通过有向边界抵消精确核验."
+    }
+  },
+  {
+    "id": "gallery-8-40-strip",
+    "n": 8,
+    "k": 40,
+    "featured": false,
+    "contributors": [
+      "kuyanov",
+      "schoen",
+      "polygon-dissection-repo"
+    ],
+    "contribution_type": "construction",
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "label_en": "Coordinates",
+        "label_zh": "精确坐标",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/8-40/strip.json"
+      },
+      {
+        "label_en": "One part",
+        "label_zh": "单份图",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/8-40/strip-focus.svg"
+      },
+      {
+        "label_en": "Sources and credits",
+        "label_zh": "构造与坐标的来源",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/SOURCES.md"
+      }
+    ],
+    "topology": {
+      "closed_components": 1,
+      "edge_components": 1,
+      "raw_cells": 1,
+      "vertices": 8,
+      "connected": true,
+      "path_connected": true,
+      "simply_connected": true,
+      "orientation_preserving": true
+    },
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/gallery-8-40-strip.json"
+    },
+    "motions_latex": null,
+    "title_en": "Regular Octagon in 40 Parts · single 8-gon",
+    "title_zh": "正八边形 40 等分 · 单块 8 边形",
+    "license_note_en": "Project coordinates and rendering under Apache-2.0. Construction credits are listed separately.",
+    "license_note_zh": "坐标与绘图按 Apache-2.0 许可公开.",
+    "principle_en": "Adapt Kuyanov’s strips to the octagon using the symmetry of the strips. See Schoen for the rhombi.",
+    "principle_zh": "利用条带的对称性, 将 Kuyanov 的条带构造用在正八边形上. 菱形拼法可参看 Schoen.",
+    "verification": {
+      "status": "exact_symbolic",
+      "badge_en": "Exact coordinates",
+      "badge_zh": "精确坐标",
+      "details_en": "Exact cyclotomic coordinates verified by directed boundary cancellation.",
+      "details_zh": "分圆整数坐标已通过有向边界抵消精确核验."
+    }
+  },
+  {
+    "id": "gallery-8-80-strip",
+    "n": 8,
+    "k": 80,
+    "featured": false,
+    "contributors": [
+      "kuyanov",
+      "schoen",
+      "polygon-dissection-repo"
+    ],
+    "contribution_type": "construction",
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "label_en": "Coordinates",
+        "label_zh": "精确坐标",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/8-80/strip.json"
+      },
+      {
+        "label_en": "One part",
+        "label_zh": "单份图",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/8-80/strip-focus.svg"
+      },
+      {
+        "label_en": "Sources and credits",
+        "label_zh": "构造与坐标的来源",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/SOURCES.md"
+      }
+    ],
+    "topology": {
+      "closed_components": 1,
+      "edge_components": 1,
+      "raw_cells": 1,
+      "vertices": 6,
+      "connected": true,
+      "path_connected": true,
+      "simply_connected": true,
+      "orientation_preserving": false
+    },
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/gallery-8-80-strip.json"
+    },
+    "motions_latex": null,
+    "title_en": "Regular Octagon in 80 Parts · single 6-gon",
+    "title_zh": "正八边形 80 等分 · 单块 6 边形",
+    "license_note_en": "Project coordinates and rendering under Apache-2.0. Construction credits are listed separately.",
+    "license_note_zh": "坐标与绘图按 Apache-2.0 许可公开.",
+    "principle_en": "Adapt Kuyanov’s strips to the octagon using the symmetry of the strips. See Schoen for the rhombi.",
+    "principle_zh": "利用条带的对称性, 将 Kuyanov 的条带构造用在正八边形上. 菱形拼法可参看 Schoen.",
+    "verification": {
+      "status": "exact_symbolic",
+      "badge_en": "Exact coordinates",
+      "badge_zh": "精确坐标",
+      "details_en": "Exact cyclotomic coordinates verified by directed boundary cancellation.",
+      "details_zh": "分圆整数坐标已通过有向边界抵消精确核验."
+    }
+  },
+  {
+    "id": "gallery-9-27-rhombi",
+    "n": 9,
+    "k": 27,
+    "featured": false,
+    "contributors": [
+      "kuyanov",
+      "polygon-dissection-repo"
+    ],
+    "contribution_type": "construction",
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "label_en": "Coordinates",
+        "label_zh": "精确坐标",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/9-27/rhombi.json"
+      },
+      {
+        "label_en": "One part",
+        "label_zh": "单份图",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/9-27/rhombi-focus.svg"
+      },
+      {
+        "label_en": "Sources and credits",
+        "label_zh": "构造与坐标的来源",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/SOURCES.md"
+      }
+    ],
+    "topology": {
+      "closed_components": 1,
+      "edge_components": 1,
+      "raw_cells": 1,
+      "vertices": 7,
+      "connected": true,
+      "path_connected": true,
+      "simply_connected": true,
+      "orientation_preserving": false
+    },
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/gallery-9-27-rhombi.json"
+    },
+    "motions_latex": null,
+    "title_en": "Regular Nonagon in 27 Parts · single equilateral heptagon",
+    "title_zh": "正九边形 27 等分 · 单块等边七边形",
+    "license_note_en": "Project coordinates and rendering under Apache-2.0. Construction credits are listed separately.",
+    "license_note_zh": "坐标与绘图按 Apache-2.0 许可公开.",
+    "principle_en": "Uses Kuyanov's glide reflection with an equilateral heptagon prototype. Under the restriction to 27 congruent simple equilateral polygons, seven vertices is the exact minimum.",
+    "principle_zh": "沿用 Kuyanov 的滑移反射并选用等边七边形作为原型. 在正九边形分为 27 个全等简单等边多边形的限制下, 七个角达到精确下界.",
+    "verification": {
+      "status": "exact_symbolic",
+      "badge_en": "Exact coordinates",
+      "badge_zh": "精确坐标",
+      "details_en": "Exact cyclotomic coordinates verified by directed boundary cancellation.",
+      "details_zh": "分圆整数坐标已通过有向边界抵消精确核验."
+    }
+  },
+  {
+    "id": "gallery-9-45-glide",
+    "n": 9,
+    "k": 45,
+    "featured": false,
+    "contributors": [
+      "kuyanov",
+      "polygon-dissection-repo"
+    ],
+    "contribution_type": "construction",
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "label_en": "Coordinates",
+        "label_zh": "精确坐标",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/9-45/glide.json"
+      },
+      {
+        "label_en": "One part",
+        "label_zh": "单份图",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/9-45/glide-focus.svg"
+      },
+      {
+        "label_en": "Sources and credits",
+        "label_zh": "构造与坐标的来源",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/SOURCES.md"
+      }
+    ],
+    "topology": {
+      "closed_components": 1,
+      "edge_components": 1,
+      "raw_cells": 1,
+      "vertices": 7,
+      "connected": true,
+      "path_connected": true,
+      "simply_connected": true,
+      "orientation_preserving": false
+    },
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/gallery-9-45-glide.json"
+    },
+    "motions_latex": null,
+    "title_en": "Regular Nonagon in 45 Parts · single 7-gon",
+    "title_zh": "正九边形 45 等分 · 单块 7 边形",
+    "license_note_en": "Project coordinates and rendering under Apache-2.0. Construction credits are listed separately.",
+    "license_note_zh": "坐标与绘图按 Apache-2.0 许可公开.",
+    "principle_en": "Explicit cyclotomic coordinates for Fedor Kuyanov's glide-reflection construction.",
+    "principle_zh": "沿用 Fedor Kuyanov 的滑移反射构造, 给出显式分圆坐标.",
+    "verification": {
+      "status": "exact_symbolic",
+      "badge_en": "Exact coordinates",
+      "badge_zh": "精确坐标",
+      "details_en": "Exact cyclotomic coordinates verified by directed boundary cancellation.",
+      "details_zh": "分圆整数坐标已通过有向边界抵消精确核验."
+    }
+  },
+  {
+    "id": "gallery-10-25-alternating",
+    "n": 10,
+    "k": 25,
+    "featured": false,
+    "contributors": [
+      "schoen",
+      "weber",
+      "polygon-dissection-repo"
+    ],
+    "contribution_type": "construction",
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "label_en": "Coordinates",
+        "label_zh": "精确坐标",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/10-25/alternating.json"
+      },
+      {
+        "label_en": "One part",
+        "label_zh": "单份图",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/10-25/alternating-focus.svg"
+      },
+      {
+        "label_en": "Sources and credits",
+        "label_zh": "构造与坐标的来源",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/SOURCES.md"
+      }
+    ],
+    "topology": {
+      "closed_components": 1,
+      "edge_components": 1,
+      "raw_cells": 1,
+      "vertices": 10,
+      "connected": true,
+      "path_connected": true,
+      "simply_connected": true,
+      "orientation_preserving": false
+    },
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/gallery-10-25-alternating.json"
+    },
+    "motions_latex": null,
+    "title_en": "Regular Decagon in 25 Parts · alternating strips",
+    "title_zh": "正十边形 25 等分 · 交错条带",
+    "license_note_en": "Project coordinates and rendering under Apache-2.0. Construction credits are listed separately.",
+    "license_note_zh": "坐标与绘图按 Apache-2.0 许可公开.",
+    "principle_en": "The four alternating steps extend Weber’s hexagonal rings to the decagon. See also Schoen’s rosettes.",
+    "principle_zh": "以四个交错的步长把 Weber 的六边形环形构造推广到正十边形. 菱形拼法可参看 Schoen.",
+    "verification": {
+      "status": "exact_symbolic",
+      "badge_en": "Exact coordinates",
+      "badge_zh": "精确坐标",
+      "details_en": "Exact cyclotomic coordinates verified by directed boundary cancellation.",
+      "details_zh": "分圆整数坐标已通过有向边界抵消精确核验."
+    }
+  },
+  {
+    "id": "gallery-10-60-alternating",
+    "n": 10,
+    "k": 60,
+    "featured": false,
+    "contributors": [
+      "schoen",
+      "weber",
+      "polygon-dissection-repo"
+    ],
+    "contribution_type": "construction",
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "label_en": "Coordinates",
+        "label_zh": "精确坐标",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/10-60/alternating.json"
+      },
+      {
+        "label_en": "One part",
+        "label_zh": "单份图",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/10-60/alternating-focus.svg"
+      },
+      {
+        "label_en": "Sources and credits",
+        "label_zh": "构造与坐标的来源",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/SOURCES.md"
+      }
+    ],
+    "topology": {
+      "closed_components": 1,
+      "edge_components": 1,
+      "raw_cells": 1,
+      "vertices": 10,
+      "connected": true,
+      "path_connected": true,
+      "simply_connected": true,
+      "orientation_preserving": false
+    },
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/gallery-10-60-alternating.json"
+    },
+    "motions_latex": null,
+    "title_en": "Regular Decagon in 60 Parts · alternating strips",
+    "title_zh": "正十边形 60 等分 · 交错条带",
+    "license_note_en": "Project coordinates and rendering under Apache-2.0. Construction credits are listed separately.",
+    "license_note_zh": "坐标与绘图按 Apache-2.0 许可公开.",
+    "principle_en": "The four alternating steps extend Weber’s hexagonal rings to the decagon. See also Schoen’s rosettes.",
+    "principle_zh": "以四个交错的步长把 Weber 的六边形环形构造推广到正十边形. 菱形拼法可参看 Schoen.",
+    "verification": {
+      "status": "exact_symbolic",
+      "badge_en": "Exact coordinates",
+      "badge_zh": "精确坐标",
+      "details_en": "Exact cyclotomic coordinates verified by directed boundary cancellation.",
+      "details_zh": "分圆整数坐标已通过有向边界抵消精确核验."
+    }
+  },
+  {
+    "id": "gallery-8-12-pair",
+    "n": 8,
+    "k": 12,
+    "featured": false,
+    "contributors": [
+      "kuyanov",
+      "polygon-dissection-repo"
+    ],
+    "contribution_type": "construction",
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "label_en": "Coordinates",
+        "label_zh": "精确坐标",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/8-12/pair.json"
+      },
+      {
+        "label_en": "One part",
+        "label_zh": "单份图",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/8-12/pair-focus.svg"
+      },
+      {
+        "label_en": "Sources and credits",
+        "label_zh": "构造与坐标的来源",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/SOURCES.md"
+      }
+    ],
+    "topology": {
+      "closed_components": 2,
+      "edge_components": 2,
+      "raw_cells": 2,
+      "vertices": 16,
+      "connected": false,
+      "path_connected": false,
+      "simply_connected": false,
+      "orientation_preserving": true
+    },
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/gallery-8-12-pair.json"
+    },
+    "motions_latex": null,
+    "title_en": "Regular Octagon in 12 Parts · two bent strips per part",
+    "title_zh": "正八边形 12 等分 · 每份两条折带",
+    "license_note_en": "Project coordinates and rendering under Apache-2.0. Construction credits are listed separately.",
+    "license_note_zh": "坐标与绘图按 Apache-2.0 许可公开.",
+    "principle_en": "Pair two opposite strips as in Kuyanov’s dodecagon.",
+    "principle_zh": "沿用 Kuyanov 正十二边形的构造, 把相对的两条折带合成一份.",
+    "verification": {
+      "status": "exact_symbolic",
+      "badge_en": "Exact coordinates",
+      "badge_zh": "精确坐标",
+      "details_en": "Exact cyclotomic coordinates verified by directed boundary cancellation.",
+      "details_zh": "分圆整数坐标已通过有向边界抵消精确核验."
+    }
+  },
+  {
+    "id": "gallery-8-12-three",
+    "n": 8,
+    "k": 12,
+    "featured": false,
+    "contributors": [
+      "4454aa",
+      "kermanx",
+      "analysis-chaoli",
+      "polygon-dissection-repo"
+    ],
+    "contribution_type": "construction",
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "label_en": "Coordinates",
+        "label_zh": "精确坐标",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/8-12/three.json"
+      },
+      {
+        "label_en": "One part",
+        "label_zh": "单份图",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/8-12/three-focus.svg"
+      },
+      {
+        "label_en": "Sources and credits",
+        "label_zh": "构造与坐标的来源",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/SOURCES.md"
+      }
+    ],
+    "topology": {
+      "closed_components": 2,
+      "edge_components": 3,
+      "raw_cells": 3,
+      "vertices": 12,
+      "connected": false,
+      "path_connected": false,
+      "simply_connected": false,
+      "orientation_preserving": true
+    },
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/gallery-8-12-three.json"
+    },
+    "motions_latex": null,
+    "title_en": "Regular Octagon in 12 Parts · two triangles and a hexagon",
+    "title_zh": "正八边形 12 等分 · 每份 2 个三角形与 1 个六边形",
+    "license_note_en": "Project coordinates and rendering under Apache-2.0. Construction credits are listed separately.",
+    "license_note_zh": "坐标与绘图按 Apache-2.0 许可公开.",
+    "principle_en": "A regrouping of 4454aa’s board, related to Analysis and kermanx.",
+    "principle_zh": "在 4454aa 的构造中重新分组, 另见 Analysis 和 kermanx 的方案.",
+    "verification": {
+      "status": "exact_symbolic",
+      "badge_en": "Exact coordinates",
+      "badge_zh": "精确坐标",
+      "details_en": "Exact cyclotomic coordinates verified by directed boundary cancellation.",
+      "details_zh": "分圆整数坐标已通过有向边界抵消精确核验."
+    }
+  },
+  {
+    "id": "gallery-10-15-two",
+    "n": 10,
+    "k": 15,
+    "featured": false,
+    "contributors": [
+      "analysis-chaoli",
+      "polygon-dissection-repo"
+    ],
+    "contribution_type": "construction",
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "label_en": "Coordinates",
+        "label_zh": "精确坐标",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/10-15/two.json"
+      },
+      {
+        "label_en": "One part",
+        "label_zh": "单份图",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/10-15/two-focus.svg"
+      },
+      {
+        "label_en": "Sources and credits",
+        "label_zh": "构造与坐标的来源",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/SOURCES.md"
+      }
+    ],
+    "topology": {
+      "closed_components": 2,
+      "edge_components": 2,
+      "raw_cells": 2,
+      "vertices": 9,
+      "connected": false,
+      "path_connected": false,
+      "simply_connected": false,
+      "orientation_preserving": true
+    },
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/gallery-10-15-two.json"
+    },
+    "motions_latex": null,
+    "title_en": "Regular Decagon in 15 Parts · a triangle and a hexagon",
+    "title_zh": "正十边形 15 等分 · 每份 1 个三角形与 1 个六边形",
+    "license_note_en": "Project coordinates and rendering under Apache-2.0. Construction credits are listed separately.",
+    "license_note_zh": "坐标与绘图按 Apache-2.0 许可公开.",
+    "principle_en": "Analysis groups a triangle with a hexagon in each copy.",
+    "principle_zh": "Analysis 的构造把一个三角形和一个六边形合成一份.",
+    "verification": {
+      "status": "exact_symbolic",
+      "badge_en": "Exact coordinates",
+      "badge_zh": "精确坐标",
+      "details_en": "Exact cyclotomic coordinates verified by directed boundary cancellation.",
+      "details_zh": "分圆整数坐标已通过有向边界抵消精确核验."
+    }
+  },
+  {
+    "id": "gallery-12-18-pair",
+    "n": 12,
+    "k": 18,
+    "featured": false,
+    "contributors": [
+      "kuyanov",
+      "polygon-dissection-repo"
+    ],
+    "contribution_type": "construction",
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "label_en": "Coordinates",
+        "label_zh": "精确坐标",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/12-18/pair.json"
+      },
+      {
+        "label_en": "One part",
+        "label_zh": "单份图",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/12-18/pair-focus.svg"
+      },
+      {
+        "label_en": "Sources and credits",
+        "label_zh": "构造与坐标的来源",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/SOURCES.md"
+      }
+    ],
+    "topology": {
+      "closed_components": 2,
+      "edge_components": 2,
+      "raw_cells": 2,
+      "vertices": 24,
+      "connected": false,
+      "path_connected": false,
+      "simply_connected": false,
+      "orientation_preserving": true
+    },
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/gallery-12-18-pair.json"
+    },
+    "motions_latex": null,
+    "title_en": "Regular Dodecagon in 18 Parts · two bent strips per part",
+    "title_zh": "正十二边形 18 等分 · 每份两条折带",
+    "license_note_en": "Project coordinates and rendering under Apache-2.0. Construction credits are listed separately.",
+    "license_note_zh": "坐标与绘图按 Apache-2.0 许可公开.",
+    "principle_en": "Pair two opposite strips as in Kuyanov’s dodecagon.",
+    "principle_zh": "沿用 Kuyanov 正十二边形的构造, 把相对的两条折带合成一份.",
+    "verification": {
+      "status": "exact_symbolic",
+      "badge_en": "Exact coordinates",
+      "badge_zh": "精确坐标",
+      "details_en": "Exact cyclotomic coordinates verified by directed boundary cancellation.",
+      "details_zh": "分圆整数坐标已通过有向边界抵消精确核验."
+    }
+  },
+  {
+    "id": "gallery-12-18-three",
+    "n": 12,
+    "k": 18,
+    "featured": false,
+    "contributors": [
+      "4454aa",
+      "kermanx",
+      "analysis-chaoli",
+      "polygon-dissection-repo"
+    ],
+    "contribution_type": "construction",
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "label_en": "Coordinates",
+        "label_zh": "精确坐标",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/12-18/three.json"
+      },
+      {
+        "label_en": "One part",
+        "label_zh": "单份图",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/12-18/three-focus.svg"
+      },
+      {
+        "label_en": "Sources and credits",
+        "label_zh": "构造与坐标的来源",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/SOURCES.md"
+      }
+    ],
+    "topology": {
+      "closed_components": 2,
+      "edge_components": 3,
+      "raw_cells": 3,
+      "vertices": 12,
+      "connected": false,
+      "path_connected": false,
+      "simply_connected": false,
+      "orientation_preserving": true
+    },
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/gallery-12-18-three.json"
+    },
+    "motions_latex": null,
+    "title_en": "Regular Dodecagon in 18 Parts · two triangles and a hexagon",
+    "title_zh": "正十二边形 18 等分 · 每份 2 个三角形与 1 个六边形",
+    "license_note_en": "Project coordinates and rendering under Apache-2.0. Construction credits are listed separately.",
+    "license_note_zh": "坐标与绘图按 Apache-2.0 许可公开.",
+    "principle_en": "A regrouping of 4454aa’s board, related to Analysis and kermanx.",
+    "principle_zh": "在 4454aa 的构造中重新分组, 另见 Analysis 和 kermanx 的方案.",
+    "verification": {
+      "status": "exact_symbolic",
+      "badge_en": "Exact coordinates",
+      "badge_zh": "精确坐标",
+      "details_en": "Exact cyclotomic coordinates verified by directed boundary cancellation.",
+      "details_zh": "分圆整数坐标已通过有向边界抵消精确核验."
+    }
+  },
+  {
+    "id": "gallery-14-21-two",
+    "n": 14,
+    "k": 21,
+    "featured": false,
+    "contributors": [
+      "analysis-chaoli",
+      "polygon-dissection-repo"
+    ],
+    "contribution_type": "construction",
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "label_en": "Coordinates",
+        "label_zh": "精确坐标",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/14-21/two.json"
+      },
+      {
+        "label_en": "One part",
+        "label_zh": "单份图",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/14-21/two-focus.svg"
+      },
+      {
+        "label_en": "Sources and credits",
+        "label_zh": "构造与坐标的来源",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/SOURCES.md"
+      }
+    ],
+    "topology": {
+      "closed_components": 2,
+      "edge_components": 2,
+      "raw_cells": 2,
+      "vertices": 9,
+      "connected": false,
+      "path_connected": false,
+      "simply_connected": false,
+      "orientation_preserving": true
+    },
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/gallery-14-21-two.json"
+    },
+    "motions_latex": null,
+    "title_en": "Regular 14-Gon in 21 Parts · a triangle and a hexagon",
+    "title_zh": "正十四边形 21 等分 · 每份 1 个三角形与 1 个六边形",
+    "license_note_en": "Project coordinates and rendering under Apache-2.0. Construction credits are listed separately.",
+    "license_note_zh": "坐标与绘图按 Apache-2.0 许可公开.",
+    "principle_en": "Analysis groups a triangle with a hexagon in each copy.",
+    "principle_zh": "Analysis 的构造把一个三角形和一个六边形合成一份.",
+    "verification": {
+      "status": "exact_symbolic",
+      "badge_en": "Exact coordinates",
+      "badge_zh": "精确坐标",
+      "details_en": "Exact cyclotomic coordinates verified by directed boundary cancellation.",
+      "details_zh": "分圆整数坐标已通过有向边界抵消精确核验."
+    }
+  },
+  {
+    "id": "gallery-6-10-rectangles",
+    "n": 6,
+    "k": 10,
+    "featured": false,
+    "contributors": [
+      "kuyanov",
+      "polygon-dissection-repo"
+    ],
+    "contribution_type": "construction",
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "label_en": "Coordinates",
+        "label_zh": "精确坐标",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/6-10/rectangles.json"
+      },
+      {
+        "label_en": "One part",
+        "label_zh": "单份图",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/6-10/rectangles-focus.svg"
+      },
+      {
+        "label_en": "Sources and credits",
+        "label_zh": "构造与坐标的来源",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/SOURCES.md"
+      }
+    ],
+    "topology": {
+      "closed_components": 1,
+      "edge_components": 6,
+      "raw_cells": 6,
+      "vertices": 24,
+      "connected": true,
+      "path_connected": true,
+      "simply_connected": false,
+      "orientation_preserving": false
+    },
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/gallery-6-10-rectangles.json"
+    },
+    "motions_latex": null,
+    "title_en": "Regular Hexagon in 10 Parts · rectangles and trapezoids",
+    "title_zh": "正六边形 10 等分 · 矩形与梯形",
+    "license_note_en": "Project coordinates and rendering under Apache-2.0. Construction credits are listed separately.",
+    "license_note_zh": "坐标与绘图按 Apache-2.0 许可公开.",
+    "principle_en": "A variation on Fig. 5 in Kuyanov’s Kvantik article.",
+    "principle_zh": "根据 Kuyanov 在《Kvantik》发表的图 5 改作.",
+    "verification": {
+      "status": "exact_symbolic",
+      "badge_en": "Exact coordinates",
+      "badge_zh": "精确坐标",
+      "details_en": "Exact cyclotomic coordinates verified by directed boundary cancellation.",
+      "details_zh": "分圆整数坐标已通过有向边界抵消精确核验."
+    }
+  },
+  {
+    "id": "gallery-12-20-seven",
+    "n": 12,
+    "k": 20,
+    "featured": false,
+    "contributors": [
+      "4454aa",
+      "kermanx",
+      "polygon-dissection-repo"
+    ],
+    "contribution_type": "construction",
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "label_en": "Coordinates",
+        "label_zh": "精确坐标",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/12-20/seven.json"
+      },
+      {
+        "label_en": "One part",
+        "label_zh": "单份图",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/12-20/seven-focus.svg"
+      },
+      {
+        "label_en": "Sources and credits",
+        "label_zh": "构造与坐标的来源",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/SOURCES.md"
+      }
+    ],
+    "topology": {
+      "closed_components": 6,
+      "edge_components": 7,
+      "raw_cells": 7,
+      "vertices": 31,
+      "connected": false,
+      "path_connected": false,
+      "simply_connected": false,
+      "orientation_preserving": false
+    },
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/gallery-12-20-seven.json"
+    },
+    "motions_latex": null,
+    "title_en": "Regular Dodecagon in 20 Parts · 7 pieces per part",
+    "title_zh": "正十二边形 20 等分 · 每份 7 块",
+    "license_note_en": "Project coordinates and rendering under Apache-2.0. Construction credits are listed separately.",
+    "license_note_zh": "坐标与绘图按 Apache-2.0 许可公开.",
+    "principle_en": "Each part consists of 7 interior-disjoint polygons, found by combining 4454aa’s sector coordinates with kermanx’s line propagation.",
+    "principle_zh": "每份由 7 个互不共边的多边形组成, 结合 4454aa 的扇区坐标与 kermanx 的直线传播方法搜得.",
+    "verification": {
+      "status": "exact_symbolic",
+      "badge_en": "Exact coordinates",
+      "badge_zh": "精确坐标",
+      "details_en": "Exact cyclotomic coordinates verified by directed boundary cancellation.",
+      "details_zh": "分圆整数坐标已通过有向边界抵消精确核验."
+    }
+  },
+  {
+    "id": "gallery-18-30-seven",
+    "n": 18,
+    "k": 30,
+    "featured": false,
+    "contributors": [
+      "4454aa",
+      "kermanx",
+      "polygon-dissection-repo"
+    ],
+    "contribution_type": "construction",
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "label_en": "Coordinates",
+        "label_zh": "精确坐标",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/18-30/seven.json"
+      },
+      {
+        "label_en": "One part",
+        "label_zh": "单份图",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/18-30/seven-focus.svg"
+      },
+      {
+        "label_en": "Sources and credits",
+        "label_zh": "构造与坐标的来源",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/SOURCES.md"
+      }
+    ],
+    "topology": {
+      "closed_components": 6,
+      "edge_components": 7,
+      "raw_cells": 7,
+      "vertices": 31,
+      "connected": false,
+      "path_connected": false,
+      "simply_connected": false,
+      "orientation_preserving": false
+    },
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/gallery-18-30-seven.json"
+    },
+    "motions_latex": null,
+    "title_en": "Regular 18-Gon in 30 Parts · 7 pieces per part",
+    "title_zh": "正十八边形 30 等分 · 每份 7 块",
+    "license_note_en": "Project coordinates and rendering under Apache-2.0. Construction credits are listed separately.",
+    "license_note_zh": "坐标与绘图按 Apache-2.0 许可公开.",
+    "principle_en": "Each part consists of 7 interior-disjoint polygons, found by combining 4454aa’s sector coordinates with kermanx’s line propagation.",
+    "principle_zh": "每份由 7 个互不共边的多边形组成, 结合 4454aa 的扇区坐标与 kermanx 的直线传播方法搜得.",
+    "verification": {
+      "status": "exact_symbolic",
+      "badge_en": "Exact coordinates",
+      "badge_zh": "精确坐标",
+      "details_en": "Exact cyclotomic coordinates verified by directed boundary cancellation.",
+      "details_zh": "分圆整数坐标已通过有向边界抵消精确核验."
+    }
+  },
+  {
+    "id": "gallery-24-40-seven",
+    "n": 24,
+    "k": 40,
+    "featured": false,
+    "contributors": [
+      "4454aa",
+      "kermanx",
+      "polygon-dissection-repo"
+    ],
+    "contribution_type": "construction",
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "label_en": "Coordinates",
+        "label_zh": "精确坐标",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/24-40/seven.json"
+      },
+      {
+        "label_en": "One part",
+        "label_zh": "单份图",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/24-40/seven-focus.svg"
+      },
+      {
+        "label_en": "Sources and credits",
+        "label_zh": "构造与坐标的来源",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/SOURCES.md"
+      }
+    ],
+    "topology": {
+      "closed_components": 6,
+      "edge_components": 7,
+      "raw_cells": 7,
+      "vertices": 31,
+      "connected": false,
+      "path_connected": false,
+      "simply_connected": false,
+      "orientation_preserving": false
+    },
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/gallery-24-40-seven.json"
+    },
+    "motions_latex": null,
+    "title_en": "Regular 24-Gon in 40 Parts · 7 pieces per part",
+    "title_zh": "正二十四边形 40 等分 · 每份 7 块",
+    "license_note_en": "Project coordinates and rendering under Apache-2.0. Construction credits are listed separately.",
+    "license_note_zh": "坐标与绘图按 Apache-2.0 许可公开.",
+    "principle_en": "Each part consists of 7 interior-disjoint polygons, found by combining 4454aa’s sector coordinates with kermanx’s line propagation.",
+    "principle_zh": "每份由 7 个互不共边的多边形组成, 结合 4454aa 的扇区坐标与 kermanx 的直线传播方法搜得.",
+    "verification": {
+      "status": "exact_symbolic",
+      "badge_en": "Exact coordinates",
+      "badge_zh": "精确坐标",
+      "details_en": "Exact cyclotomic coordinates verified by directed boundary cancellation.",
+      "details_zh": "分圆整数坐标已通过有向边界抵消精确核验."
+    }
+  },
+  {
+    "id": "gallery-10-90-pairs",
+    "n": 10,
+    "k": 45,
+    "featured": false,
+    "contributors": [
+      "kuyanov",
+      "polygon-dissection-repo"
+    ],
+    "contribution_type": "construction",
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "label_en": "Coordinates",
+        "label_zh": "精确坐标",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/10-90/pairs.json"
+      },
+      {
+        "label_en": "Equivalent ring construction",
+        "label_zh": "同一分割的逐圈构造",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/10-45/sweep.txt"
+      },
+      {
+        "label_en": "Construction and credits",
+        "label_zh": "构造说明与来源",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/10-90/pairs.txt"
+      }
+    ],
+    "topology": {
+      "closed_components": 1,
+      "edge_components": 1,
+      "raw_cells": 1,
+      "vertices": 6,
+      "connected": true,
+      "path_connected": true,
+      "simply_connected": true,
+      "orientation_preserving": false
+    },
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/gallery-10-90-pairs.json"
+    },
+    "motions_latex": null,
+    "title_en": "Regular Decagon in 45 Parts · ring pairing",
+    "title_zh": "正十边形 45 等分 · 按圈配对",
+    "license_note_en": "Project coordinates and rendering under Apache-2.0. Construction credits are listed separately.",
+    "license_note_zh": "坐标与绘图按 Apache-2.0 许可公开.",
+    "principle_en": "The 90 smaller tiles stay fixed. Pair neighbours starting at either even or odd positions within each ring. The glide reflection follows Kuyanov.",
+    "principle_zh": "固定 90 块小多边形, 在每圈内从奇数位或偶数位开始配对. 滑移反射借鉴 Kuyanov.",
+    "verification": {
+      "status": "exact_symbolic",
+      "badge_en": "Exact coordinates",
+      "badge_zh": "精确坐标",
+      "details_en": "Exact cyclotomic coordinates verified by directed boundary cancellation.",
+      "details_zh": "分圆整数坐标已通过有向边界抵消精确核验."
+    }
+  },
+  {
+    "id": "gallery-14-126-pairs",
+    "n": 14,
+    "k": 63,
+    "featured": false,
+    "contributors": [
+      "kuyanov",
+      "polygon-dissection-repo"
+    ],
+    "contribution_type": "construction",
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "label_en": "Coordinates",
+        "label_zh": "精确坐标",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/14-126/pairs.json"
+      },
+      {
+        "label_en": "Equivalent ring construction",
+        "label_zh": "同一分割的逐圈构造",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/14-63/sweep.txt"
+      },
+      {
+        "label_en": "Construction and credits",
+        "label_zh": "构造说明与来源",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/14-126/pairs.txt"
+      }
+    ],
+    "topology": {
+      "closed_components": 1,
+      "edge_components": 1,
+      "raw_cells": 1,
+      "vertices": 8,
+      "connected": true,
+      "path_connected": true,
+      "simply_connected": true,
+      "orientation_preserving": false
+    },
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/gallery-14-126-pairs.json"
+    },
+    "motions_latex": null,
+    "title_en": "Regular 14-Gon in 63 Parts · ring pairing",
+    "title_zh": "正十四边形 63 等分 · 按圈配对",
+    "license_note_en": "Project coordinates and rendering under Apache-2.0. Construction credits are listed separately.",
+    "license_note_zh": "坐标与绘图按 Apache-2.0 许可公开.",
+    "principle_en": "The 126 smaller tiles stay fixed. Pair neighbours starting at either even or odd positions within each ring. The glide reflection follows Kuyanov.",
+    "principle_zh": "固定 126 块小多边形, 在每圈内从奇数位或偶数位开始配对. 滑移反射借鉴 Kuyanov.",
+    "verification": {
+      "status": "exact_symbolic",
+      "badge_en": "Exact coordinates",
+      "badge_zh": "精确坐标",
+      "details_en": "Exact cyclotomic coordinates verified by directed boundary cancellation.",
+      "details_zh": "分圆整数坐标已通过有向边界抵消精确核验."
+    }
+  },
+  {
+    "id": "decagon-8-knop",
+    "n": 10,
+    "k": 8,
+    "featured": false,
+    "contributors": [
+      "knop"
+    ],
+    "contribution_type": "construction",
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "label_en": "Knop’s exact data",
+        "label_zh": "Knop 提交的精确数据",
+        "url": "https://github.com/dtq1997/polygon-dissection/issues/1"
+      }
+    ],
+    "topology": {
+      "closed_components": 24,
+      "edge_components": 54,
+      "raw_cells": 971,
+      "vertices": 3168,
+      "connected": false,
+      "path_connected": false,
+      "simply_connected": false,
+      "orientation_preserving": false
+    },
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/decagon-8-knop.json"
+    },
+    "motions_latex": null,
+    "title_en": "Regular Decagon in 8 Parts · 54 pieces per part",
+    "title_zh": "正十边形八等分 · 每份 54 块",
+    "license_note_en": "Drawn from the coordinates contributed by Konstantin Knop in GitHub issue 1.",
+    "license_note_zh": "据 Konstantin Knop 在 GitHub 第 1 条投稿中提供的坐标重绘.",
+    "principle_en": "Knop gave 971 convex cells for a single part. Join cells along shared segments to get 54 interior components. No claim of optimality.",
+    "principle_zh": "Knop 给出了每份的 971 个凸多边形. 合并共享线段的部分后得到 54 个内部分支, 未声称最优.",
+    "verification": {
+      "status": "exact_symbolic",
+      "badge_en": "Exact coordinates",
+      "badge_zh": "精确坐标",
+      "details_en": "Exact cyclotomic coordinates verified by directed boundary cancellation; joining cells across positive-length shared edges gives 54 interior components.",
+      "details_zh": "原始精确分圆坐标已通过有向边界抵消复算, 按共享正长度边合并得 54 个内部分支."
+    }
+  },
+  {
+    "id": "pentagon-15-kuyanov",
+    "n": 5,
+    "k": 15,
+    "featured": false,
+    "contributors": [
+      "kuyanov",
+      "polygon-dissection-repo"
+    ],
+    "contribution_type": "construction",
+    "date": "2026-12-25",
+    "sources": [
+      {
+        "label_en": "Kuyanov’s original diagram",
+        "label_zh": "Kuyanov 的原图",
+        "url": "https://www.facebook.com/photo/?fbid=122205450044597369&set=pcb.122205450134597369"
+      },
+      {
+        "label_en": "Sources and credits",
+        "label_zh": "构造与坐标的来源",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/SOURCES.md"
+      }
+    ],
+    "topology": {
+      "closed_components": 1,
+      "edge_components": 1,
+      "raw_cells": 1,
+      "vertices": 5,
+      "connected": true,
+      "path_connected": true,
+      "simply_connected": true,
+      "orientation_preserving": false
+    },
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/pentagon-15-kuyanov.json"
+    },
+    "motions_latex": null,
+    "title_en": "Regular Pentagon in 15 Parts · single pentagon",
+    "title_zh": "正五边形 15 等分 · 单块五边形",
+    "license_note_en": "Reconstructed from Fedor Kuyanov’s diagram. Original image linked separately.",
+    "license_note_zh": "根据 Fedor Kuyanov 原图重建坐标, 原图见链接.",
+    "principle_en": "With $r=\\mathrm e^{2\\pi\\mathrm i/5}$ and $v=3/(1-r)$, take the pentagon with vertices $v,v+r^{-1},1,1+r,v-1$. Apply the glide reflection $z\\mapsto 1+\\overline{z-v}$ zero, one or two times, then rotate by multiples of $72^\\circ$.",
+    "principle_zh": "令 $r = \\mathrm{e}^{2\\pi\\mathrm{i}/5}$ 与 $v = 3/(1-r)$, 取顶点为 $v, v+r^{-1}, 1, 1+r, v-1$ 的五边形, 依次作零次, 一次或两次滑移反射 $z \\mapsto 1 + \\overline{z-v}$, 再绕中心旋转 $72^\\circ$ 的整数倍.",
+    "verification": {
+      "status": "exact_symbolic",
+      "badge_en": "Exact coordinates",
+      "badge_zh": "精确坐标",
+      "details_en": "Exact coordinates for the pentagon glide-reflection family are verified in Lean.",
+      "details_zh": "正五边形的滑移反射族已在 Lean 中完成精确验证."
+    }
+  },
+  {
+    "id": "heptagon-21-equilateral",
+    "n": 7,
+    "k": 21,
+    "featured": false,
+    "contributors": [
+      "kuyanov",
+      "polygon-dissection-repo"
+    ],
+    "contribution_type": "construction",
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "label_en": "Coordinates and construction (gallery/7-21)",
+        "label_zh": "构造与精确坐标 (gallery/7-21)",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/7-21/README.md"
+      },
+      {
+        "label_en": "Kuyanov’s nonagon diagram",
+        "label_zh": "Kuyanov 的正九边形原图",
+        "url": "https://www.facebook.com/photo/?fbid=122205450038597369&set=pcb.122205450134597369"
+      }
+    ],
+    "topology": {
+      "closed_components": 1,
+      "edge_components": 1,
+      "raw_cells": 1,
+      "vertices": 9,
+      "connected": true,
+      "path_connected": true,
+      "simply_connected": true,
+      "orientation_preserving": false
+    },
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/heptagon-21-equilateral.json"
+    },
+    "motions_latex": "$z \\mapsto r^j G^m(z),\\; G(z) = 1 + 2r - r\\bar{z},\\; r = \\mathrm{e}^{2\\pi\\mathrm{i}/7}$",
+    "title_en": "Regular Heptagon in 21 Parts · single equilateral nonagon",
+    "title_zh": "正七边形 21 等分 · 单块等边九边形",
+    "license_note_en": "Drawn locally from the exact closed-form coordinates in gallery/7-21/README.md; glide reflection credited to Fedor Kuyanov.",
+    "license_note_zh": "依据 gallery/7-21/README.md 的闭式精确坐标绘制, 滑移反射构想归功于 Fedor Kuyanov.",
+    "principle_en": "With $r = \\mathrm{e}^{2\\pi\\mathrm{i}/7}$ and $\\ell = |1 - r|$ inside the heptagon with vertices $3r^j$, joins $A = 2 + \\bar{r}$ to $B = 1 - r$ by three segments of length $\\ell$, closes the equilateral nonagon via $z \\mapsto 1 + r(z - 1)$, and applies $G(z) = 1 + 2r - r\\bar{z}$ for $m = 0, 1, 2$ with 7-fold rotation.",
+    "principle_zh": "令 $r = \\mathrm{e}^{2\\pi\\mathrm{i}/7}$ 与 $\\ell = |1 - r|$, 在顶点为 $3r^j$ 的正七边形内以三段等长 $\\ell$ 的折线连接 $A = 2 + \\bar{r}$ 与 $B = 1 - r$, 经 $z \\mapsto 1 + r(z - 1)$ 围成简单等边九边形, 再对 $m = 0, 1, 2$ 施加滑移反射 $G(z) = 1 + 2r - r\\bar{z}$ 与七重旋转.",
+    "verification": {
+      "status": "exact_symbolic",
+      "badge_en": "Exact coordinates",
+      "badge_zh": "精确坐标",
+      "details_en": "Exact algebraic vertices verified with equal side lengths $\\ell = |1 - r|$, zero area residual ($< 10^{-15}$), and single-cover check.",
+      "details_zh": "九条边长严格等于 $\\ell = |1 - r|$, 面积残差小于 $10^{-15}$, 并已通过单重覆盖核验."
+    }
+  }
+]

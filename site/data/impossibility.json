@@ -1,0 +1,459 @@
+[
+  {
+    "id": "imp-trisection-dtq",
+    "scope": "unconditional",
+    "track": "ai_ladder",
+    "level": "Lv.2",
+    "covers_full_statement": true,
+    "title_en": "Complete Trisection Criterion",
+    "title_zh": "一般正多边形三等分充要条件",
+    "statement_en": "For every integer $n \\geqslant 3$, a regular $n$-gon can be dissected into $3$ congruent parts if and only if $n = 4$ or $3 \\mid n$.",
+    "statement_zh": "对任意整数 $n \\geqslant 3$, 正 $n$ 边形在允许不连通与反射的意义下可分割为 3 个全等部分, 当且仅当 $n = 4$ 或 $3 \\mid n$.",
+    "restriction_en": "None (unconditional under the general problem definition allowing disconnected parts, holes, and reflections).",
+    "restriction_zh": "无额外限制, 在一般问题定义下无条件成立.",
+    "scope_en": "$k = 3,\\; n \\neq 4,\\; 3 \\nmid n$",
+    "scope_zh": "$k = 3,\\; n \\neq 4,\\; 3 \\nmid n$",
+    "predicate": {
+      "type": "trisection_impossible"
+    },
+    "formalization_note_en": "Completely formalized in Lean 4 (`RegularPolygon/Three.lean`, `sorry_count = 0`, standard axioms only) covering the original planar geometric statement. Registered in Palomar (`PALOMAR-2026-12-24-000095`).",
+    "formalization_note_zh": "已在 Lean 4 中完整形式化覆盖原始平面几何命题 (`RegularPolygon/Three.lean`, 无 `sorry`, 仅用标准公理), 已登记于 Palomar (`PALOMAR-2026-12-24-000095`).",
+    "method_en": "Analyzes signed endpoint measures (planar flag measures, cf. Lev–Liu) along edge directions of the regular $n$-gon, combined with cyclotomic field properties and rational real-part obstructions to force either $n = 4$ or $3 \\mid n$.",
+    "method_zh": "对正 $n$ 边形各边方向上的有符号端点测度, 即平面情形的旗测度 做定向抵消分析, 结合分圆域性质与有理实部障碍强制推出 $n = 4$ 或 $3 \\mid n$.",
+    "contributors": [
+      "polygon-dissection-repo"
+    ],
+    "date": "2026-12-23",
+    "sources": [
+      {
+        "label_en": "RegularPolygon/Three.lean",
+        "label_zh": "Lean 源码 (Three.lean)",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/RegularPolygon/Three.lean"
+      },
+      {
+        "label_en": "Palomar PALOMAR-2026-12-24-000095",
+        "label_zh": "Palomar 登记",
+        "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000095&version=1"
+      }
+    ]
+  },
+  {
+    "id": "imp-heptagon-5-yingqi",
+    "scope": "unconditional",
+    "track": "ai_ladder",
+    "level": "Lv.1",
+    "covers_full_statement": false,
+    "title_en": "Regular Heptagon Cannot Be Dissected into Five Parts",
+    "title_zh": "正七边形不能五等分",
+    "statement_en": "Even allowing holes, disconnected parts and reflections, five congruent finite unions of closed polygons cannot tile a regular heptagon.",
+    "statement_zh": "即使允许不连通, 带孔和整份反射, 也不能用五个全等的有限闭多边形并铺满正七边形且内部两两不交.",
+    "restriction_en": "No extra assumptions on placement or connectivity.",
+    "restriction_zh": "无额外的摆放或连通性假定.",
+    "scope_en": "$(n,k)=(7,5)$",
+    "scope_zh": "$(n,k)=(7,5)$",
+    "predicate": {
+      "type": "explicit_pairs",
+      "pairs": [
+        [
+          7,
+          5
+        ]
+      ]
+    },
+    "formalization_note_en": "Libra’s proof was independently checked in sections, including reruns of the finite exclusions. The review supports the unrestricted conclusion. The Lean files cover only parts of the proof. No peer review is claimed.",
+    "formalization_note_zh": "原证明由 Libra 给出, 有限排除计算已经独立复跑复核. Lean 仅覆盖部分引理, 尚无全篇形式化.",
+    "method_en": "Reduces any hypothetical 5-part dissection to the existence of two parts related by a non-identity symmetry of the heptagon, then splits into a rotation-partner branch (84 angle sets / 1,032 systems) and a reflection-partner branch (endpoint-matrix rank bounds plus interval-arithmetic strip exclusion).",
+    "method_zh": "先将假想的五等分归约到存在由母图非恒等对称联系的两份, 再分为旋转伙伴分支 (84 组角度, 1,032 个方程组) 与反射伙伴分支 (端点矩阵秩下界结合角带区间排除).",
+    "contributors": [
+      "yingqi-z20"
+    ],
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "label_en": "yingqi-z20 (heptagon5/README.md)",
+        "label_zh": "yingqi-z20 正七边形五等分说明",
+        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/main/heptagon5/README.md"
+      },
+      {
+        "label_en": "Verification Report (VERIFICATION.md)",
+        "label_zh": "复核范围说明",
+        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/main/VERIFICATION.md"
+      },
+      {
+        "label_en": "Libra · case analysis",
+        "label_zh": "Libra 的分支证明",
+        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/6268c958b1847d7534e9d963d622cc59166c8469/oddsmall/分支总表.md"
+      }
+    ]
+  },
+  {
+    "id": "imp-basit-langi-2024",
+    "scope": "restricted",
+    "track": "human_traditional",
+    "level": "peer_reviewed",
+    "covers_full_statement": true,
+    "title_en": "Trisection of Regular $n$-Gons by Three Closed Discs",
+    "title_zh": "闭圆盘型三等分的必要性与旋转刚性",
+    "statement_en": "For $n = 3$ or $n \\geqslant 5$, a regular $n$-gon admits a monohedral tiling by $3$ congruent parts homeomorphic to a closed disc if and only if $3 \\mid n$, and the three parts must be cyclically permuted by a $120^\\circ$ rotation about the center.",
+    "statement_zh": "当 $n = 3$ 或 $n \\geqslant 5$ 时, 正 $n$ 边形能分成 3 个同胚于闭圆盘的全等区域当且仅当 $3 \\mid n$, 且三份必由绕中心旋转 $120^\\circ$ 彼此轮换.",
+    "restriction_en": "Requires each part to be homeomorphic to a closed topological disc (connected and simply connected).",
+    "restriction_zh": "限定每份同胚于闭圆盘, 即连通且单连通.",
+    "scope_en": "$k = 3,\\; n \\neq 4,\\; 3 \\nmid n$, closed-disc tiles only",
+    "scope_zh": "$k = 3,\\; n \\neq 4,\\; 3 \\nmid n$, 仅限闭圆盘",
+    "predicate": {
+      "type": "trisection_impossible"
+    },
+    "formalization_note_en": "Peer-reviewed human proof published in Aequationes mathematicae 98 (2024), 535–555.",
+    "formalization_note_zh": "传统同行评审论文, 正式发表于 Aequationes mathematicae 98 (2024), 535–555.",
+    "method_en": "Combines topological analysis of boundary arcs meeting the polygon perimeter with symmetry arguments on monohedral disc tilings.",
+    "method_zh": "结合拼块边界弧与母图周界的拓扑交接分析及单形圆盘铺砌对称性论证.",
+    "contributors": [
+      "basit-langi"
+    ],
+    "date": "2024",
+    "sources": [
+      {
+        "label_en": "Aequationes Math. 2024 (DOI)",
+        "label_zh": "Aequationes Math. 2024 (DOI)",
+        "url": "https://doi.org/10.1007/s00010-023-00973-y"
+      },
+      {
+        "label_en": "arXiv:2109.14264",
+        "label_zh": "arXiv:2109.14264",
+        "url": "https://arxiv.org/abs/2109.14264"
+      }
+    ]
+  },
+  {
+    "id": "imp-maltby-1994",
+    "scope": "restricted",
+    "track": "human_traditional",
+    "level": "peer_reviewed",
+    "covers_full_statement": true,
+    "title_en": "Rigidity of Square Trisection into Closed Discs",
+    "title_zh": "正方形闭圆盘三等分的矩形刚性",
+    "statement_en": "Any dissection of a rectangle (and in particular a square) into $3$ congruent parts homeomorphic to a closed disc must consist of three congruent rectangles.",
+    "statement_zh": "将矩形 (特别是正方形) 分成 3 个同胚于闭圆盘的全等部分时, 每块必为矩形.",
+    "restriction_en": "Rigidity theorem under topological disc restriction ($n = 4, k = 3$); does not forbid the trivial rectangular dissection.",
+    "restriction_zh": "闭圆盘拓扑限制下的刚性定理 ($n = 4, k = 3$), 排除所有非矩形闭圆盘拼块.",
+    "scope_en": "$(n, k) = (4, 3)$, closed-disc tiles only",
+    "scope_zh": "$(n, k) = (4, 3)$, 仅限闭圆盘",
+    "predicate": {
+      "type": "explicit_pairs",
+      "pairs": [
+        [
+          4,
+          3
+        ]
+      ]
+    },
+    "formalization_note_en": "Peer-reviewed publication in Journal of Combinatorial Theory, Series A 66 (1994), 40–52.",
+    "formalization_note_zh": "正式发表于 Journal of Combinatorial Theory, Series A 66 (1994), 40–52.",
+    "method_en": "Exhaustive combinatorial and geometric analysis of how three congruent topological discs can cover the four corners and edges of a rectangle.",
+    "method_zh": "通过三个全等拓扑圆盘覆盖矩形四角与四边的组合几何分类得证.",
+    "contributors": [
+      "maltby"
+    ],
+    "date": "1994",
+    "sources": [
+      {
+        "label_en": "JCTA 1994 (DOI)",
+        "label_zh": "JCTA 1994 (DOI)",
+        "url": "https://doi.org/10.1016/0097-3165%2894%2990049-3"
+      }
+    ]
+  },
+  {
+    "id": "imp-yuan-maldonado-square-convex",
+    "scope": "restricted",
+    "track": "human_traditional",
+    "level": "peer_reviewed",
+    "covers_full_statement": true,
+    "title_en": "Rigidity of Square Dissections into 5, 7, or 9 Congruent Convex Polygons",
+    "title_zh": "正方形分成 5, 7, 9 个全等凸多边形的矩形刚性",
+    "statement_en": "Any dissection of a square into $k \\in \\{5, 7, 9\\}$ congruent convex polygons must consist of congruent rectangles.",
+    "statement_zh": "将正方形分割为 $k \\in \\{5, 7, 9\\}$ 个全等凸多边形时, 每份必为矩形.",
+    "restriction_en": "Requires every part to be a single convex polygon ($n = 4, k \\in \\{5, 7, 9\\}$).",
+    "restriction_zh": "限定每份为单个凸多边形 ($n = 4, k \\in \\{5, 7, 9\\}$).",
+    "scope_en": "$n = 4,\\; k \\in \\{5, 7, 9\\}$, convex polygons only",
+    "scope_zh": "$n = 4,\\; k \\in \\{5, 7, 9\\}$, 仅限凸多边形",
+    "predicate": {
+      "type": "explicit_pairs",
+      "pairs": [
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          9
+        ]
+      ]
+    },
+    "formalization_note_en": "Peer-reviewed publications in Discrete Mathematics (Yuan, C. T. Zamfirescu & T. I. Zamfirescu 2016 for $k = 5$; Maldonado & Roldán-Pensado 2022 for $k = 7, 9$).",
+    "formalization_note_zh": "同行评审论文, 分别发表于 Discrete Mathematics (Yuan, C. T. Zamfirescu 与 T. I. Zamfirescu 2016 解决 $k = 5$. Maldonado 与 Roldán-Pensado 2022 推进至 $k = 7, 9$).",
+    "method_en": "Angle-sum, vertex-degree, and Euler-characteristic case analysis on tilings of the square by congruent convex polygons.",
+    "method_zh": "利用凸多边形内角和, 顶点度与 Euler 示性数对正方形凸剖分进行几何分类.",
+    "contributors": [
+      "yuan-zamfirescu",
+      "maldonado-roldan"
+    ],
+    "date": "2016–2022",
+    "sources": [
+      {
+        "label_en": "Yuan–Zamfirescu–Zamfirescu 2016",
+        "label_zh": "Yuan 等 2016 (DOI)",
+        "url": "https://doi.org/10.1016/j.disc.2015.08.009"
+      },
+      {
+        "label_en": "Maldonado–Roldán-Pensado 2022",
+        "label_zh": "Maldonado 等 2022 (DOI)",
+        "url": "https://doi.org/10.1016/j.disc.2022.112800"
+      }
+    ]
+  },
+  {
+    "id": "imp-beeson-2018",
+    "scope": "restricted",
+    "track": "human_traditional",
+    "level": "human_preprint",
+    "covers_full_statement": true,
+    "title_en": "No Prime $p > 3$ Congruent-Triangle Tiling of an Equilateral Triangle",
+    "title_zh": "正三角形不能分成大于 3 的素数个全等三角形",
+    "statement_en": "An equilateral triangle cannot be tiled by $p$ congruent triangles for any prime $p > 3$ (e.g. $p = 5, 7, 11, 13, \\dots$).",
+    "statement_zh": "对任意大于 3 的素数 $p$ (如 $p = 5, 7, 11, 13, \\dots$), 正三角形不能被分割为 $p$ 个全等三角形.",
+    "restriction_en": "Requires each part to be a single triangle. Contrast with Patrakeev's 2016 disconnected 5-part dissection of the equilateral triangle.",
+    "restriction_zh": "限定每份为单个三角形. 对比 Patrakeev (2016) 允许不连通时的正三角形五等分, 鲜明体现了形状限制的强弱差异.",
+    "scope_en": "$n = 3$, prime $k = p > 3$, triangle tiles only",
+    "scope_zh": "$n = 3$, 素数 $k = p > 3$, 仅限三角形",
+    "predicate": {
+      "type": "tri_prime_gt3"
+    },
+    "formalization_note_en": "Human preprint arXiv:1812.07014 (2018, v3 May 2024).",
+    "formalization_note_zh": "人类作者预印本 arXiv:1812.07014 (2018 年首发, 2024 年 5 月更新 v3).",
+    "method_en": "Builds on Laczkovich's classification of admissible tile angles and analyzes side-length linear equations and coloring arguments to rule out prime $N > 3$.",
+    "method_zh": "基于 Laczkovich 对可行拼块内角的分类, 结合边长线性方程与染色论证排除全部大于 3 的素数.",
+    "contributors": [
+      "beeson"
+    ],
+    "date": "2018–2024",
+    "sources": [
+      {
+        "label_en": "arXiv:1812.07014",
+        "label_zh": "arXiv:1812.07014",
+        "url": "https://arxiv.org/abs/1812.07014"
+      }
+    ]
+  },
+  {
+    "id": "imp-laczkovich-2020-mod24",
+    "scope": "restricted",
+    "track": "human_traditional",
+    "level": "peer_reviewed",
+    "covers_full_statement": true,
+    "title_en": "Exclusion of Primes $p \\equiv 7 \\pmod{24}$ for Congruent-Triangle Tilings",
+    "title_zh": "全等三角形剖分排除全部模 24 余 7 的素数族 $pt^2$",
+    "statement_en": "For every prime $p \\equiv 7 \\pmod{24}$ and every positive integer $t$, an equilateral triangle cannot be dissected into $p t^2$ congruent triangles.",
+    "statement_zh": "对任意满足 $p \\equiv 7 \\pmod{24}$ 的素数 $p$ 与任意正整数 $t$, 正三角形都不能分割为 $p t^2$ 个全等三角形.",
+    "restriction_en": "Requires each part to be a single triangle. Compare with Chris Cain's connected trapezoid tiling for $7t^2$ with $t \\geqslant 36$.",
+    "restriction_zh": "限定每份为单个三角形. 对比 Chris Cain 在 $t \\geqslant 36$ 时以等腰梯形拼块实现 $7t^2$, 可见三角形限制严格强于凸四边形.",
+    "scope_en": "$n = 3,\\; k = pt^2$, prime $p \\equiv 7 \\pmod{24}$, triangle tiles only",
+    "scope_zh": "$n = 3,\\; k = pt^2$, 素数 $p \\equiv 7 \\pmod{24}$, 仅限三角形",
+    "predicate": {
+      "type": "tri_p_mod24_7"
+    },
+    "formalization_note_en": "Peer-reviewed publication in Discrete & Computational Geometry 64 (2020), 985–994.",
+    "formalization_note_zh": "正式发表于 Discrete & Computational Geometry 64 (2020), 985–994.",
+    "method_en": "Proves by 2-descent that neither $y^2 = x(x - p)(x + 3p)$ nor $y^2 = x(x + p)(x - 3p)$ has a rational point with $y \\neq 0$ when $p \\equiv 7 \\pmod{24}$.",
+    "method_zh": "通过 2-下降法证明当素数 $p \\equiv 7 \\pmod{24}$ 时, 两条关联椭圆曲线均不存在 $y \\neq 0$ 的有理点.",
+    "contributors": [
+      "laczkovich"
+    ],
+    "date": "2020",
+    "sources": [
+      {
+        "label_en": "DCG 2020 (DOI)",
+        "label_zh": "DCG 2020 (DOI)",
+        "url": "https://doi.org/10.1007/s00454-019-00143-5"
+      }
+    ]
+  },
+  {
+    "id": "imp-yingqi-tri7-restricted",
+    "scope": "restricted",
+    "track": "ai_ladder",
+    "level": "Lv.1",
+    "covers_full_statement": false,
+    "title_en": "Equilateral Triangle in 7 Parts under Orientation- or Direction-Preserving Motions",
+    "title_zh": "正三角形七等分在保向或保边向限制下不可分",
+    "statement_en": "Two separate manuscripts argue that an equilateral triangle cannot be dissected into $7$ congruent disconnected parts if either (a) all placements are orientation-preserving (arbitrary real rotation angles allowed), or (b) reflections are allowed but all relative motions preserve the set of three unoriented side directions of the triangle.",
+    "statement_zh": "两篇独立研究稿分别主张正三角形在以下任一额外限制下不能 7 等分 (允许不连通): (a) 全部放置仅用保向刚体运动 (允许任意实旋转角). (b) 允许反射, 但全部相对运动保持母三角形三条边的无向方向集合不变.",
+    "restriction_en": "Restricted to orientation-preserving placements OR side-direction-preserving relative motions. Does NOT resolve the general $(3, 7)$ problem with arbitrary reflections and angles.",
+    "restriction_zh": "仅限纯保向放置或保持母图三边无向方向集合的情形, 并未解决允许任意反射与转角的一般 $(3, 7)$ 问题.",
+    "scope_en": "$(n, k) = (3, 7)$, restricted motions",
+    "scope_zh": "$(n, k) = (3, 7)$, 受限运动类",
+    "predicate": {
+      "type": "explicit_pairs",
+      "pairs": [
+        [
+          3,
+          7
+        ]
+      ]
+    },
+    "formalization_note_en": "Unreviewed AI-assisted manuscripts (`triangle7/direct.md`, `triangle7/mixed.md`) supported by SAT/Z3 local-conflict certificates across 2,366 cases (175,207 test points, 153,648 local conflicts) plus 343 geometric-argument cases; not formally verified in Lean.",
+    "formalization_note_zh": "未经评审的 AI 辅助研究稿 (`triangle7/direct.md`, `triangle7/mixed.md`), 附 2,366 型的 SAT/Z3 局部冲突数据 (175,207 个测试点, 153,648 条局部冲突) 与 343 型几何论证, 尚未在 Lean 中形式化.",
+    "method_en": "Endpoint-measure constraints, finite-type enumeration of relative orientation groups, SAT/Z3 conflict checking, and symmetry-partner exclusions.",
+    "method_zh": "结合端点测度约束, 相对朝向群的有限型枚举, SAT/Z3 冲突检验与对称伙伴排除.",
+    "contributors": [
+      "yingqi-z20"
+    ],
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "label_en": "yingqi-z20 (triangle7/交接.md)",
+        "label_zh": "yingqi-z20 正三角形七等分专题",
+        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/main/triangle7/%E4%BA%A4%E6%8E%A5.md"
+      }
+    ]
+  },
+  {
+    "id": "imp-yingqi-discrete-group",
+    "scope": "restricted",
+    "track": "ai_ladder",
+    "level": "Lv.1",
+    "covers_full_statement": false,
+    "title_en": "Discrete Relative-Motion Group & Diameter-Preserving Restrictions",
+    "title_zh": "离散相对运动群与保持直径限制下的整除障碍",
+    "statement_en": "Manuscripts claim that: (1) for $n \\notin \\{3, 4, 6\\}$, a regular $n$-gon admits a $k$-part dissection whose relative motions generate a discrete subgroup of $\\mathrm{Isom}(\\mathbb{R}^2)$ if and only if $k \\mid 2n$; and (2) for odd $n \\geqslant 5$, a dissection preserving the diameter of the regular $n$-gon exists if and only if $k \\mid 2n$.",
+    "statement_zh": "研究稿主张: (1) 当 $n \\notin \\{3, 4, 6\\}$ 时, 正 $n$ 边形存在相对运动群为 $\\mathrm{Isom}(\\mathbb{R}^2)$ 离散子群的 $k$ 等分, 当且仅当 $k \\mid 2n$. (2) 当 $n \\geqslant 5$ 为奇数时, 存在原型保持母图直径的 $k$ 等分, 当且仅当 $k \\mid 2n$.",
+    "restriction_en": "Restricted to discrete relative motion groups (explaining why single-lattice searches fail for $n \\notin \\{3, 4, 6\\}$) or diameter-preserving prototypes. Unreviewed public proof drafts.",
+    "restriction_zh": "分别限定相对运动群离散 (解释了为何在 $n \\notin \\{3,4,6\\}$ 时单格搜索难以找到非平凡解) 或原型保持母图直径, 属未经评审的公开证明稿.",
+    "scope_en": "$n \\notin \\{3, 4, 6\\}$ discrete group, or odd $n \\geqslant 5$ diameter-preserving",
+    "scope_zh": "$n \\notin \\{3, 4, 6\\}$ 离散运动群, 或奇数 $n \\geqslant 5$ 保持直径",
+    "brief_en": "Only $k \\mid 2n$ is attainable when $n \\notin \\{3, 4, 6\\}$ with a discrete motion group, or when odd $n \\geqslant 5$ preserves the polygon diameter.",
+    "brief_zh": "当 $n \\notin \\{3, 4, 6\\}$ 且相对运动群离散, 或奇数 $n \\geqslant 5$ 且原型保持母图直径时, 仅 $k \\mid 2n$ 可行.",
+    "predicate": {
+      "type": "asymptotic_only"
+    },
+    "formalization_note_en": "Unreviewed AI-assisted manuscripts (`decidability/平移子群.md`, `pent6/直径.md`), not formally verified.",
+    "formalization_note_zh": "未经评审的 AI 辅助文稿 (`decidability/平移子群.md`, `pent6/直径.md`), 尚未形式化.",
+    "method_en": "Crystallographic restriction on planar discrete groups combined with cyclotomic and boundary-endpoint constraints.",
+    "method_zh": "利用平面离散群的晶体学限制, 分圆结构与端点边界约束.",
+    "contributors": [
+      "yingqi-z20"
+    ],
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "label_en": "yingqi-z20 (RESULTS.md §4)",
+        "label_zh": "yingqi-z20 进展总结第 4 节",
+        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/main/RESULTS.md"
+      }
+    ]
+  },
+  {
+    "id": "imp-direct-min",
+    "scope": "restricted",
+    "track": "ai_ladder",
+    "level": "Lv.1",
+    "covers_full_statement": false,
+    "predicate": {
+      "type": "least_prime"
+    },
+    "contributors": [
+      "yingqi-z20"
+    ],
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "label_en": "Libra · orientation",
+        "label_zh": "Libra 的保向限制",
+        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/main/oddsmall/orientation.zh.md"
+      }
+    ],
+    "title_en": "Minimum Parts Using Rotations and Translations Only",
+    "title_zh": "只用旋转和平移时的最少份数",
+    "scope_en": "$2\\leqslant k\\lt p$, where $p$ is the smallest prime factor of $n$",
+    "scope_zh": "$2\\leqslant k\\lt p$, 其中 $p$ 是 $n$ 的最小素因子",
+    "statement_en": "The smallest attainable number of parts greater than one is the smallest prime divisor of the number of sides.",
+    "statement_zh": "若只能旋转和平移, 大于 1 的最少份数恰为边数的最小素因子.",
+    "restriction_en": "Reflections are excluded. This gives no obstruction to general dissections with reflections.",
+    "restriction_zh": "只排除全部保向的摆法. 允许反射时不能据此判为不可分.",
+    "method_en": "For $n \\geqslant 5$, the lower bound follows from Libra's orientation-preserving Theorem 1 and is attained by central sectors. The equilateral triangle and the square are verified directly.",
+    "method_zh": "当 $n \\geqslant 5$ 时下界由 Libra 的保向定理 1 给出, 等号由中心扇区取得. 正三角形与正方形直接验证.",
+    "formalization_note_en": "Public manuscript. No full Lean verification is claimed.",
+    "formalization_note_zh": "已有公开证明稿, 尚无全篇 Lean 核验."
+  },
+  {
+    "id": "imp-prime-five",
+    "scope": "restricted",
+    "track": "ai_ladder",
+    "level": "Lv.1",
+    "covers_full_statement": false,
+    "predicate": {
+      "type": "prime_five"
+    },
+    "contributors": [
+      "yingqi-z20"
+    ],
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "label_en": "Five-part reductions",
+        "label_zh": "五等分的归约",
+        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/tree/main/five"
+      },
+      {
+        "label_en": "Theorem P",
+        "label_zh": "定理 P",
+        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/main/five/旋转伙伴.md"
+      }
+    ],
+    "title_en": "Reflection Pair Needed for Prime $n$-Gons in $5$ Parts",
+    "title_zh": "素数边形五等分必含一对反射像",
+    "scope_en": "$n\\geqslant11\\ \\mathrm{prime},\\ k=5$",
+    "scope_zh": "素数 $n \\geqslant 11,\\; k = 5$",
+    "statement_en": "If a five-part dissection exists, a reflection of the regular polygon sends one whole part to another.",
+    "statement_zh": "若存在五等分, 必有一条母图对称轴, 沿它反射能把其中一整份变为另一整份.",
+    "restriction_en": "Only a necessary condition. The cases $(11,5)$ and $(13,5)$ remain open.",
+    "restriction_zh": "这只是必要条件. $(11,5)$ 和 $(13,5)$ 都未解决.",
+    "method_en": "Combine the symmetry reduction with Theorem P. For the 11-gon the remaining cases have one part touching four or five consecutive vertices.",
+    "method_zh": "结合对称性归约与定理 P. 正十一边形余下的两种情形中, 有一份接触四个或五个连续顶点.",
+    "formalization_note_en": "Public manuscript. No full Lean verification is claimed.",
+    "formalization_note_zh": "已有公开证明稿, 尚无全篇 Lean 核验."
+  },
+  {
+    "id": "imp-even-angles",
+    "scope": "restricted",
+    "track": "ai_ladder",
+    "level": "Lv.0",
+    "covers_full_statement": false,
+    "predicate": {
+      "type": "even_angles"
+    },
+    "contributors": [
+      "polygon-dissection-repo"
+    ],
+    "date": "2026-12-28",
+    "sources": [],
+    "title_en": "Relative Rotation Bound for Odd $n$-Gons in Even $k$ Parts",
+    "title_zh": "奇数边形偶数等分的相对转角限制",
+    "scope_en": "$n \\geqslant 5$ odd, $k \\geqslant 6$ even",
+    "scope_zh": "奇数 $n \\geqslant 5$, 偶数 $k \\geqslant 6$",
+    "brief_en": "Relative angles among like-oriented copies have rational rank at most $k/2 - 2$ modulo rational turns.",
+    "brief_zh": "同向放置的两份在模去整圈有理倍数后, 相对转角在 $\\mathbb{Q}$ 上的线性无关维数至多为 $k/2 - 2$.",
+    "statement_en": "Among copies of like orientation, relative angles modulo rational turns have rational rank at most $k/2-2$.",
+    "statement_zh": "只比较同向放置的两份, 忽略整圈的有理倍数后, 相对转角中最多有 $k/2-2$ 个在有理数域上线性无关.",
+    "restriction_en": "This constrains the motions. It does not decide $(5,6)$.",
+    "restriction_zh": "只限制摆法. 正五边形六等分仍未解决.",
+    "method_en": "For six parts the bound is one. The argument uses the first two moments along the sides.",
+    "method_zh": "分成六份时至多剩一个独立角度. 证明比较外边上的前两个矩.",
+    "formalization_note_en": "Partially reviewed; no complete formalization yet.",
+    "formalization_note_zh": "已有分段复核记录, 尚无完整形式化."
+  }
+]
