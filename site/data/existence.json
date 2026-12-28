@@ -299,14 +299,68 @@
     "method_zh": "将所有位置按内外环带分为两组轨道, 先求分片常数精确有理分数流与有界下降路径, 在商环面上吸收偏差, 再通过有限窗口整数化引理 (引理 E) 转化为有限多边形零一匹配.",
     "sources": [
       {
-        "label_en": "yingqi-z20 Proof Manifest (证明目录.md)",
-        "label_zh": "yingqi-z20 逐题证明目录",
-        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/main/%E8%AF%81%E6%98%8E%E7%9B%AE%E5%BD%95.md"
+        "label_en": "Libra (yingqi-z20) · Proof manifest · 6268c958",
+        "label_zh": "Libra (yingqi-z20) 逐题证明目录 · 6268c958",
+        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/6268c958b1847d7534e9d963d622cc59166c8469/%E8%AF%81%E6%98%8E%E7%9B%AE%E5%BD%95.md"
       },
       {
         "label_en": "Verification Report (VERIFICATION.md)",
         "label_zh": "复核说明 (VERIFICATION.md)",
-        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/main/VERIFICATION.md"
+        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/6268c958b1847d7534e9d963d622cc59166c8469/VERIFICATION.md"
+      },
+      {
+        "pair": [
+          15,
+          25
+        ],
+        "label_en": "Libra · (15, 25) proof manuscript",
+        "label_zh": "Libra · (15, 25) 证明稿",
+        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/6268c958b1847d7534e9d963d622cc59166c8469/hexagon/fifteen25/%E8%AF%81%E6%98%8E.md"
+      },
+      {
+        "pair": [
+          20,
+          25
+        ],
+        "label_en": "Libra · (20, 25) proof manuscript",
+        "label_zh": "Libra · (20, 25) 证明稿",
+        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/6268c958b1847d7534e9d963d622cc59166c8469/odd8/twenty25/%E8%AF%81%E6%98%8E.md"
+      },
+      {
+        "pair": [
+          24,
+          18
+        ],
+        "label_en": "Libra · (24, 18) proof manuscript",
+        "label_zh": "Libra · (24, 18) 证明稿",
+        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/6268c958b1847d7534e9d963d622cc59166c8469/even6/c24b/proof/%E8%AF%81%E6%98%8E.md"
+      },
+      {
+        "pair": [
+          24,
+          30
+        ],
+        "label_en": "Libra · (24, 30) proof manuscript",
+        "label_zh": "Libra · (24, 30) 证明稿",
+        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/6268c958b1847d7534e9d963d622cc59166c8469/hexagon/twentyfour30/%E8%AF%81%E6%98%8E.md"
+      },
+      {
+        "pair": [
+          30,
+          18
+        ],
+        "label_en": "Libra · (30, 18) proof manuscript",
+        "label_zh": "Libra · (30, 18) 证明稿",
+        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/6268c958b1847d7534e9d963d622cc59166c8469/even6/c30b/proof/%E8%AF%81%E6%98%8E.md"
+      },
+      {
+        "pair": [
+          30,
+          25
+        ],
+        "label_en": "Libra · (30, 25) proof manuscript",
+        "label_zh": "Libra · (30, 25) 证明稿",
+        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/6268c958b1847d7534e9d963d622cc59166c8469/even6/c30/proof/%E8%AF%81%E6%98%8E.md"
       }
     ]
   },
@@ -494,16 +548,21 @@
         "label_en": "Published table",
         "label_zh": "公开小表",
         "url": "https://github.com/dtq1997/polygon-dissection/blob/main/table/table.zh-CN.svg"
+      },
+      {
+        "label_en": "Libra · Prior case proofs · 6268c958",
+        "label_zh": "Libra · 在先公开的逐例证明稿 · 6268c958",
+        "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/6268c958b1847d7534e9d963d622cc59166c8469/%E8%AF%81%E6%98%8E%E7%9B%AE%E5%BD%95.md"
       }
     ],
     "title_en": "Euler-Totient Divisibility Criterion",
     "title_zh": "欧拉函数条件下的可分性",
     "scope_en": "$g = \\gcd(n, k) \\geqslant 3,\\; \\varphi(n) \\leqslant 2\\varphi(2g)$",
     "scope_zh": "$g = \\gcd(n, k) \\geqslant 3,\\; \\varphi(n) \\leqslant 2\\varphi(2g)$",
-    "brief_en": "When $\\varphi(n) \\leqslant 2\\varphi(2g)$ and $4 \\nmid k/g$, dissectible whenever $g$ has an odd prime factor or $k/g$ is even.",
-    "brief_zh": "当 $\\varphi(n) \\leqslant 2\\varphi(2g)$ 且 $4 \\nmid k/g$ 时, 若 $g$ 含奇素因子或 $k/g$ 为偶数, 则正 $n$ 边形可 $k$ 等分.",
-    "statement_en": "Let $g=\\gcd(n,k)\\geqslant3$. Suppose $\\varphi(n)\\leqslant2\\varphi(2g)$ and $4\\nmid k/g$. If $g$ has an odd prime factor or $k/g$ is even, the dissection exists.",
-    "statement_zh": "设 $g=\\gcd(n,k)\\geqslant3$. 若 $\\varphi(n)\\leqslant2\\varphi(2g)$, $4\\nmid k/g$, 且 $g$ 有奇素因子或 $k/g$ 为偶数, 则可分.",
+    "brief_en": "When $\\varphi(n) \\leqslant 2\\varphi(2g)$ and $4 \\nmid k/g$, dissectible whenever $g$ has an odd prime factor or $k/g$ is even. Libra (yingqi-z20) previously published individual proof manuscripts for six of these cases.",
+    "brief_zh": "当 $\\varphi(n) \\leqslant 2\\varphi(2g)$ 且 $4 \\nmid k/g$ 时, 若 $g$ 含奇素因子或 $k/g$ 为偶数, 则正 $n$ 边形可 $k$ 等分. 其中六例已有 Libra (yingqi-z20) 先行公开的逐例证明稿.",
+    "statement_en": "Let $g=\\gcd(n,k)\\geqslant3$. Suppose $\\varphi(n)\\leqslant2\\varphi(2g)$ and $4\\nmid k/g$. If $g$ has an odd prime factor or $k/g$ is even, the dissection exists. Libra (yingqi-z20) had already published individual proof manuscripts for six cases on 27 December 2026, namely $(15,25)$, $(20,25)$, $(24,18)$, $(24,30)$, $(30,18)$ and $(30,25)$.",
+    "statement_zh": "设 $g=\\gcd(n,k)\\geqslant3$. 若 $\\varphi(n)\\leqslant2\\varphi(2g)$, $4\\nmid k/g$, 且 $g$ 有奇素因子或 $k/g$ 为偶数, 则可分. 其中 $(15,25)$, $(20,25)$, $(24,18)$, $(24,30)$, $(30,18)$ 和 $(30,25)$ 六例, Libra (yingqi-z20) 已于 2026 年 12 月 27 日先行公开逐例证明稿.",
     "method_en": "$\\varphi(a)$ counts integers from $1$ to $a$ coprime to $a$. The even quotient allows examples with $g$ a power of two, including $(20,56)$ and $(40,112)$.",
     "method_zh": "$\\varphi(a)$ 数的是从 1 到 $a$ 中与 $a$ 互素的整数. 允许偶商后, 公因数可以是 2 的幂, 例如 $(20,56)$ 和 $(40,112)$.",
     "formalization_note_en": "Partially reviewed; neither the full manuscript nor a complete Lean proof is public.",
@@ -626,7 +685,8 @@
     "constructivity": "existence",
     "covers_full_statement": false,
     "predicate": {
-      "type": "asymptotic_only"
+      "type": "uniform_scale",
+      "matrix": false
     },
     "contributors": [
       "yingqi-z20",
@@ -652,14 +712,14 @@
     ],
     "title_en": "Explicit Upper Bounds on the Uniform Scaling Threshold $A(k)$",
     "title_zh": "一致放大阈值 $A(k)$ 的显式上界",
-    "scope_en": "$k \\ge 3$, positive integers $n, t$ with $nt \\ge 3$, no further restriction on $n$",
-    "scope_zh": "$k \\ge 3$, 正整数 $n, t$ 满足 $nt \\ge 3$, 无需另限 $n$",
-    "brief_en": "$A(3) \\le 14000$, $A(6) \\le 14000$, $A(k) \\le 32768$ for $k \\le 3538950$, and $A(k) \\le 65536$ for $k \\le 28311558$.",
-    "brief_zh": "$A(3) \\le 14000$, $A(6) \\le 14000$, $k \\le 3538950$ 时 $A(k) \\le 32768$, $k \\le 28311558$ 时 $A(k) \\le 65536$.",
-    "statement_en": "Let $A(k)$ be the least positive integer such that for all positive integers $n, t$ with $nt \\ge 3$ and $t \\ge A(k)$, a regular $nt$-gon can be partitioned into $kt$ congruent pieces, with no restriction on $n$. For $k \\ge 3$ and $j = k / \\gcd(2, k)$, one has $$\\small\\begin{aligned} A(k)&\\le 7000(j-1),\\\\ A(k)&\\le \\max\\{32768,\\lceil\\sqrt{8192\\max(k-6,0)/27}\\rceil\\},\\\\ A(k)&\\le \\max\\{65536,\\lceil\\sqrt{4096\\max(k-6,0)/27}\\rceil\\}.\\end{aligned}$$ In particular $A(3) \\le 14000$ and $A(6) \\le 14000$. One may uniformly take $32768$ for $k \\le 3538950$, and $65536$ for $k \\le 28311558$.",
-    "statement_zh": "设 $A(k)$ 为使一切满足 $nt \\ge 3$ 和 $t \\ge A(k)$ 的正整数 $n, t$ 均能把正 $nt$ 边形分成 $kt$ 份的最小正整数, 无需限制 $n$. 对整数 $k \\ge 3$, 记 $j = k / \\gcd(2, k)$, 有上界 $$\\small\\begin{aligned} A(k)&\\le 7000(j-1),\\\\ A(k)&\\le \\max\\{32768,\\lceil\\sqrt{8192\\max(k-6,0)/27}\\rceil\\},\\\\ A(k)&\\le \\max\\{65536,\\lceil\\sqrt{4096\\max(k-6,0)/27}\\rceil\\}.\\end{aligned}$$ 特别地 $A(3) \\le 14000$, $A(6) \\le 14000$. 对 $k \\le 3538950$ 统一可取 $32768$, 对 $k \\le 28311558$ 统一可取 $65536$.",
-    "method_en": "This result is an explicit quantitative refinement by the site author of the public research manuscript by Libra (yingqi-z20), still relying on Libra's integerization Lemma E. Theorem 5 of Libra uses only rotations and translations, so its scaling threshold depends on both $n$ and $k$. Allowing reflections removes the dependence on $n$. This also connects to the earlier divisibility threshold $K(L)$, defined as the least positive integer such that every pair with $n \\ge 3$, $k \\mid Ln$, and $k \\ge K(L)$ admits a congruent $k$-partition of a regular $n$-gon. Known reductions give $K(L) = 1 + \\max_{d \\mid L} d(A(d) - 1)$ and in particular $K(8) = 1 + 8(A(8) - 1)$, while $K(8)$ and $K(12)$ remain undetermined.",
-    "method_zh": "本条是本站作者对 Libra (yingqi-z20) 公开研究稿的显式定量推进, 仍使用 Libra 的整数化引理 E. Libra 定理 5 只用旋转和平移, 但所需放大阈值同时依赖 $n$ 与 $k$. 本站版本允许反射, 从而消去对 $n$ 的依赖. 此外保留既有整除阈值 $K(L)$ 的归约关系, 其中 $K(L)$ 定义为使所有满足 $n \\ge 3$, $k \\mid Ln$ 且 $k \\ge K(L)$ 的正 $n$ 边形均可分成 $k$ 份的最小正整数. 已有关系给出 $K(L) = 1 + \\max_{d \\mid L} d(A(d) - 1)$, 特别地 $K(8) = 1 + 8(A(8) - 1)$, 目前 $K(8)$ 与 $K(12)$ 的值仍未确定.",
+    "scope_en": "Regular $nt$-gons in $kt$ congruent parts, $k\\geqslant3$, $nt\\geqslant3$",
+    "scope_zh": "正 $nt$ 边形的 $kt$ 等分, $k\\geqslant3$, $nt\\geqslant3$",
+    "brief_en": "$A(k)\\leqslant\\max\\{32768,\\lceil\\sqrt{32\\max(k-6,0)/27}\\rceil\\}$. $A(k)\\leqslant 32768$ for $3\\leqslant k\\leqslant 905\\,969\\,670$. For $k=3,6$, the bound improves to $11000$.",
+    "brief_zh": "$A(k)\\leqslant\\max\\{32768,\\lceil\\sqrt{32\\max(k-6,0)/27}\\rceil\\}$. $3\\leqslant k\\leqslant 905\\,969\\,670$ 时, $A(k)\\leqslant 32768$. 对 $k=3,6$, 可降至 $11000$.",
+    "statement_en": "Let $A(k)$ be the least positive integer such that for all positive integers $n,t$ with $nt\\geqslant3$ and $t\\geqslant A(k)$, a regular $nt$-gon can be dissected into $kt$ congruent pieces. For every integer $k\\geqslant3$, $$A(k)\\leqslant\\max\\left\\{32768,\\left\\lceil\\sqrt{\\frac{32\\max(k-6,0)}{27}}\\right\\rceil\\right\\}.$$ Thus $t\\geqslant32768$ suffices throughout $3\\leqslant k\\leqslant 905\\,969\\,670$. We also have $A(k)\\leqslant7000(k/\\gcd(2,k)-1)$ and $A(3),A(6)\\leqslant11000$.",
+    "statement_zh": "设 $A(k)$ 为满足下述条件的最小正整数. 对任意正整数 $n,t$, 只要 $nt\\geqslant3$ 且 $t\\geqslant A(k)$, 正 $nt$ 边形就能分成 $kt$ 个全等部分. 对每个整数 $k\\geqslant3$, 有 $$A(k)\\leqslant\\max\\left\\{32768,\\left\\lceil\\sqrt{\\frac{32\\max(k-6,0)}{27}}\\right\\rceil\\right\\}.$$ 因而 $3\\leqslant k\\leqslant 905\\,969\\,670$ 时可统一取 $t\\geqslant32768$. 另有 $A(k)\\leqslant7000(k/\\gcd(2,k)-1)$, 且 $A(3),A(6)\\leqslant11000$.",
+    "method_en": "This result is an explicit quantitative refinement by the site author of the public research manuscript by Libra (yingqi-z20), still relying on Libra's integerization Lemma E. Theorem 5 of Libra uses only rotations and translations, so its scaling threshold depends on both $n$ and $k$. Allowing reflections removes the dependence on $n$. For $n=1,2$ use $nt\\mid2kt$. For $n\\geqslant3$, we have $\\gcd(nt,kt)\\geqslant t$ and $32(kt-2nt)\\leqslant32\\max(k-6,0)t\\leqslant27t^3\\leqslant(nt)^3$, so the common-factor criterion applies. This also connects to the earlier divisibility threshold $K(L)$, defined as the least positive integer such that every pair with $n \\ge 3$, $k \\mid Ln$, and $k \\ge K(L)$ admits a congruent $k$-partition of a regular $n$-gon. Known reductions give $K(L) = 1 + \\max_{d \\mid L} d(A(d) - 1)$ and in particular $K(8) = 1 + 8(A(8) - 1)$, while $K(8)$ and $K(12)$ remain undetermined.",
+    "method_zh": "本条是本站作者对 Libra (yingqi-z20) 公开研究稿的显式定量推进, 仍使用 Libra 的整数化引理 E. Libra 定理 5 只用旋转和平移, 但所需放大阈值同时依赖 $n$ 与 $k$. 本站版本允许反射, 从而消去对 $n$ 的依赖. 当 $n=1,2$ 时用 $nt\\mid2kt$. 当 $n\\geqslant3$ 时, $\\gcd(nt,kt)\\geqslant t$, 且上述根式给出 $32(kt-2nt)\\leqslant32\\max(k-6,0)t\\leqslant27t^3\\leqslant(nt)^3$. 由公因数与份数比的显式条件即得结论. 此外保留既有整除阈值 $K(L)$ 的归约关系, 其中 $K(L)$ 定义为使所有满足 $n \\ge 3$, $k \\mid Ln$ 且 $k \\ge K(L)$ 的正 $n$ 边形均可分成 $k$ 份的最小正整数. 已有关系给出 $K(L) = 1 + \\max_{d \\mid L} d(A(d) - 1)$, 特别地 $K(8) = 1 + 8(A(8) - 1)$, 目前 $K(8)$ 与 $K(12)$ 的值仍未确定.",
     "formalization_note_en": "The complete proof is not yet public, and only selected auxiliary lemmas are formalized in Lean.",
     "formalization_note_zh": "完整证明尚未公开, 仅部分辅助引理完成了 Lean 形式化."
   },
@@ -670,7 +730,8 @@
     "constructivity": "existence",
     "covers_full_statement": false,
     "predicate": {
-      "type": "asymptotic_only"
+      "type": "cubic_range",
+      "matrix": false
     },
     "contributors": [
       "yingqi-z20",
@@ -693,12 +754,12 @@
     "title_en": "Explicit Conditions via Common Factors and Piece Ratios",
     "scope_zh": "$n \\ge 3$, $k \\ge 2$",
     "scope_en": "$n \\ge 3$, $k \\ge 2$",
-    "brief_zh": "$8192(k - 2n) \\le n^3$ 时, $\\gcd(n, k) \\ge 32768$ 或 ($n \\ge 98304$ 且 $k / \\gcd(2, k) \\ge 11n$) 均可分.",
-    "brief_en": "When $8192(k - 2n) \\le n^3$, partitions exist if $\\gcd(n, k) \\ge 32768$, or if $n \\ge 98304$ and $k / \\gcd(2, k) \\ge 11n$.",
-    "statement_zh": "设整数 $n \\ge 3$, $k \\ge 2$. 当 $8192(k - 2n) \\le n^3$ 时, 若 $\\gcd(n, k) \\ge 32768$, 则正 $n$ 边形可分成 $k$ 份全等图形. 在同一上界 $8192(k - 2n) \\le n^3$ 内, 若 $n \\ge 98304$ 且 $k / \\gcd(2, k) \\ge 11n$, 无需公因数条件亦可分. 当 $\\gcd(n, k) \\ge 65536$ 时, 上界可改用 $4096(k - 2n) \\le n^3$.",
-    "statement_en": "Let $n \\ge 3$ and $k \\ge 2$ be integers. When $8192(k - 2n) \\le n^3$, a regular $n$-gon can be partitioned into $k$ congruent pieces if $\\gcd(n, k) \\ge 32768$. Under the same bound $8192(k - 2n) \\le n^3$, a partition also exists without common factor conditions if $n \\ge 98304$ and $k / \\gcd(2, k) \\ge 11n$. When $\\gcd(n, k) \\ge 65536$, the upper bound relaxes to $4096(k - 2n) \\le n^3$.",
-    "method_zh": "证明采用 Libra 的有号方程与等变整数化方法, 并将有效范围化为显式数值门槛. 当 $n \\geqslant 2^{28}$ 时要求 $k \\leqslant 2n + \\lfloor n^3 / 3 \\rfloor$. 在此上端条件下, 若 $\\gcd(n, k) \\geqslant 32768$, 或 $k \\geqslant 11n\\gcd(2,k)$, 则正 $n$ 边形可分为 $k$ 个全等部分.",
-    "method_en": "The proof uses Libra's signed equation and equivariant integrality method, turning the effective range into explicit numerical thresholds. Assume $n \\geqslant 2^{28}$ and $k \\leqslant 2n + \\lfloor n^3 / 3 \\rfloor$. Under this upper bound, if $\\gcd(n, k) \\geqslant 32768$, or if $k \\geqslant 11n\\gcd(2,k)$, then the regular $n$-gon admits a dissection into $k$ congruent parts.",
+    "brief_zh": "$32(k - 2n) \\le n^3$ 时, $\\gcd(n, k) \\ge 32768$ 或 ($n \\ge 98304$ 且 $k / \\gcd(2, k) \\ge 11n$) 均可分.",
+    "brief_en": "When $32(k - 2n) \\le n^3$, partitions exist if $\\gcd(n, k) \\ge 32768$, or if $n \\ge 98304$ and $k / \\gcd(2, k) \\ge 11n$.",
+    "statement_zh": "设整数 $n\\geqslant3$, $k\\geqslant2$, 且 $32(k-2n)\\leqslant n^3$. 若 $\\gcd(n,k)\\geqslant32768$, 则正 $n$ 边形可以分成 $k$ 个全等部分. 若 $n\\geqslant98304$ 且 $k/\\gcd(2,k)\\geqslant11n$, 则无需公因数条件. 当 $n\\geqslant2^{28}$ 时, 两种情形的上界均可放宽到 $3(k-2n)\\leqslant n^3$.",
+    "statement_en": "Let $n\\geqslant3$ and $k\\geqslant2$ be integers with $32(k-2n)\\leqslant n^3$. A regular $n$-gon can be dissected into $k$ congruent pieces if $\\gcd(n,k)\\geqslant32768$. For $n\\geqslant98304$ and $k/\\gcd(2,k)\\geqslant11n$, no common factor is required. For $n\\geqslant2^{28}$, both cases admit the weaker condition $3(k-2n)\\leqslant n^3$.",
+    "method_zh": "证明采用 Libra 的有号方程与等变整数化方法, 并将有效范围化为显式数值门槛.",
+    "method_en": "The proof uses Libra's signed equation and equivariant integrality method, turning the effective range into explicit numerical thresholds.",
     "formalization_note_zh": "完整证明尚未公开, 仅部分辅助引理完成了 Lean 形式化.",
     "formalization_note_en": "The complete proof is not yet public, and only selected auxiliary lemmas are formalized in Lean."
   },

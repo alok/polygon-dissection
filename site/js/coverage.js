@@ -187,6 +187,21 @@ export function evalPredicate(pred, n, k) {
     }
     case "equilateral_rings":
       return n >= 9 && n % 3 === 0 && isPerfectSquare(k / (3 * n));
+    case "uniform_scale": {
+      // Test the reduced ratio: the input polygon and piece count are nt and kt.
+      if (!Number.isSafeInteger(n) || !Number.isSafeInteger(k) || n < 7000) return false;
+      const t = gcd(n, k), m = k / t;
+      if (m < 3 || t < 7000) return false;
+      if ((m === 3 || m === 6) && t >= 11000) return true;
+      if (BigInt(t) >= 7000n * (BigInt(m / gcd(2, m)) - 1n)) return true;
+      return t >= 32768 && 32n * BigInt(Math.max(m - 6, 0)) <= 27n * BigInt(t) ** 2n;
+    }
+    case "cubic_range": {
+      if (!Number.isSafeInteger(n) || !Number.isSafeInteger(k) || n < 32768 || k < 2) return false;
+      const N = BigInt(n), K = BigInt(k);
+      if (gcd(n, k) < 32768 && !(n >= 98304 && K >= 11n * N * BigInt(gcd(2, k)))) return false;
+      return (n >= 2 ** 28 ? 3n : 32n) * (K - 2n * N) <= N ** 3n;
+    }
     case "totient": {
       const g = gcd(n, k), m = k / g;
       if (g < 3 || m % 4 === 0 || (m % 2 === 1 && (g & (g - 1)) === 0)) return false;
@@ -307,7 +322,7 @@ export class AtlasEngine {
         contributors: f.contributors,
       })),
       ...this.existence
-        .filter((e) => e.predicate.type !== "asymptotic_only" &&
+        .filter((e) => e.predicate.matrix !== false && e.predicate.type !== "asymptotic_only" &&
           !this.families.some((f) => f.predicate.type === e.predicate.type && f.predicate.type !== "explicit_pairs"))
         .map((e) => ({
           id: e.id,

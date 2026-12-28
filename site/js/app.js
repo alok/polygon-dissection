@@ -650,7 +650,7 @@ function buildUnifiedRows() {
     const isVer = isVerifiedTier(e.level);
     const row = {
       id: e.id,
-      matrixId: e.predicate && e.predicate.type !== "asymptotic_only" ? e.id : null,
+      matrixId: e.predicate && e.predicate.matrix !== false && e.predicate.type !== "asymptotic_only" ? e.id : null,
       range: pick(e, "scope", lang),
       title: pick(e, "title", lang),
       brief: pick(e, "brief", lang),
@@ -1639,7 +1639,8 @@ function renderMatrixSection(container) {
           <div class="inspector-block-title">${escapeHtml(t("matrix.secExistence"))} (${info.existence.length})</div>
           ${info.existence
             .map((e) => {
-              const src0 = e.sources[0];
+              const src0 = e.sources.find(({ pair }) => pair && pair[0] === n && pair[1] === k)
+                || e.sources[0];
               return `
             <div class="mini-record">
               <h4>${pick(e, "title", state.lang)}</h4>
@@ -2981,7 +2982,7 @@ function renderTheoremsView(root) {
                     <h3>${pick(e, "title", state.lang)}</h3>
                     <div class="meta-line" style="margin-top:3px">${escapeHtml(resultCredit(e))} · ${escapeHtml(e.date)} · ${pick(e, "scope", state.lang)}</div>
                   </div>
-                  ${e.predicate.type !== "asymptotic_only" ? `<a class="link-pill" href="#/table?theorem=${escapeHtml(hlId)}">${escapeHtml(t("common.highlightInMatrix"))} →</a>` : ""}
+                  ${e.predicate.matrix !== false && e.predicate.type !== "asymptotic_only" ? `<a class="link-pill" href="#/table?theorem=${escapeHtml(hlId)}">${escapeHtml(t("common.highlightInMatrix"))} →</a>` : ""}
                 </div>
                 <div class="theorem-statement">${pick(e, "statement", state.lang)}</div>
                 <details><summary>${state.lang === "zh" ? "方法与核验" : "Method and verification"}</summary>
