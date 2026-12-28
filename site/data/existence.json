@@ -647,7 +647,7 @@
   {
     "id": "ex-interval",
     "track": "ai_ladder",
-    "level": "Lv.0",
+    "level": "Lv.1",
     "constructivity": "existence",
     "covers_full_statement": false,
     "predicate": {
@@ -659,6 +659,11 @@
     ],
     "date": "2026-12-28",
     "sources": [
+      {
+        "label_zh": "AI 证明稿",
+        "label_en": "AI proof",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/proofs/explicit.md"
+      },
       {
         "label_en": "Libra (yingqi-z20), cubic interval",
         "label_zh": "Libra (yingqi-z20), 立方区间",
@@ -685,13 +690,13 @@
     "statement_zh": "设整数 $n \\ge 2^{30}$. 对满足 $n + 32768 \\le k \\le 2n + \\lfloor n^3 / 3 \\rfloor$ 的每个整数 $k$, 正 $n$ 边形均可分割为 $k$ 份全等图形, 对 $n$ 与 $k$ 的公因数无限制.",
     "method_en": "Refines Libra's construction quantitatively via Libra's integerization Lemma E. Whereas Libra's asymptotic coefficient approaches $4 / \\pi^2$, taking coefficient $1 / 3$ yields an explicit starting threshold.",
     "method_zh": "沿用 Libra 的整数化引理 E 作显式定量推进. Libra 的渐近系数可趋近 $4 / \\pi^2$, 此处取系数 $1 / 3$ 以给出显式起点.",
-    "formalization_note_en": "The complete proof is not yet public, and only selected auxiliary lemmas are formalized in Lean.",
-    "formalization_note_zh": "完整证明尚未公开, 仅部分辅助引理完成了 Lean 形式化."
+    "formalization_note_en": "A public AI-authored paper proof with piecewise-reviewed technical appendices is available. Only several supporting lemmas for this interval bound currently have Lean proofs, and the full theorem is not yet formalized.",
+    "formalization_note_zh": "已公开分段复核的 AI 纸笔证明稿及技术附录. 此区间界目前仅有若干辅助引理完成了 Lean 证明, 整体定理尚未完整形式化."
   },
   {
     "id": "ex-scale",
     "track": "ai_ladder",
-    "level": "Lv.0",
+    "level": "Lv.1",
     "constructivity": "existence",
     "covers_full_statement": false,
     "predicate": {
@@ -704,6 +709,11 @@
     ],
     "date": "2026-12-28",
     "sources": [
+      {
+        "label_zh": "AI 证明稿",
+        "label_en": "AI proof",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/proofs/explicit.md"
+      },
       {
         "label_en": "Libra (yingqi-z20), arbitrary rational ratios",
         "label_zh": "Libra (yingqi-z20), 任意有理比例",
@@ -745,17 +755,15 @@
     "statement_zh": "设 $A(k)$ 为满足下述条件的最小正整数. 对任意正整数 $n,t$, 只要 $nt\\geqslant3$ 且 $t\\geqslant A(k)$, 正 $nt$ 边形就能分成 $kt$ 个全等部分. 对每个整数 $k\\geqslant3$, 有 $$A(k)\\leqslant\\max\\left\\{32768,\\left\\lceil\\sqrt{\\frac{32\\max(k-6,0)}{27}}\\right\\rceil\\right\\}.$$ 因而 $3\\leqslant k\\leqslant 905\\,969\\,670$ 时可统一取 $t\\geqslant32768$. 另有 $A(k)\\leqslant7000(k/\\gcd(2,k)-1)$, 且 $A(3),A(6)\\leqslant11000$.",
     "method_en": "This result is an explicit quantitative advance by the site author building on the public research notes of Libra (yingqi-z20), still employing Libra's integrality Lemma E. Libra's Theorem 5 uses only rotations and translations, with a threshold depending on both $n$ and $k$. The present result allows reflections, and the threshold holds uniformly for all $n$. Set $N=nt$, $K=kt$, and $(k-6)_+=\\max(k-6,0)$. When $n=1,2$ or $N\\mid 2K$, divisibility gives the dissection. When $n\\geqslant 3$ and $N\\nmid 2K$, one has $3\\gcd(N,K)\\leqslant N$. If $K/\\gcd(2,K)<11N$, then $\\gcd(N,K)\\geqslant t\\geqslant 32768$ meets the low-ratio hypothesis. If $K/\\gcd(2,K)\\geqslant 11N$, then $N\\geqslant 98304$ and the radical bound gives $32(K-2N)\\leqslant 32(k-6)_+t$, which is at most $27t^3\\leqslant (nt)^3=N^3$, meeting the high-ratio hypothesis.",
     "method_zh": "本条是本站作者对 Libra (yingqi-z20) 公开研究稿的显式定量推进, 仍使用 Libra 的整数化引理 E. Libra 定理 5 仅用旋转与平移, 门槛同时依赖 $n$ 与 $k$. 本结果允许反射, 门槛统一适用于所有 $n$. 记 $N=nt$, $K=kt$ 及正部 $(k-6)_+=\\max(k-6,0)$. 当 $n=1,2$ 或 $N\\mid 2K$ 时由整除定理可分. 当 $n\\geqslant 3$ 且 $N\\nmid 2K$ 时有 $3\\gcd(N,K)\\leqslant N$. 在 $K/\\gcd(2,K)<11N$ 段有 $\\gcd(N,K)\\geqslant t\\geqslant 32768$, 用低比值条件. 在 $K/\\gcd(2,K)\\geqslant 11N$ 段有 $N\\geqslant 98304$, 根式界给出 $32(K-2N)\\leqslant 32(k-6)_+t$, 右端不超过 $27t^3\\leqslant (nt)^3=N^3$, 用高比值条件.",
-    "formalization_note_en": "The derivation of the radical upper bound and the uniform $32768$ bound from two geometric hypotheses has been formalized in Lean. Complete proofs of those geometric hypotheses are not yet public, and the additional bounds involving $7000$ and $11000$ are not part of this Lean proof.",
-    "formalization_note_zh": "从两项几何假设推出上述根式上界与 $32768$ 统一界的推导已由 Lean 形式化. 两项几何假设的完整证明尚未公开, 另列的含 $7000$ 与 $11000$ 的上界亦不属此 Lean 证明.",
-    "proof_label_en": "Conditional derivation public",
-    "proof_label_zh": "条件推导已公开",
+    "formalization_note_en": "A public AI-authored paper proof with piecewise-reviewed technical appendices is available. Lean formalization covers only the arithmetic derivation of the square-root bound assuming the geometric dissection premises, excluding the 7000 linear bound and the 11000 bound for A(3) and A(6), and there is no complete Lean formalization of the geometric premises or the full theorem.",
+    "formalization_note_zh": "已公开分段复核的 AI 纸笔证明稿及技术附录. 根式上界有以分段几何分割命题为前提的算术 Lean 推导, 线性界 $7000$ 倍数项与 $A(3)$, $A(6)$ 的 $11000$ 上界不在该算术形式化范围内, 几何前提与整条定理尚无完整 Lean 形式化.",
     "threshold_en": "For a positive integer $L$, let $K(L)$ be the least positive integer such that for all integers $n\\geqslant 3$ and $k\\geqslant 2$ with $k\\mid Ln$ and $k\\geqslant K(L)$, a regular $n$-gon can be dissected into $k$ congruent pieces. Assuming only that $A(d)$ exists for every positive divisor $d$ of $L$, the equivalence proved in Lean without geometric hypotheses immediately yields $K(L)=1+\\max_{d\\mid L}d(A(d)-1)$. Moreover $A(1)=A(2)=A(4)=1$ holds unconditionally, giving $K(8)=1+8(A(8)-1)$, while the exact values of $K(8)$ and $K(12)$ remain undetermined.",
     "threshold_zh": "对正整数 $L$, 设 $K(L)$ 为使所有满足 $n\\geqslant 3$, $k\\geqslant 2$, $k\\mid Ln$ 且 $k\\geqslant K(L)$ 的正 $n$ 边形均可分成 $k$ 个全等部分的最小正整数. 只要 $L$ 的每个正因数 $d$ 的 $A(d)$ 存在, 由 Lean 在无几何假设下已证明的等价条件立即得到 $K(L)=1+\\max_{d\\mid L}d(A(d)-1)$. 此外无条件有 $A(1)=A(2)=A(4)=1$, 故 $K(8)=1+8(A(8)-1)$, 目前 $K(8)$ 与 $K(12)$ 的具体值仍未确定."
   },
   {
     "id": "ex-gcd-range",
     "track": "ai_ladder",
-    "level": "Lv.0",
+    "level": "Lv.1",
     "constructivity": "existence",
     "covers_full_statement": false,
     "predicate": {
@@ -768,6 +776,11 @@
     ],
     "date": "2026-12-28",
     "sources": [
+      {
+        "label_zh": "AI 证明稿",
+        "label_en": "AI proof",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/proofs/explicit.md"
+      },
       {
         "label_en": "Libra (yingqi-z20), unconditional interval for large n",
         "label_zh": "Libra (yingqi-z20), 大边数无条件区间",
@@ -799,15 +812,13 @@
     "statement_en": "Let $n\\geqslant3$ and $k\\geqslant2$ be integers with $32(k-2n)\\leqslant n^3$. A regular $n$-gon can be dissected into $k$ congruent pieces if $\\gcd(n,k)\\geqslant32768$. For $n\\geqslant98304$ and $k/\\gcd(2,k)\\geqslant11n$, no common factor is required. For $n\\geqslant2^{28}$, both cases admit the weaker condition $3(k-2n)\\leqslant n^3$.",
     "method_zh": "证明采用 Libra 的有号方程与等变整数化方法, 并将有效范围化为显式数值门槛.",
     "method_en": "The proof uses Libra's signed equation and equivariant integrality method, turning the effective range into explicit numerical thresholds.",
-    "formalization_note_zh": "含 $32$ 的两项结论已由 Lean 在相应几何假设下推出, 其中第二项仅使用高比值假设. 两项几何条件本身与含 $3$ 的加强范围尚缺完整公开证明.",
-    "formalization_note_en": "The two conclusions with constant $32$ have been derived in Lean from the corresponding geometric hypotheses, with the second conclusion using only the high-ratio hypothesis. Complete proofs of the two geometric hypotheses and of the strengthened range with constant $3$ are not yet public.",
-    "proof_label_en": "Conditional derivation public",
-    "proof_label_zh": "条件推导已公开"
+    "formalization_note_zh": "已公开分段复核的 AI 纸笔证明稿及技术附录. 含 $32$ 的两项结论已由 Lean 在相应几何假设下推出, 其中第二项仅使用高比值假设. 几何前提与整条定理尚无完整 Lean 形式化.",
+    "formalization_note_en": "A public AI-authored paper proof with piecewise-reviewed technical appendices is available. The two conclusions with constant $32$ have been derived in Lean from the corresponding geometric hypotheses, with the second conclusion using only the high-ratio hypothesis. There is no complete Lean formalization of the geometric premises or the full theorem."
   },
   {
     "id": "ex-divisor-range",
     "track": "ai_ladder",
-    "level": "Lv.0",
+    "level": "Lv.1",
     "constructivity": "existence",
     "covers_full_statement": false,
     "predicate": {
@@ -819,6 +830,11 @@
     ],
     "date": "2026-12-28",
     "sources": [
+      {
+        "label_zh": "AI 证明稿",
+        "label_en": "AI proof",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/proofs/explicit.md"
+      },
       {
         "label_en": "Libra (yingqi-z20), Theorem 13 (divisor lower bound)",
         "label_zh": "Libra (yingqi-z20), 由边数因子定下端的定理 13",
@@ -845,7 +861,7 @@
     "statement_en": "Let $n \\geqslant 4{,}500{,}000$, and let $d \\mid n$ have at least two distinct prime factors. If $d \\geqslant 1{,}500{,}000$ with $2d \\leqslant k \\leqslant n^2$, or $d \\geqslant 1{,}000{,}000$ with $25d \\leqslant k \\leqslant n^2$, then the regular $n$-gon can be dissected into $k$ congruent pieces, without requiring $d \\mid k$.",
     "method_zh": "下端 $2d$ 来自 Libra 定理 13, 该定理在 $n$ 与 $d$ 充分大时将上端推至 $n + n^3/16$. 此处给出与上端 $n^2$ 相配的显式门槛.",
     "method_en": "The lower endpoint $2d$ comes from Theorem 13 of Libra, which reaches $n + n^3/16$ for sufficiently large $n$ and $d$. Here the explicit thresholds are calibrated for the upper endpoint $n^2$.",
-    "formalization_note_zh": "此区间界目前仅有若干辅助引理完成了 Lean 证明, 整体定理尚未完整形式化.",
-    "formalization_note_en": "Only several supporting lemmas for this interval bound currently have Lean proofs, and the full theorem is not yet formalized."
+    "formalization_note_zh": "已公开分段复核的 AI 纸笔证明稿及技术附录. 此区间界目前仅有若干辅助引理完成了 Lean 证明, 整体定理尚未完整形式化.",
+    "formalization_note_en": "A public AI-authored paper proof with piecewise-reviewed technical appendices is available. Only several supporting lemmas for this interval bound currently have Lean proofs, and the full theorem is not yet formalized."
   }
 ]
