@@ -1689,7 +1689,8 @@
     "featured": false,
     "contributors": [
       "kuyanov",
-      "polygon-dissection-repo"
+      "polygon-dissection-repo",
+      "analysis-chaoli"
     ],
     "contribution_type": "construction",
     "date": "2026-12-27",
@@ -1703,6 +1704,11 @@
         "label_en": "One part",
         "label_zh": "单份图",
         "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/9-27/rhombi-focus.svg"
+      },
+      {
+        "label_en": "Analysis equilateral gallery (Chaoli #18)",
+        "label_zh": "Analysis 等边多边形原图 (超理第 18 楼)",
+        "url": "https://chaoli.club/index.php/12478/0#p104950"
       },
       {
         "label_en": "Sources and credits",
@@ -1729,8 +1735,8 @@
     "title_zh": "正九边形 27 等分 · 单块等边七边形",
     "license_note_en": "Project coordinates and rendering under Apache-2.0. Construction credits are listed separately.",
     "license_note_zh": "坐标与绘图按 Apache-2.0 许可公开.",
-    "principle_en": "Uses Kuyanov's glide reflection with an equilateral heptagon prototype. Under the restriction to 27 congruent simple equilateral polygons, seven vertices is the exact minimum.",
-    "principle_zh": "沿用 Kuyanov 的滑移反射并选用等边七边形作为原型. 在正九边形分为 27 个全等简单等边多边形的限制下, 七个角达到精确下界.",
+    "principle_en": "Uses Kuyanov's glide reflection with an equilateral heptagon prototype. Under the restriction to 27 congruent simple equilateral polygons, seven vertices is the exact minimum. Analysis also illustrated an equilateral heptagon along with equilateral 9-gon and 13-gon solutions for $(9, 27)$ in Chaoli #12478 post #18 on December 28, 2026.",
+    "principle_zh": "沿用 Kuyanov 的滑移反射并选用等边七边形作为原型. 在正九边形分为 27 个全等简单等边多边形的限制下, 七个角达到精确下界. Analysis 于 2026 年 12 月 28 日在超理 #12478 第 18 楼亦展示了正九边形 27 等分的等边七边形, 等边九边形与等边十三边形三种方案.",
     "verification": {
       "status": "exact_symbolic",
       "badge_en": "Exact coordinates",
@@ -2041,6 +2047,16 @@
     "date": "2026-12-27",
     "sources": [
       {
+        "label_en": "Chaoli #12478 post #9 (Analysis)",
+        "label_zh": "超理论坛 #12478 第 9 楼 (Analysis)",
+        "url": "https://chaoli.club/index.php/12478/0#p104923"
+      },
+      {
+        "label_en": "Original figure (fig1 & fig3)",
+        "label_zh": "超理原图",
+        "url": "https://chaoli.club/index.php/attachment/6b3126b71bdd0_fig1_and_fig3.png"
+      },
+      {
         "label_en": "Coordinates",
         "label_zh": "精确坐标",
         "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/10-15/two.json"
@@ -2213,6 +2229,16 @@
     "contribution_type": "construction",
     "date": "2026-12-27",
     "sources": [
+      {
+        "label_en": "Chaoli #12478 post #9 (Analysis)",
+        "label_zh": "超理论坛 #12478 第 9 楼 (Analysis)",
+        "url": "https://chaoli.club/index.php/12478/0#p104923"
+      },
+      {
+        "label_en": "Original figure (fig1 & fig3)",
+        "label_zh": "超理原图",
+        "url": "https://chaoli.club/index.php/attachment/6b3126b71bdd0_fig1_and_fig3.png"
+      },
       {
         "label_en": "Coordinates",
         "label_zh": "精确坐标",
@@ -2708,7 +2734,8 @@
     "featured": false,
     "contributors": [
       "kuyanov",
-      "polygon-dissection-repo"
+      "polygon-dissection-repo",
+      "analysis-chaoli"
     ],
     "contribution_type": "construction",
     "date": "2026-12-28",
@@ -2717,6 +2744,16 @@
         "label_en": "Coordinates and construction (gallery/7-21)",
         "label_zh": "构造与精确坐标 (gallery/7-21)",
         "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/7-21/README.md"
+      },
+      {
+        "label_en": "Analysis equilateral gallery (Chaoli #18)",
+        "label_zh": "Analysis 等边多边形原图 (超理第 18 楼)",
+        "url": "https://chaoli.club/index.php/12478/0#p104950"
+      },
+      {
+        "label_en": "Original figure (glide_gallery_colored.png)",
+        "label_zh": "超理原图",
+        "url": "https://chaoli.club/index.php/attachment/6b31ca38d0fea_glide_gallery_colored.png"
       },
       {
         "label_en": "Kuyanov’s nonagon diagram",
@@ -2738,19 +2775,172 @@
       "type": "interactive",
       "file": "data/geometry/heptagon-21-equilateral.json"
     },
-    "motions_latex": "$z \\mapsto r^j G^m(z),\\; G(z) = 1 + 2r - r\\bar{z},\\; r = \\mathrm{e}^{2\\pi\\mathrm{i}/7}$",
+    "motions_latex": "z \\mapsto r^j G^m(z),\\quad G(z) = 1 + 2r - r\\bar{z},\\quad r = \\mathrm{e}^{2\\pi\\mathrm{i}/7}",
     "title_en": "Regular Heptagon in 21 Parts · single equilateral nonagon",
     "title_zh": "正七边形 21 等分 · 单块等边九边形",
-    "license_note_en": "Drawn locally from the exact closed-form coordinates in gallery/7-21/README.md; glide reflection credited to Fedor Kuyanov.",
-    "license_note_zh": "依据 gallery/7-21/README.md 的闭式精确坐标绘制, 滑移反射构想归功于 Fedor Kuyanov.",
-    "principle_en": "With $r = \\mathrm{e}^{2\\pi\\mathrm{i}/7}$ and $\\ell = |1 - r|$ inside the heptagon with vertices $3r^j$, joins $A = 2 + \\bar{r}$ to $B = 1 - r$ by three segments of length $\\ell$, closes the equilateral nonagon via $z \\mapsto 1 + r(z - 1)$, and applies $G(z) = 1 + 2r - r\\bar{z}$ for $m = 0, 1, 2$ with 7-fold rotation.",
-    "principle_zh": "令 $r = \\mathrm{e}^{2\\pi\\mathrm{i}/7}$ 与 $\\ell = |1 - r|$, 在顶点为 $3r^j$ 的正七边形内以三段等长 $\\ell$ 的折线连接 $A = 2 + \\bar{r}$ 与 $B = 1 - r$, 经 $z \\mapsto 1 + r(z - 1)$ 围成简单等边九边形, 再对 $m = 0, 1, 2$ 施加滑移反射 $G(z) = 1 + 2r - r\\bar{z}$ 与七重旋转.",
+    "license_note_en": "Drawn from the exact closed-form coordinates in gallery/7-21/README.md. Glide reflection credited to Fedor Kuyanov; an equilateral nonagon figure was also posted on the same day by Analysis in Chaoli #12478 post #18.",
+    "license_note_zh": "依据 gallery/7-21/README.md 的闭式精确坐标绘制, 滑移反射构想归功于 Fedor Kuyanov, 同日 Analysis 在超理 #12478 第 18 楼也独立发布了等边九边形方案.",
+    "principle_en": "With $r = \\mathrm{e}^{2\\pi\\mathrm{i}/7}$ and $\\ell = |1 - r|$ inside the heptagon with vertices $3r^j$, joins $A = 2 + \\bar{r}$ to $B = 1 - r$ by three segments of length $\\ell$, closes the equilateral nonagon via $z \\mapsto 1 + r(z - 1)$, and applies $G(z) = 1 + 2r - r\\bar{z}$ for $m = 0, 1, 2$ with $7$-fold rotation. Analysis independently illustrated an equilateral nonagon dissection of $(7, 21)$ on December 28, 2026 in Chaoli #12478 post #18.",
+    "principle_zh": "令 $r = \\mathrm{e}^{2\\pi\\mathrm{i}/7}$ 与 $\\ell = |1 - r|$, 在顶点为 $3r^j$ 的正七边形内以三段等长 $\\ell$ 的折线连接 $A = 2 + \\bar{r}$ 与 $B = 1 - r$, 经 $z \\mapsto 1 + r(z - 1)$ 围成简单等边九边形, 再对 $m = 0, 1, 2$ 施加滑移反射 $G(z) = 1 + 2r - r\\bar{z}$ 与七重旋转. 2026 年 12 月 28 日 Analysis 也在超理 #12478 第 18 楼独立展示了正七边形 21 等分的等边九边形图样.",
     "verification": {
       "status": "exact_symbolic",
       "badge_en": "Exact coordinates",
       "badge_zh": "精确坐标",
       "details_en": "Exact algebraic vertices verified with equal side lengths $\\ell = |1 - r|$, zero area residual ($< 10^{-15}$), and single-cover check.",
       "details_zh": "九条边长严格等于 $\\ell = |1 - r|$, 面积残差小于 $10^{-15}$, 并已通过单重覆盖核验."
+    }
+  },
+  {
+    "id": "pentagon-15-analysis-eq7",
+    "n": 5,
+    "k": 15,
+    "featured": false,
+    "contributors": [
+      "analysis-chaoli"
+    ],
+    "contribution_type": "independent_discovery",
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "label_en": "Chaoli #12478 post #18 (Analysis)",
+        "label_zh": "超理论坛 #12478 第 18 楼 (Analysis)",
+        "url": "https://chaoli.club/index.php/12478/0#p104950"
+      },
+      {
+        "label_en": "Original figure (glide_gallery_colored.png)",
+        "label_zh": "超理原图",
+        "url": "https://chaoli.club/index.php/attachment/6b31ca38d0fea_glide_gallery_colored.png"
+      }
+    ],
+    "topology": {
+      "closed_components": 1,
+      "edge_components": 1,
+      "raw_cells": 1,
+      "vertices": 7,
+      "connected": true,
+      "path_connected": true,
+      "simply_connected": true,
+      "orientation_preserving": false
+    },
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/pentagon-15-analysis-eq7.json"
+    },
+    "motions_latex": "z \\mapsto r^j G^m(z),\\quad G(z) = 1 + 2r - r\\bar{z},\\quad r = \\mathrm{e}^{2\\pi\\mathrm{i}/5}",
+    "title_en": "Regular Pentagon in 15 Parts · single equilateral heptagon",
+    "title_zh": "正五边形 15 等分 · 单块等边七边形",
+    "license_note_en": "Interactive coordinates reconstructed from Analysis's diagram in Chaoli #12478 post #18. Original figure linked separately.",
+    "license_note_zh": "依据 Analysis 在超理 #12478 第 18 楼的原图重建交互坐标, 原图见来源链接.",
+    "principle_en": "Illustrated by Analysis in Chaoli #12478 post #18 as part of a gallery of single equilateral-polygon $(n, 3n)$ glide dissections. Inside the pentagon with vertices $3r^j$ where $r = \\mathrm{e}^{2\\pi\\mathrm{i}/5}$ and $\\ell = |1 - r|$, joining $A = 2 + \\bar{r}$ to $B = 1 - r$ by two segments of length $\\ell$ uniquely determines a simple equilateral heptagon via $z \\mapsto 1 + r(z - 1)$, tiled by $G(z) = 1 + 2r - r\\bar{z}$ for $m = 0, 1, 2$ and $5$-fold rotation. Analysis notes that a general unified writeup is still in preparation.",
+    "principle_zh": "由 Analysis 于超理 #12478 第 18 楼作为单块等边多边形 $(n, 3n)$ 滑移反射图集之一给出. 令 $r = \\mathrm{e}^{2\\pi\\mathrm{i}/5}$ 与 $\\ell = |1 - r|$, 在顶点为 $3r^j$ 的正五边形内以两段长 $\\ell$ 的折线连接 $A = 2 + \\bar{r}$ 与 $B = 1 - r$, 经 $z \\mapsto 1 + r(z - 1)$ 唯一确定简单等边七边形, 再以 $G(z) = 1 + 2r - r\\bar{z}$ 作用 $m = 0, 1, 2$ 次并作五重旋转铺满母图. Analysis 注明对应的一般性统一构造仍在整理中.",
+    "verification": {
+      "status": "exact_symbolic",
+      "badge_en": "Reconstructed exact coordinates",
+      "badge_zh": "重建精确坐标",
+      "details_en": "The two-segment equilateral heptagon is uniquely determined by the endpoints $A = 2 + \\bar{r}$ and $B = 1 - r$ together with side length $\\ell = |1 - r|$. Reconstructed coordinates verified for equal edge lengths, exact boundary cancellation, and single cover.",
+      "details_zh": "两段等长折线围成的简单等边七边形由端点 $A = 2 + \\bar{r}$ 与 $B = 1 - r$ 以及边长 $\\ell = |1 - r|$ 唯一确定, 重建坐标已通过等边长, 边界抵消与单重覆盖核验."
+    }
+  },
+  {
+    "id": "octagon-24-analysis-eq11",
+    "n": 8,
+    "k": 24,
+    "featured": false,
+    "contributors": [
+      "analysis-chaoli"
+    ],
+    "contribution_type": "first_discovery",
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "label_en": "Chaoli #12478 post #18 (Analysis)",
+        "label_zh": "超理论坛 #12478 第 18 楼 (Analysis)",
+        "url": "https://chaoli.club/index.php/12478/0#p104950"
+      },
+      {
+        "label_en": "Original figure (glide_gallery_colored.png)",
+        "label_zh": "超理原图",
+        "url": "https://chaoli.club/index.php/attachment/6b31ca38d0fea_glide_gallery_colored.png"
+      }
+    ],
+    "topology": {
+      "closed_components": 1,
+      "edge_components": 1,
+      "raw_cells": 1,
+      "vertices": 11,
+      "connected": true,
+      "path_connected": true,
+      "simply_connected": true,
+      "orientation_preserving": false
+    },
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/octagon-24-analysis-eq11.json"
+    },
+    "motions_latex": "z \\mapsto r^j G^m(z),\\quad G(z) = 1 + 2r - r\\bar{z},\\quad r = \\mathrm{e}^{\\pi\\mathrm{i}/4}",
+    "title_en": "Regular Octagon in 24 Parts · single equilateral 11-gon",
+    "title_zh": "正八边形 24 等分 · 单块等边十一边形",
+    "license_note_en": "Interactive symmetric-arc reconstruction matching Analysis's diagram in Chaoli #12478 post #18. Original figure linked separately.",
+    "license_note_zh": "按对称等步长折线重建交互坐标以对应 Analysis 在超理 #12478 第 18 楼的原图, 原图见来源链接.",
+    "principle_en": "Illustrated by Analysis in Chaoli #12478 post #18, extending single equilateral-polygon $(n, 3n)$ glide-reflection dissections to the even case $n = 8$. Inside the regular octagon with vertices $3r^j$ where $r = \\mathrm{e}^{\\pi\\mathrm{i}/4}$ and $\\ell = |1 - r|$, bridging $A = 2 + \\bar{r}$ to $B = 1 - r$ by four segments of length $\\ell$ and closing via $z \\mapsto 1 + r(z - 1)$ yields a simple equilateral $11$-gon tiled by $G(z) = 1 + 2r - r\\bar{z}$ for $m = 0, 1, 2$ and $8$-fold rotation. Analysis notes that a general unified writeup is still in preparation.",
+    "principle_zh": "由 Analysis 于超理 #12478 第 18 楼给出, 将单块等边多边形的 $(n, 3n)$ 滑移反射构造拓展至偶数边情形 $n = 8$. 令 $r = \\mathrm{e}^{\\pi\\mathrm{i}/4}$ 与 $\\ell = |1 - r|$, 在顶点为 $3r^j$ 的正八边形内用四段长 $\\ell$ 的折线连接 $A = 2 + \\bar{r}$ 与 $B = 1 - r$, 再经 $z \\mapsto 1 + r(z - 1)$ 闭合为简单等边十一边形, 对 $m = 0, 1, 2$ 施加滑移反射 $G(z) = 1 + 2r - r\\bar{z}$ 与八重旋转即得 24 等分. Analysis 注明一般性统一构造仍在整理中.",
+    "verification": {
+      "status": "exact_symbolic",
+      "badge_en": "Reconstructed exact coordinates",
+      "badge_zh": "重建精确坐标",
+      "details_en": "Reconstructed via a symmetric four-step arc of edge length $\\ell = |1 - r|$ matching Analysis's post #18 figure. Verified for equal side lengths, boundary cancellation, and single cover.",
+      "details_zh": "采用边长均为 $\\ell = |1 - r|$ 的对称四步圆弧折线重建以匹配第 18 楼原图, 已通过等边长, 边界抵消与单重覆盖核验."
+    }
+  },
+  {
+    "id": "nonagon-27-analysis-eq13",
+    "n": 9,
+    "k": 27,
+    "featured": false,
+    "contributors": [
+      "analysis-chaoli"
+    ],
+    "contribution_type": "independent_discovery",
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "label_en": "Chaoli #12478 post #18 (Analysis)",
+        "label_zh": "超理论坛 #12478 第 18 楼 (Analysis)",
+        "url": "https://chaoli.club/index.php/12478/0#p104950"
+      },
+      {
+        "label_en": "Original figure (glide_gallery_colored.png)",
+        "label_zh": "超理原图",
+        "url": "https://chaoli.club/index.php/attachment/6b31ca38d0fea_glide_gallery_colored.png"
+      }
+    ],
+    "topology": {
+      "closed_components": 1,
+      "edge_components": 1,
+      "raw_cells": 1,
+      "vertices": 13,
+      "connected": true,
+      "path_connected": true,
+      "simply_connected": true,
+      "orientation_preserving": false
+    },
+    "viewer": {
+      "type": "interactive",
+      "file": "data/geometry/nonagon-27-analysis-eq13.json"
+    },
+    "motions_latex": "z \\mapsto r^j G^m(z),\\quad G(z) = 1 + 2r - r\\bar{z},\\quad r = \\mathrm{e}^{2\\pi\\mathrm{i}/9}",
+    "title_en": "Regular Nonagon in 27 Parts · single equilateral 13-gon",
+    "title_zh": "正九边形 27 等分 · 单块等边十三边形",
+    "license_note_en": "Interactive symmetric-arc reconstruction matching Analysis's diagram in Chaoli #12478 post #18. Original figure linked separately.",
+    "license_note_zh": "按对称等步长折线重建交互坐标以对应 Analysis 在超理 #12478 第 18 楼的原图, 原图见来源链接.",
+    "principle_en": "One of three single equilateral-polygon dissections of $(9, 27)$ illustrated by Analysis in Chaoli #12478 post #18 alongside equilateral $7$-gon and $9$-gon prototiles. Inside the regular nonagon with vertices $3r^j$ where $r = \\mathrm{e}^{2\\pi\\mathrm{i}/9}$ and $\\ell = |1 - r|$, bridging $A = 2 + \\bar{r}$ to $B = 1 - r$ by five segments of length $\\ell$ and closing via $z \\mapsto 1 + r(z - 1)$ yields a simple equilateral $13$-gon tiled by $G(z) = 1 + 2r - r\\bar{z}$ for $m = 0, 1, 2$ and $9$-fold rotation. Analysis notes that a general unified writeup is still in preparation.",
+    "principle_zh": "Analysis 于超理 #12478 第 18 楼给出的正九边形 27 等分三种单块等边多边形方案之一, 同帖还展示了等边七边形与等边九边形原型. 令 $r = \\mathrm{e}^{2\\pi\\mathrm{i}/9}$ 与 $\\ell = |1 - r|$, 在顶点为 $3r^j$ 的正九边形内以五段长 $\\ell$ 的折线连接 $A = 2 + \\bar{r}$ 与 $B = 1 - r$, 经 $z \\mapsto 1 + r(z - 1)$ 闭合为简单等边十三边形, 再对 $m = 0, 1, 2$ 施加滑移反射 $G(z) = 1 + 2r - r\\bar{z}$ 与九重旋转. Analysis 注明一般性统一构造仍在整理中.",
+    "verification": {
+      "status": "exact_symbolic",
+      "badge_en": "Reconstructed exact coordinates",
+      "badge_zh": "重建精确坐标",
+      "details_en": "Reconstructed via a symmetric five-step arc of edge length $\\ell = |1 - r|$ matching the bottom-right panel of Analysis's post #18 figure. Verified for equal side lengths, boundary cancellation, and single cover.",
+      "details_zh": "采用边长均为 $\\ell = |1 - r|$ 的对称五步圆弧折线重建以匹配第 18 楼原图右下角方案, 已通过等边长, 边界抵消与单重覆盖核验."
     }
   }
 ]

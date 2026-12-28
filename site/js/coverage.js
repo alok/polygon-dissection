@@ -115,6 +115,8 @@ export function evalPredicate(pred, n, k) {
       return n >= 4 && n % 2 === 0 && k === 3 * n;
     case "k_eq_3n_over_2_div4":
       return n >= 4 && n % 4 === 0 && 2 * k === 3 * n;
+    case "k_eq_3n_over_2_odd_half":
+      return n >= 6 && n % 4 === 2 && 2 * k === 3 * n;
     case "k_eq_5n_over_3_div6":
       return n >= 6 && n % 6 === 0 && 3 * k === 5 * n;
     case "hex_ts2":

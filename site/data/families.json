@@ -471,10 +471,80 @@
     "parametric_generator": null,
     "relations": [
       {
+        "target": "fam-analysis-2b-3b",
+        "kind": "complements",
+        "note_en": "Together with Analysis's odd-$b$ triangle-and-hexagon family, covers $(2m, 3m)$ for every integer $m \\geqslant 2$.",
+        "note_zh": "与 Analysis 的奇数 $b$ 三角形加六边形构造族合并, 覆盖一切 $m \\geqslant 2$ 的 $(2m, 3m)$."
+      },
+      {
         "target": "fam-even-rhombus",
         "kind": "included_in",
         "note_en": "Same $(4m, 6m)$ parameter set as rhombus decomposition with $r = 3$, using a distinct constant-piece board method.",
         "note_zh": "覆盖的参数集与 $r=3$ 时的偶数边形菱形剖分相同, 但采用片数恒定的三格棋盘路线."
+      }
+    ]
+  },
+  {
+    "id": "fam-analysis-2b-3b",
+    "category": "constructive",
+    "tier": "human_preprint",
+    "name_en": "Regular $2b$-Gons in $3b$ Parts · Triangle and Hexagon for Odd $b$",
+    "name_zh": "奇数 $b$ 时正 $2b$ 边形的 $3b$ 等分 · 每份 1 个三角形与 1 个六边形",
+    "statement_en": "For every odd integer $b \\geqslant 3$, a regular $2b$-gon can be dissected into $3b$ congruent orientation-preserving parts, each consisting of one triangle and one hexagon.",
+    "statement_zh": "对任意奇数 $b \\geqslant 3$, 正 $2b$ 边形均可仅用保向刚体运动分割为 $3b$ 个全等部分, 每份由 1 个三角形与 1 个六边形组成.",
+    "scope_en": "$n = 2b,\\; k = 3b = \\frac{3}{2}n$, odd $b \\geqslant 3$",
+    "scope_zh": "$n = 2b,\\; k = 3b = \\frac{3}{2}n$, 奇数 $b \\geqslant 3$",
+    "brief_en": "Pairs an inner triangle with an opposite hexagon under orientation-preserving motions, with exact coordinates verified at $(10, 15)$ and $(14, 21)$.",
+    "brief_zh": "每份将中心附近 1 个三角形与对侧 1 个六边形配对, 仅需保向运动, 在 $(10, 15)$ 与 $(14, 21)$ 已有精确坐标核验.",
+    "predicate": {
+      "type": "k_eq_3n_over_2_odd_half"
+    },
+    "method_en": "Posted by Analysis in Chaoli #12478 post #9 (illustrated by $(10, 15)$ and $(14, 21)$). One triangle near the center travels with a hexagon on the opposite side, yielding two disjoint convex/simple pieces and $9$ vertices per part independent of $b$, with exact cyclotomic coordinates verified in `gallery/10-15/two.json` and `gallery/14-21/two.json`. Together with 4454aa's $(4m, 6m)$ family, this covers $(2m, 3m)$ for all $m \\geqslant 2$.",
+    "method_zh": "由 Analysis 在超理论坛 #12478 第 9 楼提出, 以 $(10, 15)$ 与 $(14, 21)$ 图示. 每份由中心附近 1 个三角形与对侧 1 个六边形配对组成, 总顶点数恒为 9 且与 $b$ 无关, 在 $(10, 15)$ 与 $(14, 21)$ 处已有精确分圆坐标核验. 与 4454aa 的 $(4m, 6m)$ 构造族结合, 覆盖所有 $m \\geqslant 2$ 的 $(2m, 3m)$.",
+    "complexity_en": "Constant complexity: 2 disjoint polygons (1 triangle and 1 hexagon), 9 vertices total, orientation-preserving.",
+    "complexity_zh": "常数复杂度: 恒为 2 个互不相交多边形, 包含 1 个三角形与 1 个六边形, 共 9 个顶点, 仅用保向运动.",
+    "connected": false,
+    "simply_connected": false,
+    "orientation_preserving": true,
+    "contributors": [
+      "analysis-chaoli"
+    ],
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "label_en": "Chaoli #12478 post #9",
+        "label_zh": "超理论坛 #12478 第 9 楼",
+        "url": "https://chaoli.club/index.php/12478/0#p104923"
+      },
+      {
+        "label_en": "Original figure (fig1 & fig3)",
+        "label_zh": "超理原图",
+        "url": "https://chaoli.club/index.php/attachment/6b3126b71bdd0_fig1_and_fig3.png"
+      },
+      {
+        "label_en": "Coordinates (10, 15)",
+        "label_zh": "精确坐标 (10, 15)",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/10-15/two.json"
+      },
+      {
+        "label_en": "Coordinates (14, 21)",
+        "label_zh": "精确坐标 (14, 21)",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/gallery/14-21/two.json"
+      }
+    ],
+    "parametric_generator": null,
+    "relations": [
+      {
+        "target": "fam-4454aa-6m-4m",
+        "kind": "complements",
+        "note_en": "Covers odd $b \\geqslant 3$ along slope $k/n = 3/2$, complementing 4454aa's even-$b$ family $(4m, 6m)$.",
+        "note_zh": "覆盖斜率 $k/n = 3/2$ 上的奇数 $b \\geqslant 3$, 与 4454aa 的偶数族 $(4m, 6m)$ 互补."
+      },
+      {
+        "target": "fam-even-rhombus",
+        "kind": "refines",
+        "note_en": "Reduces the piece count for $(2b, 3b)$ from $\\lfloor b/2 \\rfloor$ parallelograms to a constant 2 polygons.",
+        "note_zh": "将 $(2b, 3b)$ 的每份块数从菱形剖分的 $\\lfloor b/2 \\rfloor$ 块精简至常数 2 块."
       }
     ]
   },
@@ -1219,6 +1289,11 @@
         "label_en": "Kuyanov’s nonagon and bound",
         "label_zh": "Kuyanov 的正九边形原图与倍数上界",
         "url": "https://www.facebook.com/photo/?fbid=122205450038597369&set=pcb.122205450134597369"
+      },
+      {
+        "label_en": "Analysis equilateral (n, 3n) gallery (Chaoli #18)",
+        "label_zh": "Analysis 等边多边形 (n, 3n) 原图",
+        "url": "https://chaoli.club/index.php/12478/0#p104950"
       }
     ],
     "parametric_generator": null,
@@ -1238,8 +1313,8 @@
     "brief_zh": "对整数 $q \\geqslant 3$ 与 $t \\geqslant 1$, 每份为单个简单等边 $(2q + 1)$ 边形, 恰有 $q - 2$ 个凹角.",
     "statement_en": "For integers $q \\geqslant 3$ and $t \\geqslant 1$, a regular $3q$-gon can be tiled by $3nt^2$ congruent simple equilateral $(2q+1)$-gons, each with $q - 2$ reflex angles.",
     "statement_zh": "对整数 $q \\geqslant 3$ 与 $t \\geqslant 1$, 正 $3q$ 边形可由 $3nt^2$ 个全等的简单等边 $(2q+1)$ 边形铺砌, 每块恰有 $q - 2$ 个凹角.",
-    "method_en": "Joins $q - 1$ unit rhombi and one unit equilateral triangle into a simple equilateral $(2q+1)$-gon, then arranges $t$ concentric glide-reflection rings $r^k(jv + G^i(z))$ ($0 \\leqslant j < t,\\; 0 \\leqslant i \\leqslant 6j + 2$). At $(9,27)$, seven sides is minimal among simple equilateral tiles.",
-    "method_zh": "将 $q - 1$ 个单位菱形与 1 个单位正三角形拼成简单等边 $(2q + 1)$ 边形, 再沿用 Kuyanov 的滑移反射逐圈排布 $r^k(jv + G^i(z))$ ($0 \\leqslant j < t,\\; 0 \\leqslant i \\leqslant 6j + 2$). 对 $(9, 27)$, 简单等边拼块至少需要七条边.",
+    "method_en": "Joins $q - 1$ unit rhombi and one unit equilateral triangle into a simple equilateral $(2q+1)$-gon, then arranges $t$ concentric glide-reflection rings $r^k(jv + G^i(z))$ for $0 \\leqslant j < t$ and $0 \\leqslant i \\leqslant 6j + 2$. At $(9, 27)$, seven sides is minimal among simple equilateral tiles. Beyond $3 \\mid n$, on December 28, 2026 Analysis shared single equilateral-polygon $(n, 3n)$ glide dissections for $(5, 15)$, $(7, 21)$, the even case $(8, 24)$, and three distinct equilateral prototiles for $(9, 27)$ in Chaoli #12478 post #18.",
+    "method_zh": "将 $q - 1$ 个单位菱形与 1 个单位正三角形拼成简单等边 $(2q + 1)$ 边形, 再沿用 Kuyanov 的滑移反射逐圈排布 $r^k(jv + G^i(z))$, 其中 $0 \\leqslant j < t$ 且 $0 \\leqslant i \\leqslant 6j + 2$. 对 $(9, 27)$, 简单等边拼块至少需要七条边. 在 $3 \\mid n$ 之外, Analysis 于 2026 年 12 月 28 日在超理 #12478 第 18 楼展示了 $(5, 15)$, $(7, 21)$, 偶数边情形 $(8, 24)$ 以及 $(9, 27)$ 三种不同等边原型的单块 $(n, 3n)$ 滑移反射构造.",
     "complexity_en": "1 simple equilateral $(2q+1)$-gon per part, with $q - 2$ reflex angles.",
     "complexity_zh": "每份为单个简单等边 $(2q + 1)$ 边形, 恰有 $q - 2$ 个凹角."
   },

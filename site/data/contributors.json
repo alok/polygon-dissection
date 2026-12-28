@@ -475,10 +475,12 @@
     "handle": "Analysis",
     "period": "Dec 2026",
     "roles": [
-      "independent_discovery"
+      "first_discovery",
+      "independent_discovery",
+      "generalization"
     ],
-    "summary_en": "In Chaoli #12478 (post #9, Dec 2026), constructed triangle-and-hexagon dissections of regular $2b$-gons into $3b$ parts for odd $b$ (illustrated by $(10, 15)$ and $(14, 21)$) and reported two $16$-part constructions of the regular dodecagon.",
-    "summary_zh": "2026 年 12 月在超理论坛 #12478 第 9 楼给出了奇数 $b$ 时正 $2b$ 边形 $3b$ 等分的三角形与六边形两块方案 (如 $(10, 15)$ 与 $(14, 21)$), 同时报告了两种正十二边形 16 等分方案.",
+    "summary_en": "In Chaoli #12478 post #9 (Dec 26–27, 2026), shared two 16-part constructions of the regular dodecagon and constructed two-piece triangle-and-hexagon dissections of regular $2b$-gons into $3b$ parts for every odd $b \\geqslant 3$, illustrated by $(10, 15)$ and $(14, 21)$ and complementing 4454aa's $(4m, 6m)$ family to cover all $(2m, 3m)$. In post #18 (Dec 28, 2026), presented six single-tile equilateral-polygon glide-reflection dissections of $(n, 3n)$: an equilateral 7-gon for $(5, 15)$, an equilateral 9-gon for $(7, 21)$, an equilateral 11-gon for the even case $(8, 24)$, and three distinct equilateral prototiles of 7, 9, and 13 sides for $(9, 27)$, with a general unified writeup under preparation.",
+    "summary_zh": "2026 年 12 月 26 至 27 日在超理论坛 #12478 第 9 楼分享了两种正十二边形 16 等分方案, 并对所有奇数 $b \\geqslant 3$ 构造了正 $2b$ 边形的 $3b$ 等分, 每份仅由 1 个三角形与 1 个六边形组成, 以 $(10, 15)$ 与 $(14, 21)$ 为例, 与 4454aa 的 $(4m, 6m)$ 族合并覆盖全部 $(2m, 3m)$. 12 月 28 日又在第 18 楼给出了六组单块等边多边形的 $(n, 3n)$ 滑移反射构造, 包括 $(5, 15)$ 的等边七边形, $(7, 21)$ 的等边九边形, 偶数边情形 $(8, 24)$ 的等边十一边形, 以及 $(9, 27)$ 的等边七边形, 等边九边形与等边十三边形三种方案, 对应的一般性统一构造仍在整理中.",
     "links": [
       {
         "label_en": "Chaoli #12478 post #9",
@@ -486,9 +488,24 @@
         "url": "https://chaoli.club/index.php/12478/0#p104923"
       },
       {
-        "label_en": "Original figure (Chaoli)",
-        "label_zh": "超理原图 (fig1 & fig3)",
+        "label_en": "Dodecagon-16 figure (post #9)",
+        "label_zh": "正十二边形 16 等分原图",
+        "url": "https://chaoli.club/index.php/attachment/6b2fb6b808d54_Screenshot%202026-12-26%20204429.png"
+      },
+      {
+        "label_en": "Odd (2b, 3b) figure (post #9)",
+        "label_zh": "奇数 (2b, 3b) 原图",
         "url": "https://chaoli.club/index.php/attachment/6b3126b71bdd0_fig1_and_fig3.png"
+      },
+      {
+        "label_en": "Chaoli #12478 post #18",
+        "label_zh": "超理论坛 #12478 第 18 楼",
+        "url": "https://chaoli.club/index.php/12478/0#p104950"
+      },
+      {
+        "label_en": "Equilateral (n, 3n) gallery (post #18)",
+        "label_zh": "等边多边形 (n, 3n) 原图",
+        "url": "https://chaoli.club/index.php/attachment/6b31ca38d0fea_glide_gallery_colored.png"
       }
     ],
     "short_en": "Analysis",

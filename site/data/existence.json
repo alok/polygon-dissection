@@ -433,18 +433,18 @@
   },
   {
     "id": "ex-wan0201-analysis-lv0",
-    "title_en": "Forum Reports on the $4a$ Family and Dodecagon-16",
-    "title_zh": "$4a$ 族与正十二边形十六等分报告",
-    "statement_en": "In Chaoli #12478, wan0201 (post #5) reported a $4a$-part family for $a \\mid n$, and Analysis (post #9) reported two 16-part constructions of a regular dodecagon while investigating a general family. Separately, George Sicherman's mtriangle page cites Timothy Chow's remark that every odd-length row of unit equilateral triangles tiles some equilateral triangle (which would imply $dt^2$ for every positive $d$ and some $t$), though the original proof has not been located.",
-    "statement_zh": "在超理论坛 #12478 中, wan0201 (第 5 楼) 报告了 $a \\mid n$ 时的 $4a$ 等分族, Analysis (第 9 楼) 报告了两种正十二边形 16 等分方案并正在探索系统构造. 此外 George Sicherman 的 mtriangle 页面转述了 Timothy Chow 关于任意奇数格直排连三角形皆可铺出某个正三角形的论断 (若成立则对任意正整数 $d$ 存在 $t$ 使 $dt^2$ 可行), 原证明尚未查得.",
+    "title_en": "Forum Reports on the $4a$ Family, Dodecagon-16, and Unified Equilateral $(n, 3n)$ Tilings",
+    "title_zh": "$4a$ 族, 正十二边形十六等分与等边 $(n, 3n)$ 统一构造报告",
+    "statement_en": "In Chaoli #12478, wan0201 reported a $4a$-part family for $a \\mid n$ in post #5. Analysis shared two 16-part figures of a regular dodecagon in post #9, and in post #18 presented six single equilateral-polygon $(n, 3n)$ dissections at $(5, 15)$, $(7, 21)$, $(8, 24)$, and $(9, 27)$ while noting that a general unified theorem and method are under preparation. Separately, George Sicherman's mtriangle page cites Timothy Chow's remark that every odd-length row of unit equilateral triangles tiles some equilateral triangle, which would imply $dt^2$ for every positive $d$ and some $t$, though the original proof has not been located.",
+    "statement_zh": "在超理论坛 #12478 中, wan0201 在第 5 楼报告了 $a \\mid n$ 时的 $4a$ 等分族. Analysis 在第 9 楼分享了两种正十二边形 16 等分图样, 又在第 18 楼展示了 $(5, 15), (7, 21), (8, 24)$ 与 $(9, 27)$ 的六组单块等边多边形 $(n, 3n)$ 构造并说明背后的一般性统一结论仍在整理中. 此外 George Sicherman 的 mtriangle 页面转述了 Timothy Chow 关于任意奇数格直排连三角形皆可铺出某个正三角形的论断, 若成立则对任意正整数 $d$ 存在 $t$ 使 $dt^2$ 可行, 原证明尚未查得.",
     "track": "ai_ladder",
     "level": "Lv.0",
     "constructivity": "non_constructive",
     "covers_full_statement": false,
-    "formalization_note_en": "Recorded as reported without public proof because no independently checkable full proof manuscript or coordinate file is archived for these specific posts (note that $(12, 16)$ is independently Lean-verified by kermanx and $4a$ has an independent public proof draft by 4454aa).",
-    "formalization_note_zh": "因相应帖子尚未附可独立核查的完整证明稿或坐标文件, 记为未公开证明 (另注: $(12, 16)$ 已有 kermanx 的独立 Lean 形式化精确构造, 而 $4a$ 族已有 4454aa 的独立公开证明稿).",
-    "scope_en": "Forum reports / unlocated proof notes",
-    "scope_zh": "论坛口头报告与待溯源证明",
+    "formalization_note_en": "Recorded as reported without public proof because no independently checkable full proof manuscript is archived for these forum posts. Note that $(12, 16)$ is independently Lean-verified by kermanx, $4a$ has an independent public proof draft by 4454aa and a Lean proof in Positive.lean, and Analysis's odd $(2b, 3b)$ triangle-and-hexagon family is recorded separately among constructive families.",
+    "formalization_note_zh": "相应帖子尚未附可独立核查的完整证明稿, 故记为未公开证明. 另注, $(12, 16)$ 已有 kermanx 的独立 Lean 形式化构造, $4a$ 族已有 4454aa 的公开证明稿与 Positive.lean 中的 Lean 证明, 而 Analysis 的奇数 $(2b, 3b)$ 两块构造族另记入显式构造族.",
+    "scope_en": "Forum reports and unlocated proof notes",
+    "scope_zh": "论坛进展报告与待溯源证明",
     "predicate": {
       "type": "asymptotic_only"
     },
@@ -453,14 +453,24 @@
       "analysis-chaoli",
       "sicherman-cain-knecht"
     ],
-    "date": "2026-12",
-    "method_en": "Announced results awaiting public full proof text or coordinate certificates.",
-    "method_zh": "已公开提及但仍待补全完整证明或坐标数据的结果.",
+    "date": "2026-12-28",
+    "method_en": "Announced results awaiting public full proof text.",
+    "method_zh": "已公开展示或提及但仍待补全完整证明文稿的结果.",
     "sources": [
       {
-        "label_en": "Chaoli Thread #12478",
-        "label_zh": "超理论坛 #12478",
-        "url": "https://chaoli.club/index.php/12478"
+        "label_en": "Chaoli #12478 post #9 (Analysis)",
+        "label_zh": "超理论坛 #12478 第 9 楼",
+        "url": "https://chaoli.club/index.php/12478/0#p104923"
+      },
+      {
+        "label_en": "Dodecagon-16 figure (post #9)",
+        "label_zh": "正十二边形 16 等分原图",
+        "url": "https://chaoli.club/index.php/attachment/6b2fb6b808d54_Screenshot%202026-12-26%20204429.png"
+      },
+      {
+        "label_en": "Chaoli #12478 post #18 (Analysis)",
+        "label_zh": "超理论坛 #12478 第 18 楼",
+        "url": "https://chaoli.club/index.php/12478/0#p104950"
       },
       {
         "label_en": "Sicherman mtriangle",

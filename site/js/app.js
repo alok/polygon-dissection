@@ -78,8 +78,8 @@ const TIMELINE_EVENTS = [
     date: "2026-12",
     title_en: "Open Collaborative Wave across Facebook, GitHub, Chaoli & Lean 4",
     title_zh: "2026 年 12 月开源协作进展",
-    desc_en: "Kuyanov shared glide reflections and strip constructions. Analysis, 4454aa, and kermanx contributed new groupings and path-connected constructions. Libra published 28 existence arguments, the $ts^2$ hexagon slicing writeup, two coordinate constructions, and a proof excluding $(7, 5)$. The open Lean 4 repository formalized trisection, universal four-part dissection, and six general positive conditions.",
-    desc_zh: "Kuyanov 在 Facebook 分享滑移反射与条带拼法. Analysis, 4454aa 与 kermanx 在超理论坛与 GitHub 给出新的分组与道路连通构造. Libra 公开了 28 项存在性论证, 正六边形 $ts^2$ 切分证明, 两套具体坐标和正七边形不能五等分 $(7, 5)$ 的论证. 开源 Lean 4 仓库完成了三等分, 普遍四等分及六条一般充分条件的形式化证明.",
+    desc_en: "Kuyanov shared glide reflections and strip constructions. Analysis contributed the odd $(2b, 3b)$ triangle-and-hexagon family and single equilateral-polygon $(n, 3n)$ constructions for $(5, 15)$, $(7, 21)$, $(8, 24)$, and $(9, 27)$. 4454aa and kermanx contributed board families and path-connected Lean-verified constructions. Libra published 28 existence arguments, the $ts^2$ hexagon slicing writeup, two coordinate constructions, and a proof excluding $(7, 5)$. The open Lean 4 repository formalized trisection, universal four-part dissection, and six general positive conditions.",
+    desc_zh: "Kuyanov 在 Facebook 分享滑移反射与条带拼法. Analysis 在超理论坛给出奇数 $(2b, 3b)$ 两块构造族以及 $(5, 15)$, $(7, 21)$, $(8, 24)$ 与 $(9, 27)$ 的单块等边多边形 $(n, 3n)$ 构造. 4454aa 与 kermanx 贡献了扇区棋盘族与经 Lean 复验的道路连通构造. Libra 公开了 28 项存在性论证, 正六边形 $ts^2$ 切分证明, 两套具体坐标和正七边形不能五等分 $(7, 5)$ 的论证. 开源 Lean 4 仓库完成了三等分, 普遍四等分及六条一般充分条件的形式化证明.",
   },
 ];
 
