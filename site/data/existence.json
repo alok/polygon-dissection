@@ -708,6 +708,11 @@
         "label_en": "Integrality Lemma E of Libra",
         "label_zh": "Libra 整数化引理 E",
         "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/6268c958b1847d7534e9d963d622cc59166c8469/families/整数化.md"
+      },
+      {
+        "label_zh": "条件性推导及部分 Lean 源码",
+        "label_en": "Conditional derivation and partial Lean source",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/proofs/scale.md"
       }
     ],
     "title_en": "Explicit Upper Bounds on the Uniform Scaling Threshold $A(k)$",
@@ -748,6 +753,11 @@
         "label_en": "Integrality Lemma E of Libra",
         "label_zh": "Libra 整数化引理 E",
         "url": "https://github.com/yingqi-z20/congruent-polygon-dissections/blob/6268c958b1847d7534e9d963d622cc59166c8469/families/整数化.md"
+      },
+      {
+        "label_zh": "条件性推导及部分 Lean 源码",
+        "label_en": "Conditional derivation and partial Lean source",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/proofs/scale.md"
       }
     ],
     "title_zh": "公因数与份数比的显式条件",
