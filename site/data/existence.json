@@ -512,7 +512,7 @@
   {
     "id": "ex-six-bars",
     "track": "ai_ladder",
-    "level": "Lv.0",
+    "level": "Lv.1",
     "constructivity": "existence",
     "covers_full_statement": false,
     "predicate": {
@@ -524,9 +524,9 @@
     "date": "2026-12-28",
     "sources": [
       {
-        "label_en": "Published table",
-        "label_zh": "公开小表",
-        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/table/table.zh-CN.svg"
+        "label_en": "AI Proof Manuscript (six-bars.md)",
+        "label_zh": "AI 证明稿 (six-bars.md)",
+        "url": "https://github.com/dtq1997/polygon-dissection/blob/main/proofs/six-bars.md"
       }
     ],
     "title_en": "Regular $6t$-Gons in $2mt$ Parts",
@@ -539,8 +539,8 @@
     "statement_zh": "正整数 $m,t$ 满足 $3\\nmid t$ 时, 正 $6t$ 边形可分为 $2mt$ 份.",
     "method_en": "Repeated strips give all multipliers for these side counts, including $(12,28)$. The general case with $3\\mid t$ remains open.",
     "method_zh": "用条带重复铺排得到这些边数下的全部倍数, 包括 $(12,28)$. $3\\mid t$ 时尚未解决所有倍数.",
-    "formalization_note_en": "Partially reviewed; neither the full manuscript nor a complete Lean proof is public.",
-    "formalization_note_zh": "已有分段复核记录, 完整证明稿与 Lean 形式化尚未公开."
+    "formalization_note_en": "The Chinese AI proof manuscript is publicly available, while full Lean formalization of the theorem is not yet complete.",
+    "formalization_note_zh": "中文 AI 证明稿已公开, 全定理尚未完成 Lean 形式化."
   },
   {
     "id": "ex-three-odd",
