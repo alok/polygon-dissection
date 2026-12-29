@@ -4,39 +4,29 @@
 
 [中文](README.zh-CN.md)
 
+Each color forms one of four congruent parts. The arrows show reflections and rotations.
+
 <p>
-  <a href="pentagon.en.svg"><img src="pentagon.webp" width="640" alt="A regular pentagon partitioned into four congruent parts whose pieces move together under rotation and reflection. Click to view the four-corner relation diagram."></a>
+  <a href="pentagon.en.svg"><img src="pentagon.en.svg" width="720" alt="A regular pentagon surrounded by its four disconnected parts. Each row shows mirror images. The vertical arrows show clockwise and counterclockwise turns of 4π/5."></a>
   <br>
-  <sub>A regular pentagon in four congruent parts</sub>
+  <strong>Pentagon</strong> · 4π/5 rotation · <a href="pentagon.webp">Animation</a>
+</p>
+
+<p>
+  <a href="heptagon/heptagon.en.svg"><img src="heptagon/heptagon.en.svg" width="720" alt="A regular heptagon surrounded by its four disconnected parts. Each row shows mirror images. The vertical arrows show clockwise and counterclockwise turns of 6π/7."></a>
+  <br>
+  <strong>Heptagon</strong> · 6π/7 rotation
+</p>
+
+<p>
+  <a href="nonagon/nonagon.en.svg"><img src="nonagon/nonagon.en.svg" width="720" alt="A regular nonagon surrounded by its four disconnected parts. Each row shows mirror images. The vertical arrows show clockwise and counterclockwise turns of 8π/9."></a>
+  <br>
+  <strong>Nonagon</strong> · 8π/9 rotation
 </p>
 
 </div>
 
 This repository collects results on dissecting polygons into congruent parts. Here a dissection divides a polygon into parts with pairwise disjoint interiors, where each part is a finite union of polygons and all parts are mutually congruent as subsets of the plane under isometries, with reflections allowed. We also allow each part to be disconnected.
-
-## Dissections at a Glance
-
-In each picture, all pieces of one color form a single part. Click a picture for its source or a larger drawing.
-
-<table align="center">
-  <tr>
-    <td align="center"><a href="pentagon.en.svg"><img src="images/pentagon-4.svg" width="240" alt="A regular pentagon in 4 congruent parts"></a><br><sub>Pentagon, 4 parts</sub></td>
-    <td align="center"><a href="heptagon/heptagon.en.svg"><img src="images/heptagon-4.svg" width="240" alt="A regular heptagon in 4 congruent parts"></a><br><sub>Heptagon, 4 parts</sub></td>
-    <td align="center"><a href="nonagon/nonagon.en.svg"><img src="images/nonagon-4.svg" width="240" alt="A regular nonagon in 4 congruent parts"></a><br><sub>Nonagon, 4 parts</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><a href="dodecagon/README.md"><img src="images/dodecagon-9.svg" width="240" alt="A regular dodecagon in 9 congruent parts"></a><br><sub>Dodecagon, 9 parts</sub></td>
-    <td align="center"><a href="octagon/README.md"><img src="images/octagon-6.svg" width="240" alt="A regular octagon in 6 congruent parts"></a><br><sub>Octagon, 6 parts</sub></td>
-    <td align="center"><a href="triple-sides/README.md"><img src="images/pentagon-15.svg" width="240" alt="A regular pentagon in 15 congruent parts"></a><br><sub>Pentagon, 15 parts</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><a href="https://kvantik.com/issue/pdf/2025-05.pdf#page=10"><img src="images/hexagon-7.svg" width="240" alt="A regular hexagon in 7 congruent parts"></a><br><sub>Hexagon, 7 parts</sub></td>
-    <td align="center"><a href="RegularPolygon/Three.lean"><img src="images/nonagon-3.svg" width="240" alt="A regular nonagon in 3 congruent parts"></a><br><sub>Nonagon, 3 parts</sub></td>
-    <td align="center"><a href="images/heptagon-14.svg"><img src="images/heptagon-14.svg" width="240" alt="A regular heptagon in 14 congruent right triangles"></a><br><sub>Heptagon, 14 parts</sub></td>
-  </tr>
-</table>
-
-The first five are the [explicit constructions](#explicit-constructions) below. Each part of the heptagon and nonagon in four consists of a great many tiny pieces. The pentagon in fifteen comes from the [construction into $3n$ parts](triple-sides/README.md), and the hexagon in seven is due to Fedor Kuyanov. The last two are elementary. More drawings are in the [gallery](gallery/README.md). To regenerate these nine pictures from the coordinates in this repository, run `python3 images/render.py`.
 
 Regular polygons first admit several families of elementary dissections. For a regular $n$-gon, connecting the center to the vertices and edge midpoints divides it into $2n$ congruent right triangles, so merging consecutive blocks of $2n/k$ triangles yields a $k$-part dissection for any $k \mid 2n$. For a regular $2m$-gon, a rhombus decomposition also yields a $km$-part dissection for every $k$. For an equilateral triangle, $kt^2$-part dissections follow immediately for $k \in \{1, 2, 3, 6\}$. For a square, a $k$-part dissection is immediate for every $k$.
 

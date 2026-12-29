@@ -4,39 +4,29 @@
 
 [English](README.md)
 
+同色的小块合为一份, 四份彼此全等. 箭头表示反射或旋转.
+
 <p>
-  <a href="pentagon.zh-CN.svg"><img src="pentagon.webp" width="640" alt="正五边形分成四份全等的图形, 同色小块整体经旋转和翻面与其余三色逐一重合, 点击查看四角对称与旋转关系图."></a>
+  <a href="pentagon.zh-CN.svg"><img src="pentagon.zh-CN.svg" width="720" alt="正五边形的四份分列在图的四角. 每排左右对称, 左侧和右侧的箭头分别表示顺时针和逆时针旋转 4π/5."></a>
   <br>
-  <sub>正五边形的四等分</sub>
+  <strong>正五边形</strong> · 旋转 4π/5 · <a href="pentagon.webp">动画</a>
+</p>
+
+<p>
+  <a href="heptagon/heptagon.zh-CN.svg"><img src="heptagon/heptagon.zh-CN.svg" width="720" alt="正七边形的四份分列在图的四角. 每排左右对称, 左侧和右侧的箭头分别表示顺时针和逆时针旋转 6π/7."></a>
+  <br>
+  <strong>正七边形</strong> · 旋转 6π/7
+</p>
+
+<p>
+  <a href="nonagon/nonagon.zh-CN.svg"><img src="nonagon/nonagon.zh-CN.svg" width="720" alt="正九边形的四份分列在图的四角. 每排左右对称, 左侧和右侧的箭头分别表示顺时针和逆时针旋转 8π/9."></a>
+  <br>
+  <strong>正九边形</strong> · 旋转 8π/9
 </p>
 
 </div>
 
 本仓库搜集整理与多边形等分问题相关的结果. 这里的等分指将多边形划分为若干份, 各份由有限个多边形组成且内部两两不交, 它们作为平面点集在等距变换下各自全等, 其中允许反射. 我们还允许每个等分块不连通.
-
-## 图示
-
-每幅图中同色小块合为一份. 点击图片可查看出处或大图.
-
-<table align="center">
-  <tr>
-    <td align="center"><a href="pentagon.zh-CN.svg"><img src="images/pentagon-4.svg" width="240" alt="正五边形的四等分"></a><br><sub>正五边形, 4 份</sub></td>
-    <td align="center"><a href="heptagon/heptagon.zh-CN.svg"><img src="images/heptagon-4.svg" width="240" alt="正七边形的四等分"></a><br><sub>正七边形, 4 份</sub></td>
-    <td align="center"><a href="nonagon/nonagon.zh-CN.svg"><img src="images/nonagon-4.svg" width="240" alt="正九边形的四等分"></a><br><sub>正九边形, 4 份</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><a href="dodecagon/README.zh-CN.md"><img src="images/dodecagon-9.svg" width="240" alt="正十二边形的九等分"></a><br><sub>正十二边形, 9 份</sub></td>
-    <td align="center"><a href="octagon/README.zh-CN.md"><img src="images/octagon-6.svg" width="240" alt="正八边形的六等分"></a><br><sub>正八边形, 6 份</sub></td>
-    <td align="center"><a href="triple-sides/README.zh-CN.md"><img src="images/pentagon-15.svg" width="240" alt="正五边形的十五等分"></a><br><sub>正五边形, 15 份</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><a href="https://kvantik.com/issue/pdf/2025-05.pdf#page=10"><img src="images/hexagon-7.svg" width="240" alt="正六边形的七等分"></a><br><sub>正六边形, 7 份</sub></td>
-    <td align="center"><a href="RegularPolygon/Three.lean"><img src="images/nonagon-3.svg" width="240" alt="正九边形的三等分"></a><br><sub>正九边形, 3 份</sub></td>
-    <td align="center"><a href="images/heptagon-14.svg"><img src="images/heptagon-14.svg" width="240" alt="正七边形分成 14 个全等直角三角形"></a><br><sub>正七边形, 14 份</sub></td>
-  </tr>
-</table>
-
-前五幅是下文的[精确构造](#精确构造), 其中正七边形与正九边形四等分的每一份都由大量小块组成. 正五边形的十五等分来自 [$3n$ 等分构造](triple-sides/README.zh-CN.md), 正六边形的七等分由 Fedor Kuyanov 给出, 最后两幅是常规构造. 更多图形见[图集](gallery/README.md). 运行 `python3 images/render.py` 可由本仓库的坐标数据重新生成这九幅图.
 
 正多边形首先有如下几类常规构造. 对正 $n$ 边形, 连接中心与各顶点及边中点可将其分为 $2n$ 个全等直角三角形, 对任意 $k \mid 2n$, 每相邻 $2n/k$ 块合并一份即可得 $k$ 等分. 对正 $2m$ 边形, 借助菱形剖分也能得到任意 $km$ 等分. 对正三角形, 容易得到其 $kt^2$ 等分, 其中 $k \in \{1, 2, 3, 6\}$. 对正方形, 显然能得到其任意 $k$ 等分.
 
