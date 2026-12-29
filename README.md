@@ -4,10 +4,24 @@
 
 [中文](README.zh-CN.md)
 
+Each color forms one of four congruent parts. The arrows show reflections and rotations.
+
 <p>
-  <a href="pentagon.en.svg"><img src="pentagon.webp" width="640" alt="A regular pentagon partitioned into four congruent parts whose pieces move together under rotation and reflection. Click to view the four-corner relation diagram."></a>
+  <a href="pentagon.en.svg"><img src="pentagon.en.svg" width="720" alt="A regular pentagon surrounded by its four disconnected parts. Each row shows mirror images. The vertical arrows show clockwise and counterclockwise turns of 4π/5."></a>
   <br>
-  <sub>A regular pentagon in four congruent parts</sub>
+  <strong>Pentagon</strong> · 4π/5 rotation · <a href="pentagon.webp">Animation</a>
+</p>
+
+<p>
+  <a href="heptagon/heptagon.en.svg"><img src="heptagon/heptagon.en.svg" width="720" alt="A regular heptagon surrounded by its four disconnected parts. Each row shows mirror images. The vertical arrows show clockwise and counterclockwise turns of 6π/7."></a>
+  <br>
+  <strong>Heptagon</strong> · 6π/7 rotation
+</p>
+
+<p>
+  <a href="nonagon/nonagon.en.svg"><img src="nonagon/nonagon.en.svg" width="720" alt="A regular nonagon surrounded by its four disconnected parts. Each row shows mirror images. The vertical arrows show clockwise and counterclockwise turns of 8π/9."></a>
+  <br>
+  <strong>Nonagon</strong> · 8π/9 rotation
 </p>
 
 </div>
