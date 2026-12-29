@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="-20500 -21103 41000 41000">
+<defs><path id="part" d="M0 0l0-20000-12856 4679-6840 11848 2375 13473z"/><path id="edge" d="M-12856-15321l-6840 11848M-17321 10000l17321-10000M-19696-3473l2375 13473M0-20000l-12856 4679M0 0l0-20000"/></defs>
+<use href="#part" transform="matrix(1.000000000 -0.000000000 0.000000000 1.000000000 0 0)" fill="#1B9488"/>
+<use href="#part" transform="matrix(-0.500000000 -0.866025404 0.866025404 -0.500000000 0 0)" fill="#E0A22E"/>
+<use href="#part" transform="matrix(-0.500000000 0.866025404 -0.866025404 -0.500000000 0 0)" fill="#D34754"/>
+<g stroke="#fff" stroke-width="110" stroke-linecap="round">
+<use href="#edge" transform="matrix(1.000000000 -0.000000000 0.000000000 1.000000000 0 0)"/>
+<use href="#edge" transform="matrix(-0.500000000 -0.866025404 0.866025404 -0.500000000 0 0)"/>
+<use href="#edge" transform="matrix(-0.500000000 0.866025404 -0.866025404 -0.500000000 0 0)"/>
+</g>
+</svg>
