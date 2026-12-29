@@ -14,6 +14,30 @@
 
 本仓库搜集整理与多边形等分问题相关的结果. 这里的等分指将多边形划分为若干份, 各份由有限个多边形组成且内部两两不交, 它们作为平面点集在等距变换下各自全等, 其中允许反射. 我们还允许每个等分块不连通.
 
+## 图示
+
+每幅图中同色小块合为一份. 点击图片可查看出处或大图.
+
+<table align="center">
+  <tr>
+    <td align="center"><a href="pentagon.zh-CN.svg"><img src="images/pentagon-4.svg" width="240" alt="正五边形的四等分"></a><br><sub>正五边形, 4 份</sub></td>
+    <td align="center"><a href="heptagon/heptagon.zh-CN.svg"><img src="images/heptagon-4.svg" width="240" alt="正七边形的四等分"></a><br><sub>正七边形, 4 份</sub></td>
+    <td align="center"><a href="nonagon/nonagon.zh-CN.svg"><img src="images/nonagon-4.svg" width="240" alt="正九边形的四等分"></a><br><sub>正九边形, 4 份</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="dodecagon/README.zh-CN.md"><img src="images/dodecagon-9.svg" width="240" alt="正十二边形的九等分"></a><br><sub>正十二边形, 9 份</sub></td>
+    <td align="center"><a href="octagon/README.zh-CN.md"><img src="images/octagon-6.svg" width="240" alt="正八边形的六等分"></a><br><sub>正八边形, 6 份</sub></td>
+    <td align="center"><a href="triple-sides/README.zh-CN.md"><img src="images/pentagon-15.svg" width="240" alt="正五边形的十五等分"></a><br><sub>正五边形, 15 份</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://kvantik.com/issue/pdf/2025-05.pdf#page=10"><img src="images/hexagon-7.svg" width="240" alt="正六边形的七等分"></a><br><sub>正六边形, 7 份</sub></td>
+    <td align="center"><a href="RegularPolygon/Three.lean"><img src="images/nonagon-3.svg" width="240" alt="正九边形的三等分"></a><br><sub>正九边形, 3 份</sub></td>
+    <td align="center"><a href="images/heptagon-14.svg"><img src="images/heptagon-14.svg" width="240" alt="正七边形分成 14 个全等直角三角形"></a><br><sub>正七边形, 14 份</sub></td>
+  </tr>
+</table>
+
+前五幅是下文的[精确构造](#精确构造), 其中正七边形与正九边形四等分的每一份都由大量小块组成. 正五边形的十五等分来自 [$3n$ 等分构造](triple-sides/README.zh-CN.md), 正六边形的七等分由 Fedor Kuyanov 给出, 最后两幅是常规构造. 更多图形见[图集](gallery/README.md). 运行 `python3 images/render.py` 可由本仓库的坐标数据重新生成这九幅图.
+
 正多边形首先有如下几类常规构造. 对正 $n$ 边形, 连接中心与各顶点及边中点可将其分为 $2n$ 个全等直角三角形, 对任意 $k \mid 2n$, 每相邻 $2n/k$ 块合并一份即可得 $k$ 等分. 对正 $2m$ 边形, 借助菱形剖分也能得到任意 $km$ 等分. 对正三角形, 容易得到其 $kt^2$ 等分, 其中 $k \in \{1, 2, 3, 6\}$. 对正方形, 显然能得到其任意 $k$ 等分.
 
 若要求每份连通甚至限定形状, 正多边形的全等分割会受到很强的几何限制. 对正三角形, 若要求分成全等三角形, 2018 年 [Beeson](https://arxiv.org/abs/1812.07014) 证明了份数不能是大于 $3$ 的素数. 对无平方因子正整数 $k \gt 3$, 2020 年 [Laczkovich](https://doi.org/10.1007/s00454-019-00143-5) 证明了存在正整数 $t$ 使得正三角形能分成 $kt^2$ 个全等三角形当且仅当椭圆曲线 $y^2 = x(x - k)(x + 3k)$ 或 $y^2 = x(x + k)(x - 3k)$ 中至少一条有正秩, 由此排除了所有模 $24$ 余 $7$ 的素数. 结合弱 BSD 猜想, 除去模 $24$ 余 $1, 2, 3, 7, 14$ 这五类之外的无平方因子数都满足条件, 这五类情形下的讨论则参见 2001 年 [Yoshida](https://doi.org/10.2206/kyushujm.55.387) 的工作. 对正方形, 1994 年 [Maltby](https://doi.org/10.1016/0097-3165%2894%2990049-3) 证明了将其分成 $3$ 个同胚于闭圆盘的全等部分时每块必为矩形. 2016 年 [Yuan, C. T. Zamfirescu 与 T. I. Zamfirescu](https://doi.org/10.1016/j.disc.2015.08.009) 证明了将正方形分成 $5$ 个全等凸多边形时也只能得到矩形, 2022 年 [Maldonado 与 Roldán-Pensado](https://doi.org/10.1016/j.disc.2022.112800) 将这一结论推进到 $7$ 份与 $9$ 份. 对一般的正 $n$ 边形, 当 $n = 3$ 或 $n \geqslant 5$ 时, 2024 年 [Basit 与 Lángi](https://arxiv.org/abs/2109.14264) 证明了将其分成 $3$ 个同胚于闭圆盘的全等部分仅当 $n$ 是 $3$ 的倍数时才可能, 且三份必由绕中心旋转 $120^\circ$ 彼此得到. 放宽连通性限制后, 问题呈现出丰富得多的现象, 尽管在本仓库所关心的三等分意义下依旧只有平凡结果.
